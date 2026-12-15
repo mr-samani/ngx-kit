@@ -16,18 +16,18 @@
 
       <div class="demo-grid">
         <div class="demo-field">
-          <label class="demo-field-label" for="min-time">Minimum time</label>
+          <label class="demo-field-label">Minimum time</label>
           <div class="ngx-input-group">
             <input
               id="min-time"
               class="form-control"
               type="text"
-              placeholder="09:00"
               aria-label="Minimum allowed time"
               ngxInputTimePicker
               [max]="maxTime"
               [(ngModel)]="minTime"
               #minPicker="ngxInputTimePicker"
+              format="24"
               #minT="ngModel" />
             <button
               type="button"
@@ -46,18 +46,18 @@
         </div>
 
         <div class="demo-field">
-          <label class="demo-field-label" for="max-time">Maximum time</label>
+          <label class="demo-field-label" >Maximum time</label>
           <div class="ngx-input-group">
             <input
               id="max-time"
               class="form-control"
               type="text"
-              placeholder="17:00"
               aria-label="Maximum allowed time"
               ngxInputTimePicker
               [min]="minTime"
               [(ngModel)]="maxTime"
               #maxPicker="ngxInputTimePicker"
+              format="24"
               #maxT="ngModel" />
             <button
               type="button"
@@ -89,7 +89,7 @@
           <span>(inclusive)</span>
         </div>
         <form [formGroup]="form">
-          <label class="demo-field-label" for="range-time">Time to validate</label>
+          <label class="demo-field-label">Time to validate</label>
           <div class="ngx-input-group">
             <input
               id="range-time"
