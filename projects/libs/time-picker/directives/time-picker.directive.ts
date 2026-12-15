@@ -178,7 +178,6 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     // Do not rely on the directive's internal signal here: it can temporarily
     // differ from the FormControl value during external updates.
     const raw = control.value as string | null | undefined;
-    console.log('validate', raw);
     if (raw == null || raw === '') return null; // required is handled separately
 
     if (typeof raw !== 'string') return { invalidTime: true };
