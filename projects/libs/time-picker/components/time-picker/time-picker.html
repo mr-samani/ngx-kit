@@ -78,6 +78,7 @@
           @if (format() === '24' && (hour >= 13 || hour == 0)) {
             <g
               class="clock-number clock-number--inner"
+              [class.selected]="displayHour() == hour"
               [class.disabled]="isHourDisabled(hour)"
               [attr.aria-disabled]="isHourDisabled(hour)"
               (click)="selectHour(hour)">
