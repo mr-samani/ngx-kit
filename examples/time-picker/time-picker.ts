@@ -33,9 +33,8 @@ export class TimePickerComponent {
   maxTime = '17:00';
 
   readonly form = new FormGroup({
-    time: new FormControl<string | null>('09:30', Validators.required),
+    time: new FormControl<string | null>('12:30', Validators.required),
   });
 
-  format: '12' | '24' = '12';
   inlineTime = '14:30';
 }
