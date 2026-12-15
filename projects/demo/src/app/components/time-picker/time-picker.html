@@ -38,7 +38,7 @@
             </button>
           </div>
 
-          @if (minT.hasError('max')) {
+          @if (minT.hasError('maxTime')) {
             <span class="demo-field-hint" role="alert">
               The minimum cannot exceed {{ maxTime }}.
             </span>
@@ -68,7 +68,7 @@
             </button>
           </div>
 
-          @if (maxT.hasError('max')) {
+          @if (maxT.hasError('minTime')) {
             <span class="demo-field-hint" role="alert">
               The maximum cannot be earlier than {{ minTime }}.
             </span>
@@ -108,7 +108,7 @@
               ×
             </button>
           </div>
-          <pre>{{ form.errors | json }}</pre>
+          <pre dir="ltr">{{ form.controls.time.errors | json }}</pre>
         </form>
 
         @if (form.controls.time.touched && form.controls.time.hasError('required')) {
