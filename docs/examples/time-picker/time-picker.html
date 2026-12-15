@@ -3,6 +3,27 @@
   [files]="sourceFiles"
   readmePath="readmes/time-picker/README.md">
   <div class="container">
+    <h3>Configure allowed range</h3>
+    <p>Both boundaries are editable and constrain one another.</p>
+    <div class="demo-grid">
+      <div class="demo-field">
+        <label>Minimum allowed time</label>
+        <ngx-time-picker
+          [(ngModel)]="minTime"
+          [max]="maxTime"
+          name="minTime"></ngx-time-picker>
+        <ngx-hint>Cannot be later than {{ maxTime }}.</ngx-hint>
+      </div>
+      <div class="demo-field">
+        <label>Maximum allowed time</label>
+        <ngx-time-picker
+          [(ngModel)]="maxTime"
+          [min]="minTime"
+          name="maxTime"></ngx-time-picker>
+        <ngx-hint>Cannot be earlier than {{ minTime }}.</ngx-hint>
+      </div>
+    </div>
+
     <h3>Input mode</h3>
     <p>Allowed time: {{ minTime }} – {{ maxTime }} (inclusive).</p>
     <form [formGroup]="form">
