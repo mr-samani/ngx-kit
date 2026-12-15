@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
-  FormBuilder,
+  FormControl,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
@@ -38,20 +38,19 @@ import {
     NgxHint,
     NgxError,
   ],
-  providers: [],
 })
-export class TimePickerComponent implements OnInit {
+export class TimePickerComponent {
   protected readonly sourceFiles: ExampleSourceFile[] = [
     { label: 'TS', path: 'examples/time-picker/time-picker.ts', language: 'typescript' },
     { label: 'HTML', path: 'examples/time-picker/time-picker.html', language: 'html' },
   ];
 
-  form: FormGroup;
-  constructor(fb: FormBuilder) {
-    this.form = fb.group({
-      time: [undefined, [Validators.required]],
-    });
-  }
+  readonly minTime = '09:00';
+  readonly maxTime = '17:00';
 
-  ngOnInit(): void {}
+  readonly form = new FormGroup({
+    time: new FormControl<string | null>('09:30', Validators.required),
+  });
+
+  inlineTime = '14:30';
 }
