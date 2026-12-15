@@ -118,6 +118,10 @@
 
 .clock-number {
   cursor: pointer;
+
+  &.disabled {
+    opacity: 0.28;
+  }
 }
 
 .clock-number circle {
