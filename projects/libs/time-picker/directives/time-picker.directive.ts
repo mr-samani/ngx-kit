@@ -82,11 +82,27 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     this.destroy();
   }
 
+  private openedOnFocus = false;
+
+  @HostListener('focus')
+  onFocus() {
+    if (this.openOnCLick() && !this.isDisabled && !this.pickerRef) {
+      this.openedOnFocus = true;
+      this.toggle();
+    }
+  }
+
   @HostListener('click', ['$event'])
   onClick(ev: Event) {
     if (this.openOnCLick() && !this.isDisabled) {
       ev.stopPropagation();
       ev.preventDefault();
+
+      if (this.openedOnFocus) {
+        this.openedOnFocus = false;
+        return;
+      }
+
       this.toggle();
     }
   }
