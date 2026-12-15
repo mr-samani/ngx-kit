@@ -36,10 +36,10 @@ export const appConfig: ApplicationConfig = {
 
 `[ngxInputTimePicker]` is a full `ControlValueAccessor` + `Validator`, so it works with `ngModel`/`formControl`/`formControlName`. The value is always a string in `HH:MM` (24h) form, e.g. `'14:35'`. Both inline and input-attached pickers accept inclusive `min`/`max` bounds (for example, `min="09:00" max="17:30"`). Values outside the range are rejected by the picker and reported through Angular Forms as `minTime` or `maxTime`; malformed bounds and `min > max` are also validation errors.
 
-If the typed text isn't a valid time, the control gets a `{ invalid: true }` error (in addition to whatever built-in validators like `Validators.required` you add yourself):
+If the typed text isn't a valid time, the control gets a `{ invalidTime: true }` error (in addition to whatever built-in validators like `Validators.required` you add yourself):
 
 ```html
-@if (form.get('time')?.hasError('invalid')) {
+@if (form.get('time')?.hasError('invalidTime')) {
 <div class="text-danger">Invalid time</div>
 } @if (form.get('time')?.hasError('required')) {
 <div class="text-danger">Time is required</div>
