@@ -54,7 +54,7 @@ describe('NgxInputTimePicker directive', () => {
 
     it('should return { invalid: true } for garbage input typed by the user', () => {
       directive.writeValue('not-a-time');
-      expect(directive.validate({} as any)).toEqual({ invalid: true });
+      expect(directive.validate({} as any)).toEqual({ invalidTime: true });
     });
   });
 
