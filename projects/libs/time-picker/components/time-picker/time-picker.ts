@@ -72,6 +72,12 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
    */
   readonly minuteStep = input(this.config.minuteStep);
 
+  /** Inclusive lower time boundary in HH:mm format. */
+  readonly min = input<string | null>(null);
+
+  /** Inclusive upper time boundary in HH:mm format. */
+  readonly max = input<string | null>(null);
+
   /**
    * Whether the clock is disabled.
    */
@@ -236,16 +242,53 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     }
 
     const normalized = normalizeTime(value);
-
-    if (normalized === null) {
-      // invalid value
-      return;
-    }
-
-    this.value.set(normalized);
+    // Keep malformed/out-of-range external values so Angular Forms can report
+    // the validation error instead of silently retaining a stale value.
+    this.value.set(normalized ?? value);
   }
   validate(control: AbstractControl): ValidationErrors | null {
+    const raw = this.value();
+    if (!raw) return null;
+
+    const normalized = normalizeTime(raw);
+    if (normalized === null) return { invalidTime: true };
+
+    const valueMinutes = this.toMinutes(normalized);
+    const min = this.min();
+    const max = this.max();
+    const minMinutes = min === null ? null : this.toMinutes(min);
+    const maxMinutes = max === null ? null : this.toMinutes(max);
+
+    if (min !== null && minMinutes === null) return { invalidMin: true };
+    if (max !== null && maxMinutes === null) return { invalidMax: true };
+    if (minMinutes !== null && maxMinutes !== null && minMinutes > maxMinutes) {
+      return { minMaxRange: true };
+    }
+    if (minMinutes !== null && valueMinutes < minMinutes) {
+      return { minTime: { min, actual: normalized } };
+    }
+    if (maxMinutes !== null && valueMinutes > maxMinutes) {
+      return { maxTime: { max, actual: normalized } };
+    }
     return null;
+  }
+
+  private toMinutes(value: string): number | null {
+    const normalized = normalizeTime(value);
+    if (normalized === null) return null;
+    const [hour, minute] = normalized.split(':').map(Number);
+    return hour * 60 + minute;
+  }
+
+  private isWithinRange(hour: number, minute: number): boolean {
+    const value = hour * 60 + minute;
+    const min = this.min();
+    const max = this.max();
+    const minValue = min === null ? null : this.toMinutes(min);
+    const maxValue = max === null ? null : this.toMinutes(max);
+    return (minValue === null || value >= minValue) &&
+      (maxValue === null || value <= maxValue) &&
+      !(minValue !== null && maxValue !== null && minValue > maxValue);
   }
   registerOnChange(fn: any): void {
     this._onChange = fn;
@@ -446,6 +489,8 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     const h = String(hour).padStart(2, '0');
     const m = String(minute).padStart(2, '0');
 
+    if (!this.isWithinRange(hour, minute)) return;
+
     this.value.set(`${h}:${m}`);
   }
 
@@ -518,11 +563,10 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
       }
     }
 
-    const value = `${String(newHour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
-
-    this.value.set(value);
+    this.setTime(newHour, minute);
   }
   ok() {
+    if (this.validate({} as AbstractControl)) return;
     this.change.emit(this.value());
     this._onChange(this.value());
   }
