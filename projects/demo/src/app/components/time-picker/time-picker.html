@@ -17,17 +17,27 @@
       <div class="demo-grid">
         <div class="demo-field">
           <label class="demo-field-label" for="min-time">Minimum time</label>
-          <input
-            id="min-time"
-            class="form-control"
-            type="text"
-            placeholder="09:00"
-            aria-label="Minimum allowed time"
-            ngxInputTimePicker
-            [max]="maxTime"
-            [(ngModel)]="minTime"
-            #minPicker="ngxInputTimePicker"
-            #minT="ngModel" />
+          <div class="ngx-input-group">
+            <input
+              id="min-time"
+              class="form-control"
+              type="text"
+              placeholder="09:00"
+              aria-label="Minimum allowed time"
+              ngxInputTimePicker
+              [max]="maxTime"
+              [(ngModel)]="minTime"
+              #minPicker="ngxInputTimePicker"
+              #minT="ngModel" />
+            <button
+              type="button"
+              class="ngx-group-text pointer"
+              aria-label="Clear time"
+              (click)="minTime = ''">
+              ×
+            </button>
+          </div>
+
           @if (minT.hasError('max')) {
             <span class="demo-field-hint" role="alert">
               The minimum cannot exceed {{ maxTime }}.
@@ -37,17 +47,27 @@
 
         <div class="demo-field">
           <label class="demo-field-label" for="max-time">Maximum time</label>
-          <input
-            id="max-time"
-            class="form-control"
-            type="text"
-            placeholder="17:00"
-            aria-label="Maximum allowed time"
-            ngxInputTimePicker
-            [min]="minTime"
-            [(ngModel)]="maxTime"
-            #maxPicker="ngxInputTimePicker"
-            #maxT="ngModel" />
+          <div class="ngx-input-group">
+            <input
+              id="max-time"
+              class="form-control"
+              type="text"
+              placeholder="17:00"
+              aria-label="Maximum allowed time"
+              ngxInputTimePicker
+              [min]="minTime"
+              [(ngModel)]="maxTime"
+              #maxPicker="ngxInputTimePicker"
+              #maxT="ngModel" />
+            <button
+              type="button"
+              class="ngx-group-text pointer"
+              aria-label="Clear time"
+              (click)="maxTime = ''">
+              ×
+            </button>
+          </div>
+
           @if (maxT.hasError('max')) {
             <span class="demo-field-hint" role="alert">
               The maximum cannot be earlier than {{ minTime }}.
@@ -56,6 +76,9 @@
         </div>
       </div>
 
+      <br />
+      <br />
+      <br />
       <hr />
       <div class="demo-field">
         <div class="demo-field-hint">
@@ -75,15 +98,8 @@
               ngxInputTimePicker
               [min]="minTime"
               [max]="maxTime"
-              [openOnCLick]="false"
+              format="24"
               #rangePicker="ngxInputTimePicker" />
-            <button
-              type="button"
-              class="ngx-group-text pointer"
-              aria-label="Open time picker"
-              (click)="rangePicker.toggle()">
-              ◷
-            </button>
             <button
               type="button"
               class="ngx-group-text pointer"
@@ -124,7 +140,7 @@
       <ngx-time-picker
         id="standalone-inline-time"
         aria-label="Standalone inline time picker"
-        format="24"
+        format="12"
         [(ngModel)]="inlineTime"
         name="standalone-inline-time"></ngx-time-picker>
       <div class="demo-field">
