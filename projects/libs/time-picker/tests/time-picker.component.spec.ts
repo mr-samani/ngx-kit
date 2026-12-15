@@ -40,7 +40,7 @@ describe('NgxInputTimePickerComponent', () => {
       component.writeValue('18:30');
       component.writeValue('99:99');
       expect(component.value()).toBe('99:99');
-      expect(component.validate({} as any)).toEqual({ invalidTime: true });
+      expect(component.validate({ value: component.value() } as any)).toEqual({ invalidTime: true });
     });
   });
 
@@ -201,6 +201,22 @@ describe('NgxInputTimePickerComponent', () => {
       fixture.componentRef.setInput('min', '18:00');
       fixture.componentRef.setInput('max', '08:00');
       expect(component.validate({} as any)).toEqual({ minMaxRange: true });
+    });
+
+    it('keeps the selected value and reports an error when max changes', () => {
+      fixture.componentRef.setInput('min', '09:00');
+      fixture.componentRef.setInput('max', '17:00');
+      component.writeValue('14:30');
+
+      expect(component.validate({ value: '14:30' } as any)).toBeNull();
+
+      fixture.componentRef.setInput('max', '10:00');
+      fixture.detectChanges();
+
+      expect(component.value()).toBe('14:30');
+      expect(component.validate({ value: '14:30' } as any)).toEqual({
+        maxTime: { max: '10:00', actual: '14:30' },
+      });
     });
 
     it('does not allow selecting a time outside the configured range', () => {
