@@ -6,114 +6,119 @@
     <section class="demo-section">
       <header class="demo-section-header">
         <div>
-          <h2 class="demo-section-title">Time picker</h2>
+          <h2 class="demo-section-title">Range validation</h2>
           <p class="demo-section-description">
-            Select a time from the popup or use the inline clock. Adjust the minimum and maximum
-            times below; each boundary picker is constrained by the other boundary.
+            Set a minimum and maximum time, then try selecting a value inside or outside that range.
+            The boundary inputs constrain one another.
           </p>
         </div>
       </header>
 
       <div class="demo-grid">
         <div class="demo-field">
-          <label class="demo-field-label" for="time-format">Time format</label>
-          <select id="time-format" class="demo-select" name="format" [(ngModel)]="format">
-            <option value="12">12-hour</option>
-            <option value="24">24-hour</option>
-          </select>
-        </div>
-
-        <div class="demo-field">
-          <span class="demo-field-label">Minimum allowed time</span>
-          <ngx-time-picker
+          <label class="demo-field-label" for="min-time">Minimum time</label>
+          <input
+            id="min-time"
+            class="form-control"
+            type="text"
+            placeholder="09:00"
             aria-label="Minimum allowed time"
+            ngxInputTimePicker
+            [max]="maxTime"
             [(ngModel)]="minTime"
-            [format]="format"
-            [max]="maxTime"
-            name="minTime"></ngx-time-picker>
-          <span class="demo-field-hint">Cannot be later than {{ maxTime }}.</span>
+            [openOnCLick]="false"
+            #minPicker="ngxInputTimePicker" />
+          <span class="demo-field-hint">The minimum cannot exceed {{ maxTime }}.</span>
+          <button type="button" class="demo-button" (click)="minPicker.toggle()">
+            Choose minimum
+          </button>
         </div>
 
         <div class="demo-field">
-          <span class="demo-field-label">Maximum allowed time</span>
-          <ngx-time-picker
+          <label class="demo-field-label" for="max-time">Maximum time</label>
+          <input
+            id="max-time"
+            class="form-control"
+            type="text"
+            placeholder="17:00"
             aria-label="Maximum allowed time"
+            ngxInputTimePicker
+            [min]="minTime"
             [(ngModel)]="maxTime"
-            [format]="format"
-            [min]="minTime"
-            name="maxTime"></ngx-time-picker>
-          <span class="demo-field-hint">Cannot be earlier than {{ minTime }}.</span>
+            [openOnCLick]="false"
+            #maxPicker="ngxInputTimePicker" />
+          <span class="demo-field-hint">The maximum cannot be earlier than {{ minTime }}.</span>
+          <button type="button" class="demo-button" (click)="maxPicker.toggle()">
+            Choose maximum
+          </button>
         </div>
+      </div>
 
-        <div class="demo-field">
-          <div class="demo-field-hint">
-            Allowed range: {{ minTime }} – {{ maxTime }} (inclusive)
+      <div class="demo-field">
+        <div class="demo-field-hint">
+          Allowed interval: <strong>{{ minTime }}</strong> – <strong>{{ maxTime }}</strong>
+          <span>(inclusive)</span>
+        </div>
+        <form [formGroup]="form">
+          <label class="demo-field-label" for="range-time">Time to validate</label>
+          <div class="ngx-input-group">
+            <input
+              id="range-time"
+              class="form-control"
+              formControlName="time"
+              ngxInputTimePicker
+              [min]="minTime"
+              [max]="maxTime"
+              [openOnCLick]="false"
+              #rangePicker="ngxInputTimePicker" />
+            <button
+              type="button"
+              class="ngx-group-text pointer"
+              aria-label="Open time picker"
+              (click)="rangePicker.toggle()">◷</button>
+            <button
+              type="button"
+              class="ngx-group-text pointer"
+              aria-label="Clear time"
+              (click)="form.controls.time.reset()">×</button>
           </div>
-          <form [formGroup]="form">
-            <label class="demo-field-label" for="selected-time">Selected time</label>
-            <div class="ngx-input-group">
-              <input
-                id="selected-time"
-                class="form-control"
-                formControlName="time"
-                ngxInputTimePicker
-                [format]="format"
-                [min]="minTime"
-                [max]="maxTime"
-                [openOnCLick]="false"
-                #timePicker="ngxInputTimePicker" />
-              <button
-                type="button"
-                class="ngx-group-text pointer"
-                aria-label="Open time picker"
-                (click)="timePicker.toggle()">
-                <span aria-hidden="true">◷</span>
-              </button>
-              <button
-                type="button"
-                class="ngx-group-text pointer"
-                aria-label="Clear selected time"
-                (click)="form.controls.time.reset()">
-                <span aria-hidden="true">×</span>
-              </button>
-            </div>
-          </form>
+        </form>
 
-          @if (form.controls.time.touched && form.controls.time.hasError('required')) {
-            <p class="demo-field-hint" role="alert">A time is required.</p>
-          }
-          @if (form.controls.time.touched && form.controls.time.hasError('invalidTime')) {
-            <p class="demo-field-hint" role="alert">Enter a valid time.</p>
-          }
-          @if (form.controls.time.touched && form.controls.time.hasError('minTime')) {
-            <p class="demo-field-hint" role="alert">Time must be {{ minTime }} or later.</p>
-          }
-          @if (form.controls.time.touched && form.controls.time.hasError('maxTime')) {
-            <p class="demo-field-hint" role="alert">Time must be {{ maxTime }} or earlier.</p>
-          }
-        </div>
+        @if (form.controls.time.touched && form.controls.time.hasError('required')) {
+          <p class="demo-field-hint" role="alert">A time is required.</p>
+        }
+        @if (form.controls.time.touched && form.controls.time.hasError('invalidTime')) {
+          <p class="demo-field-hint" role="alert">Enter a valid time.</p>
+        }
+        @if (form.controls.time.touched && form.controls.time.hasError('minTime')) {
+          <p class="demo-field-hint" role="alert">Choose {{ minTime }} or later.</p>
+        }
+        @if (form.controls.time.touched && form.controls.time.hasError('maxTime')) {
+          <p class="demo-field-hint" role="alert">Choose {{ maxTime }} or earlier.</p>
+        }
+      </div>
+    </section>
 
-        <div class="demo-field">
-          <span class="demo-field-label">Inline clock</span>
-          <ngx-time-picker
-            id="inline-time"
-            aria-label="Inline time picker"
-            [(ngModel)]="inlineTime"
-            [format]="format"
-            [min]="minTime"
-            [max]="maxTime"
-            name="inline-time"></ngx-time-picker>
-          <div class="demo-grid">
-            <div class="demo-field">
-              <span class="demo-field-label">Popup value</span>
-              <pre class="demo-result" aria-live="polite">{{ form.controls.time.value || '—' }}</pre>
-            </div>
-            <div class="demo-field">
-              <span class="demo-field-label">Inline value</span>
-              <pre class="demo-result" aria-live="polite">{{ inlineTime }}</pre>
-            </div>
-          </div>
+    <section class="demo-section">
+      <header class="demo-section-header">
+        <div>
+          <h2 class="demo-section-title">Inline time picker</h2>
+          <p class="demo-section-description">
+            This is a standalone inline picker. It has its own value and is not affected by the
+            minimum or maximum settings above.
+          </p>
         </div>
+      </header>
+
+      <ngx-time-picker
+        id="standalone-inline-time"
+        aria-label="Standalone inline time picker"
+        format="24"
+        [(ngModel)]="inlineTime"
+        name="standalone-inline-time"></ngx-time-picker>
+      <div class="demo-field">
+        <span class="demo-field-label">Selected inline value</span>
+        <pre class="demo-result" aria-live="polite">{{ inlineTime }}</pre>
       </div>
     </section>
   </div>
