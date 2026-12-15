@@ -8,8 +8,8 @@
         <div>
           <h2 class="demo-section-title">Time picker</h2>
           <p class="demo-section-description">
-            Select a time from the popup or use the inline clock. Choose a 12-hour or 24-hour
-            display. Both pickers are restricted to the configured time range.
+            Select a time from the popup or use the inline clock. Adjust the minimum and maximum
+            times below; each boundary picker is constrained by the other boundary.
           </p>
         </div>
       </header>
@@ -21,11 +21,34 @@
             <option value="12">12-hour</option>
             <option value="24">24-hour</option>
           </select>
+        </div>
 
+        <div class="demo-field">
+          <span class="demo-field-label">Minimum allowed time</span>
+          <ngx-time-picker
+            aria-label="Minimum allowed time"
+            [(ngModel)]="minTime"
+            [format]="format"
+            [max]="maxTime"
+            name="minTime"></ngx-time-picker>
+          <span class="demo-field-hint">Cannot be later than {{ maxTime }}.</span>
+        </div>
+
+        <div class="demo-field">
+          <span class="demo-field-label">Maximum allowed time</span>
+          <ngx-time-picker
+            aria-label="Maximum allowed time"
+            [(ngModel)]="maxTime"
+            [format]="format"
+            [min]="minTime"
+            name="maxTime"></ngx-time-picker>
+          <span class="demo-field-hint">Cannot be earlier than {{ minTime }}.</span>
+        </div>
+
+        <div class="demo-field">
           <div class="demo-field-hint">
             Allowed range: {{ minTime }} – {{ maxTime }} (inclusive)
           </div>
-
           <form [formGroup]="form">
             <label class="demo-field-label" for="selected-time">Selected time</label>
             <div class="ngx-input-group">
@@ -83,9 +106,7 @@
           <div class="demo-grid">
             <div class="demo-field">
               <span class="demo-field-label">Popup value</span>
-              <pre class="demo-result" aria-live="polite">{{
-                form.controls.time.value || '—'
-              }}</pre>
+              <pre class="demo-result" aria-live="polite">{{ form.controls.time.value || '—' }}</pre>
             </div>
             <div class="demo-field">
               <span class="demo-field-label">Inline value</span>
