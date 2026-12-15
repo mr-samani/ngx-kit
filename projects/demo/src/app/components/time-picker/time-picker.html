@@ -9,7 +9,7 @@
           <h2 class="demo-section-title">Time picker</h2>
           <p class="demo-section-description">
             Select a time from the popup or use the inline clock. Choose a 12-hour or 24-hour
-            display.
+            display. Both pickers are restricted to the configured time range.
           </p>
         </div>
       </header>
@@ -22,6 +22,9 @@
             <option value="24">24-hour</option>
           </select>
 
+          <div class="demo-field-hint">
+            Allowed range: {{ minTime }} – {{ maxTime }} (inclusive)
+          </div>
 
           <form [formGroup]="form">
             <label class="demo-field-label" for="selected-time">Selected time</label>
@@ -32,6 +35,8 @@
                 formControlName="time"
                 ngxInputTimePicker
                 [format]="format"
+                [min]="minTime"
+                [max]="maxTime"
                 [openOnCLick]="false"
                 #timePicker="ngxInputTimePicker" />
               <button
@@ -51,8 +56,17 @@
             </div>
           </form>
 
-          @if (form.controls.time.touched && form.controls.time.invalid) {
-            <p class="demo-field-hint" role="status">A time is required.</p>
+          @if (form.controls.time.touched && form.controls.time.hasError('required')) {
+            <p class="demo-field-hint" role="alert">A time is required.</p>
+          }
+          @if (form.controls.time.touched && form.controls.time.hasError('invalidTime')) {
+            <p class="demo-field-hint" role="alert">Enter a valid time.</p>
+          }
+          @if (form.controls.time.touched && form.controls.time.hasError('minTime')) {
+            <p class="demo-field-hint" role="alert">Time must be {{ minTime }} or later.</p>
+          }
+          @if (form.controls.time.touched && form.controls.time.hasError('maxTime')) {
+            <p class="demo-field-hint" role="alert">Time must be {{ maxTime }} or earlier.</p>
           }
         </div>
 
@@ -63,6 +77,8 @@
             aria-label="Inline time picker"
             [(ngModel)]="inlineTime"
             [format]="format"
+            [min]="minTime"
+            [max]="maxTime"
             name="inline-time"></ngx-time-picker>
           <div class="demo-grid">
             <div class="demo-field">
