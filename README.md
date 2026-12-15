@@ -15,7 +15,7 @@
 ngx-kit provides reusable building blocks for Angular applications without requiring an application to adopt a complete UI framework. Features are exposed through secondary entry points, so applications can import the pieces they actually use.
 
 The library targets **Angular 22 or later** and RxJS 7.8 or later.
-
+ 
 ## Feature catalogue
 
 | Entry point | Functionality |
