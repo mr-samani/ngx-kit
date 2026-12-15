@@ -73,10 +73,10 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
   readonly minuteStep = input(this.config.minuteStep);
 
   /** Inclusive lower time boundary in HH:mm format. */
-  readonly min = input<string | null>(null);
+  readonly min = model<string | null>(null);
 
   /** Inclusive upper time boundary in HH:mm format. */
-  readonly max = input<string | null>(null);
+  readonly max = model<string | null>(null);
 
   /**
    * Whether the clock is disabled.
