@@ -9,11 +9,13 @@ import { NgxInputTimePicker } from '../directives/time-picker.directive';
   standalone: true,
   imports: [FormsModule, NgxInputTimePicker],
   template: `
-    <input ngxInputTimePicker [(ngModel)]="value" [openOnCLick]="false" #dp="ngxInputTimePicker" />
+    <input ngxInputTimePicker [(ngModel)]="value" [openOnCLick]="false" [min]="min" [max]="max" #dp="ngxInputTimePicker" />
   `,
 })
 class HostComponent {
   value: string | null = null;
+  min: string | null = null;
+  max: string | null = null;
 }
 
 describe('NgxInputTimePicker directive', () => {
@@ -45,14 +47,14 @@ describe('NgxInputTimePicker directive', () => {
       expect(directive.validate({} as any)).toBeNull();
     });
 
-    it('should return { invalid: true } for a malformed time string', () => {
+    it('should return { invalidTime: true } for a malformed time string', () => {
       directive.writeValue('99:99');
-      expect(directive.validate({} as any)).toEqual({ invalid: true });
+      expect(directive.validate({} as any)).toEqual({ invalidTime: true });
     });
 
     it('should return { invalid: true } for garbage input typed by the user', () => {
       directive.writeValue('not-a-time');
-      expect(directive.validate({} as any)).toEqual({ invalid: true });
+      expect(directive.validate({} as any)).toEqual({ invalidTime: true });
     });
   });
 
@@ -84,6 +86,28 @@ describe('NgxInputTimePicker directive', () => {
       directive.setDisabledState(false);
       expect((inputEl.nativeElement as HTMLInputElement).hasAttribute('disabled')).toBe(false);
     });
+  });
+
+  it('validates min/max bounds inclusively and reports range violations', () => {
+    fixture.componentInstance.min = '09:00';
+    fixture.componentInstance.max = '17:00';
+    fixture.detectChanges();
+    directive.writeValue('09:00');
+    expect(directive.validate({} as any)).toBeNull();
+    directive.writeValue('08:59');
+    expect(directive.validate({} as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });
+    directive.writeValue('17:01');
+    expect(directive.validate({} as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });
+  });
+
+  it('reports malformed bounds and min greater than max', () => {
+    fixture.componentInstance.min = '25:00';
+    fixture.detectChanges();
+    expect(directive.validate({} as any)).toEqual({ invalidMin: true });
+    fixture.componentInstance.min = '18:00';
+    fixture.componentInstance.max = '08:00';
+    fixture.detectChanges();
+    expect(directive.validate({} as any)).toEqual({ minMaxRange: true });
   });
 
   it('clicking the input should not open the picker when openOnCLick is false', () => {

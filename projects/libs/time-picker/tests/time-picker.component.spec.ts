@@ -36,10 +36,11 @@ describe('NgxInputTimePickerComponent', () => {
       expect(component.value()).toBe('12:00');
     });
 
-    it('should silently ignore an invalid value (keep the previous one)', () => {
+    it('should retain an invalid external value so the form validator can report it', () => {
       component.writeValue('18:30');
       component.writeValue('99:99');
-      expect(component.value()).toBe('18:30');
+      expect(component.value()).toBe('99:99');
+      expect(component.validate({} as any)).toEqual({ invalidTime: true });
     });
   });
 
@@ -173,6 +174,41 @@ describe('NgxInputTimePickerComponent', () => {
     it('setDisabledState should update isDisabled', () => {
       component.setDisabledState(true);
       expect(component.isDisabled).toBe(true);
+    });
+  });
+  describe('min/max validation', () => {
+    it('accepts values on the inclusive boundaries', () => {
+      fixture.componentRef.setInput('min', '09:00');
+      fixture.componentRef.setInput('max', '17:00');
+      component.writeValue('09:00');
+      expect(component.validate({} as any)).toBeNull();
+      component.writeValue('17:00');
+      expect(component.validate({} as any)).toBeNull();
+    });
+
+    it('reports values below min and above max', () => {
+      fixture.componentRef.setInput('min', '09:00');
+      fixture.componentRef.setInput('max', '17:00');
+      component.writeValue('08:59');
+      expect(component.validate({} as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });
+      component.writeValue('17:01');
+      expect(component.validate({} as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });
+    });
+
+    it('rejects invalid bounds and an inverted range', () => {
+      fixture.componentRef.setInput('min', '25:00');
+      expect(component.validate({} as any)).toEqual({ invalidMin: true });
+      fixture.componentRef.setInput('min', '18:00');
+      fixture.componentRef.setInput('max', '08:00');
+      expect(component.validate({} as any)).toEqual({ minMaxRange: true });
+    });
+
+    it('does not allow selecting a time outside the configured range', () => {
+      fixture.componentRef.setInput('min', '09:00');
+      fixture.componentRef.setInput('max', '17:00');
+      component.writeValue('10:00');
+      component.selectHour(8);
+      expect(component.value()).toBe('10:00');
     });
   });
 });

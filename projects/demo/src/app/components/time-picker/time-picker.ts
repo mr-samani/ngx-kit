@@ -29,11 +29,13 @@ export class TimePickerComponent {
     { label: 'HTML', path: 'examples/time-picker/time-picker.html', language: 'html' },
   ];
 
+  minTime = '09:00';
+  maxTime = '17:00';
+
   readonly form = new FormGroup({
     time: new FormControl<string | null>('09:30', Validators.required),
   });
 
   format: '12' | '24' = '12';
   inlineTime = '14:30';
- 
 }
