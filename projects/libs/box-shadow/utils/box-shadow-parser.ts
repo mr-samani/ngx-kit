@@ -1,5 +1,5 @@
 import { extractCssColors } from 'ngx-kit/core';
-import  { BoxShadow } from '../contracts/BoxShadowValue';
+import { BoxShadow } from '../contracts/BoxShadowValue';
 
 export function parseBoxShadow(cssValue: string): BoxShadow[] {
   if (!cssValue || typeof cssValue !== 'string') {

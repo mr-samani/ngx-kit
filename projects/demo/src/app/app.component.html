@@ -1,9 +1,6 @@
 @if (_routerProgressService.isVisible()) {
   <div class="router-progress">
-    <div
-      class="router-progress-bar"
-      [style.width.%]="_routerProgressService.progress()"
-    ></div>
+    <div class="router-progress-bar" [style.width.%]="_routerProgressService.progress()"></div>
   </div>
 }
 <div class="demo-shell">

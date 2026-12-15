@@ -40,7 +40,9 @@ describe('NgxInputTimePickerComponent', () => {
       component.writeValue('18:30');
       component.writeValue('99:99');
       expect(component.value()).toBe('99:99');
-      expect(component.validate({ value: component.value() } as any)).toEqual({ invalidTime: true });
+      expect(component.validate({ value: component.value() } as any)).toEqual({
+        invalidTime: true,
+      });
     });
   });
 

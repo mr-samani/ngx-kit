@@ -18,7 +18,7 @@ import {
 } from '../tokens/dialog.tokens';
 import { NgxDialogComponent } from '../components/ngx-dialog.component';
 
-@Injectable({providedIn:'root'})
+@Injectable({ providedIn: 'root' })
 export class NgxDialogService {
   private readonly overlay = inject(OverlayService);
   private readonly injector = inject(Injector);

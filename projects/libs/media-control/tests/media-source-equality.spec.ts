@@ -35,14 +35,22 @@ describe('mediaSourcesEqual', () => {
   });
 
   it('detects an artist/album-only change (previously ignored)', () => {
-    expect(mediaSourcesEqual([{ src: 'a.mp3', artist: 'X' }], [{ src: 'a.mp3', artist: 'Y' }])).toBe(false);
-    expect(mediaSourcesEqual([{ src: 'a.mp3', album: 'X' }], [{ src: 'a.mp3', album: 'Y' }])).toBe(false);
+    expect(
+      mediaSourcesEqual([{ src: 'a.mp3', artist: 'X' }], [{ src: 'a.mp3', artist: 'Y' }]),
+    ).toBe(false);
+    expect(mediaSourcesEqual([{ src: 'a.mp3', album: 'X' }], [{ src: 'a.mp3', album: 'Y' }])).toBe(
+      false,
+    );
   });
 
   it('detects a requestHeaders change, ignoring key order/case (previously ignored entirely)', () => {
     const a = [{ src: 'a.mp3', requestHeaders: { Authorization: 'Bearer 1', 'X-Trace': 't' } }];
-    const bDifferent = [{ src: 'a.mp3', requestHeaders: { Authorization: 'Bearer 2', 'X-Trace': 't' } }];
-    const bReordered = [{ src: 'a.mp3', requestHeaders: { 'X-Trace': 't', Authorization: 'Bearer 1' } }];
+    const bDifferent = [
+      { src: 'a.mp3', requestHeaders: { Authorization: 'Bearer 2', 'X-Trace': 't' } },
+    ];
+    const bReordered = [
+      { src: 'a.mp3', requestHeaders: { 'X-Trace': 't', Authorization: 'Bearer 1' } },
+    ];
     expect(mediaSourcesEqual(a, bDifferent)).toBe(false);
     expect(mediaSourcesEqual(a, bReordered)).toBe(true);
   });
@@ -50,7 +58,9 @@ describe('mediaSourcesEqual', () => {
 
 describe('extractMediaFileName', () => {
   it('prefers an explicit title', () => {
-    expect(extractMediaFileName({ src: 'https://x.com/a.mp3', title: 'My Track' })).toBe('My Track');
+    expect(extractMediaFileName({ src: 'https://x.com/a.mp3', title: 'My Track' })).toBe(
+      'My Track',
+    );
   });
 
   it('derives a name from the last URL segment, stripping query and hash', () => {
@@ -62,7 +72,7 @@ describe('extractMediaFileName', () => {
     expect(extractMediaFileName({ src: 'https://x.com/song%zz.mp3' })).toBe('song%zz.mp3');
   });
 
-  it('falls back to a File object\'s name', () => {
+  it("falls back to a File object's name", () => {
     const file = new File(['x'], 'my-file.mp3');
     expect(extractMediaFileName({ src: file })).toBe('my-file.mp3');
   });
@@ -71,4 +81,3 @@ describe('extractMediaFileName', () => {
     expect(extractMediaFileName({ src: new Blob(['x']) })).toBe('no name');
   });
 });
-

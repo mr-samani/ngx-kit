@@ -42,7 +42,11 @@ describe('keyboard sorting hops between slots and lists', () => {
       const B = document.querySelector('#a [data-id=B]') as HTMLElement;
       H.key(B, 'ArrowRight');
       H.key(B, 'Escape');
-      return { drops: H.drops.length, order: H.visual(document.getElementById('a')!).join(''), leaks: H.leaks() };
+      return {
+        drops: H.drops.length,
+        order: H.visual(document.getElementById('a')!).join(''),
+        leaks: H.leaks(),
+      };
     });
     expect(r).toEqual({ drops: 0, order: 'AB', leaks: [] });
   });

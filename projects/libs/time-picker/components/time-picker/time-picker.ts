@@ -308,8 +308,7 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     if ((min !== null && minValue === null) || (max !== null && maxValue === null)) return false;
     if (minValue !== null && maxValue !== null && minValue > maxValue) return true;
 
-    return (maxValue !== null && hourStart > maxValue) ||
-      (minValue !== null && hourEnd < minValue);
+    return (maxValue !== null && hourStart > maxValue) || (minValue !== null && hourEnd < minValue);
   }
 
   isMinuteDisabled(minute: number): boolean {
@@ -326,9 +325,11 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     if ((min !== null && minValue === null) || (max !== null && maxValue === null)) {
       return false;
     }
-    return (minValue === null || value >= minValue) &&
+    return (
+      (minValue === null || value >= minValue) &&
       (maxValue === null || value <= maxValue) &&
-      !(minValue !== null && maxValue !== null && minValue > maxValue);
+      !(minValue !== null && maxValue !== null && minValue > maxValue)
+    );
   }
   registerOnChange(fn: any): void {
     this._onChange = fn;

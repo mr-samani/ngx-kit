@@ -33,13 +33,22 @@ afterEach(() => TestBed.resetTestingModule());
 describe('template bindings', () => {
   it('pipe, structural + attribute directives and signals render and react to language/param changes', async () => {
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideI18n({ langs: ['fa', 'en'], defaultLang: 'fa', loader: FakeLoader, storageKey: null })],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideI18n({
+          langs: ['fa', 'en'],
+          defaultLang: 'fa',
+          loader: FakeLoader,
+          storageKey: null,
+        }),
+      ],
     });
     const svc = TestBed.inject(I18nService);
     await svc.use('fa');
     const fx = TestBed.createComponent(Host);
     await fx.whenStable();
-    const q = (id: string) => (fx.nativeElement as HTMLElement).querySelector('#' + id) as HTMLElement;
+    const q = (id: string) =>
+      (fx.nativeElement as HTMLElement).querySelector('#' + id) as HTMLElement;
 
     expect(q('pipe').textContent).toBe('ذخیره');
     expect(q('pipe-params').textContent).toBe('سلام Ali');

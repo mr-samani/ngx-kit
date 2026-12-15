@@ -3,7 +3,6 @@
 Tiny, signal-based, **lazy-scoped** i18n for Angular.
 Flat keys, route-level scopes, pipe, directives, fallbacks and a key extractor CLI
 
-
 - **Route-level scopes, no key prefix.** A module's translations are loaded when its route is created and are used as plain keys (`Request`, not `setting.Request`).
 - **Routes wait for their translations.** One guard on the root route makes navigation resolve only after every scope on the path has loaded. No "missing translation" flashes.
 - **Signals first.** `t()`, `select()`, `translateSignal()` are reactive in `computed`, `effect` and templates. Works zoneless and with `OnPush`.
@@ -42,7 +41,6 @@ Flat keys, route-level scopes, pipe, directives, fallbacks and a key extractor C
 npm i ngx-kit
 ```
 
-
 ## Quick start
 
 **1. Provide it** (`app.config.ts`)
@@ -60,7 +58,7 @@ export const appConfig: ApplicationConfig = {
       langs: ['fa', 'en'],
       defaultLang: 'fa',
       fallbackLangs: ['en'],
-      baseUrl: '/i18n',          // GET /i18n/fa   and   GET /i18n/setting/fa
+      baseUrl: '/i18n', // GET /i18n/fa   and   GET /i18n/setting/fa
     }),
   ],
 };
@@ -76,11 +74,11 @@ import { i18nReadyGuard, provideI18nScope } from 'ngx-kit/lazy-i18n';
 export const routes: Routes = [
   {
     path: '',
-    canActivateChild: [i18nReadyGuard],                 // once, on the root path-less route
+    canActivateChild: [i18nReadyGuard], // once, on the root path-less route
     children: [
       {
         path: 'setting',
-        providers: [provideI18nScope('setting')],       // loads /i18n/setting/{lang}
+        providers: [provideI18nScope('setting')], // loads /i18n/setting/{lang}
         loadChildren: () => import('./setting/setting.routes'),
       },
       {
@@ -103,7 +101,7 @@ import { TR, translateSignal } from 'ngx-kit/lazy-i18n';
 
 @Component({
   selector: 'app-requests',
-  imports: [TR],                                   // pipe + both directives
+  imports: [TR], // pipe + both directives
   template: `
     <h1>{{ 'Request' | tr }}</h1>
     <p>{{ 'welcome' | tr: { name: user.name } }}</p>
@@ -142,7 +140,9 @@ export async function AppInitializer(): Promise<void> {
   // 1) appconfig.json  2) /api/Common/InitialApp  (as you do today)
   const config = await firstValueFrom(http.get<any>(configUrl(platformLocation)));
   AppConst.apiUrl = config.apiUrl; /* … */
-  const resp = await firstValueFrom(http.get<InitialAppDto>(AppConst.apiUrl + '/api/Common/InitialApp'));
+  const resp = await firstValueFrom(
+    http.get<InitialAppDto>(AppConst.apiUrl + '/api/Common/InitialApp'),
+  );
   AppConst.languageList = resp.languages ?? [];
   AppConst.defaultLang = resp.defaultLang ?? 'fa';
 
@@ -150,8 +150,8 @@ export async function AppInitializer(): Promise<void> {
   await i18n.init({
     langs: AppConst.languageList.map((l) => l.culture),
     defaultLang: AppConst.defaultLang,
-    baseUrl: AppConst.apiUrl,          // read at request time, so a value known only now is fine
-    lang: AppConst.currentLanguage,    // optional: user's saved language; ignored if not in `langs`
+    baseUrl: AppConst.apiUrl, // read at request time, so a value known only now is fine
+    lang: AppConst.currentLanguage, // optional: user's saved language; ignored if not in `langs`
   });
 }
 ```
@@ -175,13 +175,13 @@ Notes:
 
 ## Concepts
 
-| Term | Meaning |
-|---|---|
-| **Global file** | `GET {baseUrl}/{lang}`, loaded at startup. |
-| **Scope file** | `GET {baseUrl}/{scope}/{lang}`, loaded when a route registers the scope. |
-| **Flat namespace** | All files are merged at the **root** of one language dictionary. Keys never carry the scope name. |
+| Term                 | Meaning                                                                                                                     |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Global file**      | `GET {baseUrl}/{lang}`, loaded at startup.                                                                                  |
+| **Scope file**       | `GET {baseUrl}/{scope}/{lang}`, loaded when a route registers the scope.                                                    |
+| **Flat namespace**   | All files are merged at the **root** of one language dictionary. Keys never carry the scope name.                           |
 | **Registered scope** | A scope that any route has requested. Registered scopes stay registered, so they are also loaded when the language changes. |
-| **Revision** | A counter signal that changes whenever the language or any dictionary changes. Pipe and directives depend on it. |
+| **Revision**         | A counter signal that changes whenever the language or any dictionary changes. Pipe and directives depend on it.            |
 
 Because the namespace is flat, **two scopes must not define the same key with different values**. In dev mode a warning is logged when that happens. Put shared words (`Save`, `Cancel`) in the global file.
 
@@ -190,8 +190,7 @@ Because the namespace is flat, **two scopes must not define the same key with di
 ### Pipe
 
 ```html
-{{ 'orders.title' | tr }}
-{{ 'hello' | tr: { name: user.name } }}
+{{ 'orders.title' | tr }} {{ 'hello' | tr: { name: user.name } }}
 <button [title]="'common.save' | tr">…</button>
 ```
 
@@ -201,7 +200,8 @@ The view is created once; `t` is a signal-aware function, so only the bindings t
 
 ```html
 <ng-container *tr="let t; prefix: 'orders'">
-  <h1>{{ t('title') }}</h1>                 <!-- orders.title -->
+  <h1>{{ t('title') }}</h1>
+  <!-- orders.title -->
   <p>{{ t('count', { n: items.length }) }}</p>
 </ng-container>
 ```
@@ -227,12 +227,12 @@ import { I18nService, injectT, translateSignal } from 'ngx-kit/lazy-i18n';
 
 class Demo {
   private i18n = inject(I18nService);
-  title  = translateSignal('orders.title');
-  hello  = translateSignal('hello', () => ({ name: this.name() })); // params may read signals
-  t      = injectT();
-  label  = computed(() => this.t('orders.count', { n: this.n() }));
-  lang   = this.i18n.lang;       // Signal<string>
-  dir    = this.i18n.dir;        // Signal<'rtl' | 'ltr'>
+  title = translateSignal('orders.title');
+  hello = translateSignal('hello', () => ({ name: this.name() })); // params may read signals
+  t = injectT();
+  label = computed(() => this.t('orders.count', { n: this.n() }));
+  lang = this.i18n.lang; // Signal<string>
+  dir = this.i18n.dir; // Signal<'rtl' | 'ltr'>
 }
 ```
 
@@ -272,10 +272,11 @@ await i18n.use('en');
 
 ```ts
 provideI18n({
-  langs: ['fa', 'en'], defaultLang: 'fa',
-  fallbackLangs: ['en'],                    // looked up in order
-  missing: (key, lang) => `⚠ ${key}`,       // 'key' (default) | 'empty' | function
-  warnMissing: true,                        // console.warn once per key (default: dev mode)
+  langs: ['fa', 'en'],
+  defaultLang: 'fa',
+  fallbackLangs: ['en'], // looked up in order
+  missing: (key, lang) => `⚠ ${key}`, // 'key' (default) | 'empty' | function
+  warnMissing: true, // console.warn once per key (default: dev mode)
 });
 ```
 
@@ -372,14 +373,14 @@ npx ngx-lazy-i18n-extract --langs fa,en --output src/assets/i18n --input src
 
 What it recognises:
 
-| Source | Extracted |
-|---|---|
-| `{{ 'a.b' \| tr }}` and `(c ? 'a' : 'b') \| tr` | `a.b`, `a`, `b` |
-| `*tr="let t; prefix: 'orders'"` then `t('title')` | `orders.title` |
-| `trKey="a.b"`, `[trKey]="'a.b'"`, with `trPrefix="p"` | `a.b` / `p.a.b` |
-| `i18n.t('a')`, `.select('a')`, `.has('a')`, `.getObject('a')`, `.instant('a')` | `a` |
-| `translateSignal('a')`, `marker('a')` | `a` |
-| `// tr-keys: a, b` or `<!-- tr-keys(prefix): a, b -->` | declares dynamic keys |
+| Source                                                                         | Extracted             |
+| ------------------------------------------------------------------------------ | --------------------- |
+| `{{ 'a.b' \| tr }}` and `(c ? 'a' : 'b') \| tr`                                | `a.b`, `a`, `b`       |
+| `*tr="let t; prefix: 'orders'"` then `t('title')`                              | `orders.title`        |
+| `trKey="a.b"`, `[trKey]="'a.b'"`, with `trPrefix="p"`                          | `a.b` / `p.a.b`       |
+| `i18n.t('a')`, `.select('a')`, `.has('a')`, `.getObject('a')`, `.instant('a')` | `a`                   |
+| `translateSignal('a')`, `marker('a')`                                          | `a`                   |
+| `// tr-keys: a, b` or `<!-- tr-keys(prefix): a, b -->`                         | declares dynamic keys |
 
 Dynamic keys (template strings with `${}`, variables) cannot be known statically. Declare them with a `tr-keys` comment or wrap constants in `marker('key')`:
 
@@ -393,23 +394,23 @@ Add to `package.json` scripts: `"i18n": "ngx-lazy-i18n-extract"`, `"i18n:check":
 
 ## Configuration reference
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `langs` | `string[]` | required before first activation | Supported languages. May be supplied later with `init()`. |
-| `defaultLang` | `string` | required before first activation | Used when nothing is stored or detected. May be supplied later. |
-| `autoInit` | `boolean` | `true` if `langs` and `defaultLang` are given | Add an APP_INITIALIZER that activates the initial language. Provide-time only. |
-| `fallbackLangs` | `string[]` | `[]` | Languages tried, in order, for missing/empty keys. |
-| `missing` | `'key' \| 'empty' \| (key, lang) => string` | `'key'` | What to render for a missing key. |
-| `warnMissing` | `boolean` | `isDevMode()` | Log each missing key once. |
-| `transpile` | `(value, params, lang) => string` | built-in `{{ }}` | Custom message formatter. |
-| `loader` | `Type<I18nLoader>` | `HttpI18nLoader` | Custom loader class. |
-| `baseUrl` | `string` | `'/i18n'` | HTTP loader base. |
-| `fileExtension` | `string` | `'.json'` | HTTP loader extension; `''` for none. |
-| `url` | `(lang, scope?) => string` | none | HTTP loader full URL control. |
-| `retries` | `number` | `1` | Retries per failed request (250 ms delay). |
-| `storageKey` | `string \| null` | `'lazy-i18n.lang'` | Persist language; `null` disables. |
-| `detectBrowserLang` | `boolean` | `false` | Use `navigator.languages` when nothing is stored. |
-| `manageDocument` | `boolean` | `true` | Keep `<html lang dir>` in sync. |
+| Option              | Type                                        | Default                                       | Description                                                                    |
+| ------------------- | ------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
+| `langs`             | `string[]`                                  | required before first activation              | Supported languages. May be supplied later with `init()`.                      |
+| `defaultLang`       | `string`                                    | required before first activation              | Used when nothing is stored or detected. May be supplied later.                |
+| `autoInit`          | `boolean`                                   | `true` if `langs` and `defaultLang` are given | Add an APP_INITIALIZER that activates the initial language. Provide-time only. |
+| `fallbackLangs`     | `string[]`                                  | `[]`                                          | Languages tried, in order, for missing/empty keys.                             |
+| `missing`           | `'key' \| 'empty' \| (key, lang) => string` | `'key'`                                       | What to render for a missing key.                                              |
+| `warnMissing`       | `boolean`                                   | `isDevMode()`                                 | Log each missing key once.                                                     |
+| `transpile`         | `(value, params, lang) => string`           | built-in `{{ }}`                              | Custom message formatter.                                                      |
+| `loader`            | `Type<I18nLoader>`                          | `HttpI18nLoader`                              | Custom loader class.                                                           |
+| `baseUrl`           | `string`                                    | `'/i18n'`                                     | HTTP loader base.                                                              |
+| `fileExtension`     | `string`                                    | `'.json'`                                     | HTTP loader extension; `''` for none.                                          |
+| `url`               | `(lang, scope?) => string`                  | none                                          | HTTP loader full URL control.                                                  |
+| `retries`           | `number`                                    | `1`                                           | Retries per failed request (250 ms delay).                                     |
+| `storageKey`        | `string \| null`                            | `'lazy-i18n.lang'`                            | Persist language; `null` disables.                                             |
+| `detectBrowserLang` | `boolean`                                   | `false`                                       | Use `navigator.languages` when nothing is stored.                              |
+| `manageDocument`    | `boolean`                                   | `true`                                        | Keep `<html lang dir>` in sync.                                                |
 
 ## API reference
 
@@ -421,25 +422,25 @@ Add to `package.json` scripts: `"i18n": "ngx-lazy-i18n-extract"`, `"i18n:check":
 
 **`I18nService`**
 
-| Member | Description |
-|---|---|
-| `lang: Signal<string>` | Active language. |
-| `dir: Signal<'rtl' \| 'ltr'>` | Direction for the active language. |
-| `revision: Signal<number>` | Changes on every language/dictionary change. |
-| `langs: Signal<readonly string[]>` | Supported languages (reactive; may arrive after startup). |
-| `ready: Signal<boolean>` | `true` after the first language is active. |
-| `init({ langs, defaultLang, baseUrl, lang, … })` | Complete the config and activate the first language. Use in your own initializer. |
-| `configure(patch)` | Change options after startup (not `loader`/`autoInit`). |
-| `t(key, params?)` | Translate (reactive). |
-| `instant(key, params?)` | Translate (non-reactive). |
-| `select(key, params?)` | `Signal<string>`; `params` may be a function. |
-| `has(key)` / `getObject(prefix)` | Introspection. |
-| `use(lang)` | Load everything, then activate. |
-| `preload(lang)` | Download without activating. |
-| `registerScope(scope)` | Register and start loading a scope. |
-| `whenReady()` | Resolves when all registered scopes and any in-flight `init()`/`use()` are done. Never rejects. |
-| `setTranslation(lang, dict, merge = true)` | Inject translations manually. |
-| `detectInitialLang()` | Stored, browser (opt-in) or default. |
+| Member                                           | Description                                                                                     |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `lang: Signal<string>`                           | Active language.                                                                                |
+| `dir: Signal<'rtl' \| 'ltr'>`                    | Direction for the active language.                                                              |
+| `revision: Signal<number>`                       | Changes on every language/dictionary change.                                                    |
+| `langs: Signal<readonly string[]>`               | Supported languages (reactive; may arrive after startup).                                       |
+| `ready: Signal<boolean>`                         | `true` after the first language is active.                                                      |
+| `init({ langs, defaultLang, baseUrl, lang, … })` | Complete the config and activate the first language. Use in your own initializer.               |
+| `configure(patch)`                               | Change options after startup (not `loader`/`autoInit`).                                         |
+| `t(key, params?)`                                | Translate (reactive).                                                                           |
+| `instant(key, params?)`                          | Translate (non-reactive).                                                                       |
+| `select(key, params?)`                           | `Signal<string>`; `params` may be a function.                                                   |
+| `has(key)` / `getObject(prefix)`                 | Introspection.                                                                                  |
+| `use(lang)`                                      | Load everything, then activate.                                                                 |
+| `preload(lang)`                                  | Download without activating.                                                                    |
+| `registerScope(scope)`                           | Register and start loading a scope.                                                             |
+| `whenReady()`                                    | Resolves when all registered scopes and any in-flight `init()`/`use()` are done. Never rejects. |
+| `setTranslation(lang, dict, merge = true)`       | Inject translations manually.                                                                   |
+| `detectInitialLang()`                            | Stored, browser (opt-in) or default.                                                            |
 
 ## Testing your app
 
@@ -454,7 +455,9 @@ class TestLoader implements I18nLoader {
 }
 
 TestBed.configureTestingModule({
-  providers: [provideI18n({ langs: ['en'], defaultLang: 'en', loader: TestLoader, storageKey: null })],
+  providers: [
+    provideI18n({ langs: ['en'], defaultLang: 'en', loader: TestLoader, storageKey: null }),
+  ],
 });
 ```
 
@@ -471,17 +474,17 @@ Or call `TestBed.inject(I18nService).setTranslation('en', { a: 'A' })` and `awai
 
 ## Migrating from Transloco
 
-| Transloco | ngx-kit/lazy-i18n |
-|---|---|
-| `provideTransloco(...)` | `provideI18n(...)` |
-| `provideTranslocoScope('x')` | `provideI18nScope('x')` (route `providers`) |
-| `{{ 'x.key' \| transloco }}` | `{{ 'key' \| tr }}` |
-| `*transloco="let t; read: 'x'"` | `*tr="let t; prefix: 'x'"` |
-| `translateSignal('x.key')` | `translateSignal('key')` |
-| `service.selectTranslate()` | `i18n.select()` / `translateSignal()` |
-| `setActiveLang()` | `await i18n.use()` |
-| `TranslocoLoader` | `I18nLoader` |
-| `transloco-keys-manager` | `ngx-lazy-i18n-extract` |
+| Transloco                       | ngx-kit/lazy-i18n                           |
+| ------------------------------- | ------------------------------------------- |
+| `provideTransloco(...)`         | `provideI18n(...)`                          |
+| `provideTranslocoScope('x')`    | `provideI18nScope('x')` (route `providers`) |
+| `{{ 'x.key' \| transloco }}`    | `{{ 'key' \| tr }}`                         |
+| `*transloco="let t; read: 'x'"` | `*tr="let t; prefix: 'x'"`                  |
+| `translateSignal('x.key')`      | `translateSignal('key')`                    |
+| `service.selectTranslate()`     | `i18n.select()` / `translateSignal()`       |
+| `setActiveLang()`               | `await i18n.use()`                          |
+| `TranslocoLoader`               | `I18nLoader`                                |
+| `transloco-keys-manager`        | `ngx-lazy-i18n-extract`                     |
 
 Server files can stay as they are (`/i18n/{scope}/{lang}`). Keys that used to be written with the scope prefix must be written without it, or the scope name must be moved inside your JSON.
 

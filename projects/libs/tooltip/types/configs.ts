@@ -12,5 +12,4 @@ export class NgxTooltipConfig {
   useHtml: boolean = false;
   usePopOver: boolean = true;
   trigger: NgxTooltipTrigger = 'hover';
- 
 }

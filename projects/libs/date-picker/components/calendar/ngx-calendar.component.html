@@ -1,7 +1,11 @@
 <div class="wrapper" [class.is-interacting]="!!interaction">
   <div class="header">
     <div class="nxt-prv-buttons">
-      <button type="button" class="previous dtp-btn" (click)="previous()" [title]="labels().previous">
+      <button
+        type="button"
+        class="previous dtp-btn"
+        (click)="previous()"
+        [title]="labels().previous">
         <ng-template
           [ngTemplateOutlet]="
             config().previousButtonTemplate || defaultPreviousBTNTemplate
@@ -154,7 +158,9 @@
                 ">
                 <span
                   class="event-dot"
-                  [style.background]="item.event.color || item.event.backgroundColor || null"></span>
+                  [style.background]="
+                    item.event.color || item.event.backgroundColor || null
+                  "></span>
                 <span class="event-copy">
                   <strong>{{ item.event.title || labels().untitledEvent }}</strong>
                   <small>
@@ -209,7 +215,7 @@
               [class.continues-before]="event.continuesBefore"
               [class.continues-after]="event.continuesAfter"
               [style.--ev]="event.color || null"
-                    [style.background]="event.backgroundColor || null"
+              [style.background]="event.backgroundColor || null"
               [style.borderColor]="event.borderColor || null"
               [style.color]="event.textColor || null"
               [title]="event.title || ''"
@@ -268,7 +274,7 @@
               [style.insetInlineStart.%]="event.column * (100 / event.columnCount)"
               [style.width.%]="100 / event.columnCount - 1"
               [style.--ev]="event.color || null"
-                    [style.background]="event.backgroundColor || null"
+              [style.background]="event.backgroundColor || null"
               [style.borderColor]="event.borderColor || null"
               [style.color]="event.textColor || null"
               [title]="event.title || ''"

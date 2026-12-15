@@ -1,5 +1,14 @@
 import {
-  Directive, ElementRef, Input, Renderer2, Signal, TemplateRef, ViewContainerRef, effect, inject, signal,
+  Directive,
+  ElementRef,
+  Input,
+  Renderer2,
+  Signal,
+  TemplateRef,
+  ViewContainerRef,
+  effect,
+  inject,
+  signal,
 } from '@angular/core';
 import { I18nService } from '../services/i18n.service';
 import type { Params, TranslateFn } from '../types/types';
@@ -24,7 +33,9 @@ export class TrDirective {
   private readonly svc = inject(I18nService);
   private readonly prefix = signal<string | undefined>(undefined);
   /** `prefix: 'orders'` in the microsyntax. */
-  @Input('trPrefix') set trPrefix(v: string | undefined) { this.prefix.set(v); }
+  @Input('trPrefix') set trPrefix(v: string | undefined) {
+    this.prefix.set(v);
+  }
 
   static ngTemplateContextGuard(_dir: TrDirective, _ctx: unknown): _ctx is TrContext {
     return true;
@@ -52,10 +63,18 @@ export class TrKeyDirective {
   private readonly params = signal<Params | undefined>(undefined);
   private readonly attr = signal<string | undefined>(undefined);
   private readonly prefix = signal<string | undefined>(undefined);
-  @Input('trKey') set trKey(v: string | undefined) { this.key.set(v); }
-  @Input('trParams') set trParams(v: Params | undefined) { this.params.set(v); }
-  @Input('trAttr') set trAttr(v: string | undefined) { this.attr.set(v); }
-  @Input('trPrefix') set trPrefix(v: string | undefined) { this.prefix.set(v); }
+  @Input('trKey') set trKey(v: string | undefined) {
+    this.key.set(v);
+  }
+  @Input('trParams') set trParams(v: Params | undefined) {
+    this.params.set(v);
+  }
+  @Input('trAttr') set trAttr(v: string | undefined) {
+    this.attr.set(v);
+  }
+  @Input('trPrefix') set trPrefix(v: string | undefined) {
+    this.prefix.set(v);
+  }
 
   constructor() {
     const svc = inject(I18nService);

@@ -148,8 +148,6 @@ function removeClassProperty(source: string, propertyName: string): string {
   return result;
 }
 
-
-
 /*--------------------------------------------------*/
 /*----------------------HTML------------------------*/
 /*--------------------------------------------------*/
@@ -157,10 +155,7 @@ function removeClassProperty(source: string, propertyName: string): string {
 export function unwrapExampleShowcaseTag(source: string): string {
   const tagName = 'app-example-showcase';
 
-  const tagPattern = new RegExp(
-    `<\\/?${tagName}\\b[^>]*>`,
-    'gi',
-  );
+  const tagPattern = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
 
   let result = source;
   let match: RegExpExecArray | null;
@@ -168,18 +163,14 @@ export function unwrapExampleShowcaseTag(source: string): string {
   while ((match = tagPattern.exec(result)) !== null) {
     // Closing tag: remove only the tag itself
     if (match[0].startsWith('</')) {
-      result =
-        result.slice(0, match.index) +
-        result.slice(match.index + match[0].length);
+      result = result.slice(0, match.index) + result.slice(match.index + match[0].length);
 
       tagPattern.lastIndex = match.index;
       continue;
     }
 
     // Opening tag: remove only the tag itself
-    result =
-      result.slice(0, match.index) +
-      result.slice(match.index + match[0].length);
+    result = result.slice(0, match.index) + result.slice(match.index + match[0].length);
 
     tagPattern.lastIndex = match.index;
   }

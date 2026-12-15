@@ -42,7 +42,9 @@ export class NgxMediaSessionBridge {
     ms.setActionHandler('pause', safe(actions.pause));
     ms.setActionHandler('previoustrack', safe(actions.previous));
     ms.setActionHandler('nexttrack', safe(actions.next));
-    ms.setActionHandler('seekbackward', (details) => actions.seekBackward(details.seekOffset ?? 10));
+    ms.setActionHandler('seekbackward', (details) =>
+      actions.seekBackward(details.seekOffset ?? 10),
+    );
     ms.setActionHandler('seekforward', (details) => actions.seekForward(details.seekOffset ?? 10));
   }
 
@@ -72,14 +74,14 @@ export class NgxMediaSessionBridge {
     }
     currentOwner = null;
     const ms = navigator.mediaSession;
-    (['play', 'pause', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward'] as const).forEach(
-      (action) => {
-        try {
-          ms.setActionHandler(action, null);
-        } catch {
-          /* older browsers may not support every action name */
-        }
-      },
-    );
+    (
+      ['play', 'pause', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward'] as const
+    ).forEach((action) => {
+      try {
+        ms.setActionHandler(action, null);
+      } catch {
+        /* older browsers may not support every action name */
+      }
+    });
   }
 }

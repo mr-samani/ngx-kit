@@ -10,7 +10,10 @@ import { isBrowser } from '../utils/capabilities';
 import { NgxMediaDecoderRegistry } from '../decoders/decoder-registry';
 
 /** Categories where falling back to a decoder is actually the right call — i.e. the format/codec itself is the problem, not the network or a deliberate cancellation. */
-const DECODER_FALLBACK_CATEGORIES: ReadonlySet<NgxMediaErrorCategory> = new Set(['UNSUPPORTED_FORMAT', 'DECODER']);
+const DECODER_FALLBACK_CATEGORIES: ReadonlySet<NgxMediaErrorCategory> = new Set([
+  'UNSUPPORTED_FORMAT',
+  'DECODER',
+]);
 
 /**
  * Everything the UI component needs, expressed as signals it can bind to
@@ -165,7 +168,9 @@ export class NgxMediaFacade {
       newEngine?.destroy();
       if (generation !== this.loadGeneration) return; // a newer load owns error/state now; this failure is stale
       const mediaError =
-        err instanceof NgxMediaError ? err : new NgxMediaError('UNKNOWN', 'Failed to load media.', err);
+        err instanceof NgxMediaError
+          ? err
+          : new NgxMediaError('UNKNOWN', 'Failed to load media.', err);
       this._error.set(mediaError);
     }
   }
@@ -188,8 +193,15 @@ export class NgxMediaFacade {
    * wrong (a mislabeled or fake extension), so the decision to fall back
    * has to be made from the real failure, not guessed upfront.
    */
-  private async resolveEngine(source: NgxMediaSource, signal: AbortSignal): Promise<NgxMediaEngine> {
-    const native = this.engineFactory.create(this.kind, (fn) => this.zone.runOutsideAngular(fn), this.preload);
+  private async resolveEngine(
+    source: NgxMediaSource,
+    signal: AbortSignal,
+  ): Promise<NgxMediaEngine> {
+    const native = this.engineFactory.create(
+      this.kind,
+      (fn) => this.zone.runOutsideAngular(fn),
+      this.preload,
+    );
     try {
       await native.load(source, signal);
       return native;
@@ -218,7 +230,9 @@ export class NgxMediaFacade {
       await this.engine.play();
       this.mediaSession.setPlaybackState('playing');
     } catch (err) {
-      this._error.set(err instanceof NgxMediaError ? err : new NgxMediaError('UNKNOWN', 'Play failed.', err));
+      this._error.set(
+        err instanceof NgxMediaError ? err : new NgxMediaError('UNKNOWN', 'Play failed.', err),
+      );
     }
   }
 
@@ -289,7 +303,8 @@ export class NgxMediaFacade {
   /** Lazily creates the Web Audio graph — never touched unless a consumer asks for it. Always tied to the CURRENT engine's element; invalidated automatically on every engine swap (see `loadCurrent`). */
   getWebAudioGraph(): NgxWebAudioGraph {
     const el = this.mediaElement();
-    if (!el) throw new NgxMediaError('MEDIA', 'No active media element to attach a Web Audio graph to.');
+    if (!el)
+      throw new NgxMediaError('MEDIA', 'No active media element to attach a Web Audio graph to.');
     if (!this.webAudio) this.webAudio = new NgxWebAudioGraph(el);
     return this.webAudio;
   }

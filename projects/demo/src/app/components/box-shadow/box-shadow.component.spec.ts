@@ -15,7 +15,7 @@ describe('BoxShadowComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [BoxShadowComponent,ExampleShowcaseComponent, FormsModule, NgxShadowBox],
+      imports: [BoxShadowComponent, ExampleShowcaseComponent, FormsModule, NgxShadowBox],
     }).compileComponents();
     fixture = TestBed.createComponent(BoxShadowComponent);
     component = fixture.componentInstance;

@@ -67,7 +67,9 @@ describe('NgxMediaFacade — decoder fallback policy (format failures only, neve
   });
 
   it('DECODER (decode failure) -> decoder IS tried', async () => {
-    const { facade, decoder } = setupWithNativeFailure(new NgxMediaError('DECODER', 'could not decode'));
+    const { facade, decoder } = setupWithNativeFailure(
+      new NgxMediaError('DECODER', 'could not decode'),
+    );
     facade.setPlaylist([AUDIO_SOURCE], 0, true);
     await new Promise((r) => setTimeout(r, 0));
     await new Promise((r) => setTimeout(r, 0));
@@ -75,7 +77,9 @@ describe('NgxMediaFacade — decoder fallback policy (format failures only, neve
   });
 
   it('NETWORK failure (e.g. 404/CORS) -> decoder is NOT tried', async () => {
-    const { facade, decoder } = setupWithNativeFailure(new NgxMediaError('NETWORK', 'could not fetch'));
+    const { facade, decoder } = setupWithNativeFailure(
+      new NgxMediaError('NETWORK', 'could not fetch'),
+    );
     facade.setPlaylist([AUDIO_SOURCE], 0, true);
     await new Promise((r) => setTimeout(r, 0));
     await new Promise((r) => setTimeout(r, 0));
@@ -165,14 +169,7 @@ describe('NgxMediaFacade — next() while a previous load is still in flight (ra
     });
 
     const facade = TestBed.inject(NgxMediaFacade);
-    facade.setPlaylist(
-      [
-        { src: 'a.mp3' },
-        { src: 'b.mp3' },
-      ],
-      0,
-      true,
-    );
+    facade.setPlaylist([{ src: 'a.mp3' }, { src: 'b.mp3' }], 0, true);
     await new Promise((r) => setTimeout(r, 0));
     expect(currentEngine.destroy).not.toHaveBeenCalled();
 

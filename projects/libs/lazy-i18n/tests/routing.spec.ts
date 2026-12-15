@@ -7,11 +7,29 @@ import { I18nService, i18nReadyGuard, provideI18n, provideI18nScope } from '../p
 import { FakeLoader } from './fake-loader.testing';
 
 let seen: Record<string, string> = {};
-@Component({ selector: 'a-1', template: '' }) class A { constructor() { seen = { request: inject(I18nService).instant('request') }; } }
-@Component({ selector: 'a-2', template: '' }) class B { constructor() { seen = { request: inject(I18nService).instant('request') }; } }
-@Component({ selector: 'a-3', template: '' }) class C { constructor() { seen = { title: inject(I18nService).instant('title') }; } }
+@Component({ selector: 'a-1', template: '' })
+class A {
+  constructor() {
+    seen = { request: inject(I18nService).instant('request') };
+  }
+}
+@Component({ selector: 'a-2', template: '' })
+class B {
+  constructor() {
+    seen = { request: inject(I18nService).instant('request') };
+  }
+}
+@Component({ selector: 'a-3', template: '' })
+class C {
+  constructor() {
+    seen = { title: inject(I18nService).instant('title') };
+  }
+}
 
-beforeEach(() => { FakeLoader.reset(); seen = {}; });
+beforeEach(() => {
+  FakeLoader.reset();
+  seen = {};
+});
 afterEach(() => TestBed.resetTestingModule());
 
 describe('routing', () => {
@@ -19,15 +37,29 @@ describe('routing', () => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
-        provideI18n({ langs: ['fa', 'en'], defaultLang: 'fa', loader: FakeLoader, storageKey: null, warnMissing: false }),
+        provideI18n({
+          langs: ['fa', 'en'],
+          defaultLang: 'fa',
+          loader: FakeLoader,
+          storageKey: null,
+          warnMissing: false,
+        }),
         provideRouter([
-          { path: '', canActivateChild: [i18nReadyGuard], children: [
-            { path: 'setting', providers: [provideI18nScope('setting')], children: [
-              { path: '', component: A },
-              { path: 'deep/er', component: B },
-            ] },
-            { path: 'orders', providers: [provideI18nScope('orders')], component: C },
-          ] },
+          {
+            path: '',
+            canActivateChild: [i18nReadyGuard],
+            children: [
+              {
+                path: 'setting',
+                providers: [provideI18nScope('setting')],
+                children: [
+                  { path: '', component: A },
+                  { path: 'deep/er', component: B },
+                ],
+              },
+              { path: 'orders', providers: [provideI18nScope('orders')], component: C },
+            ],
+          },
         ]),
       ],
     });

@@ -7,7 +7,10 @@ describe('NgxMediaFacade.setPlaylist — reload-loop regression', () => {
   it('does not reload media when a content-equal (but reference-different) playlist is set again', () => {
     const createSpy = vi.fn();
     TestBed.configureTestingModule({
-      providers: [NgxMediaFacade, { provide: NgxMediaEngineFactory, useValue: { create: createSpy } }],
+      providers: [
+        NgxMediaFacade,
+        { provide: NgxMediaEngineFactory, useValue: { create: createSpy } },
+      ],
     });
     const facade = TestBed.inject(NgxMediaFacade);
     const loadSpy = vi.spyOn(facade, 'loadCurrent');
@@ -27,7 +30,10 @@ describe('NgxMediaFacade.setPlaylist — reload-loop regression', () => {
   it('does reload when the content genuinely changes', () => {
     const createSpy = vi.fn();
     TestBed.configureTestingModule({
-      providers: [NgxMediaFacade, { provide: NgxMediaEngineFactory, useValue: { create: createSpy } }],
+      providers: [
+        NgxMediaFacade,
+        { provide: NgxMediaEngineFactory, useValue: { create: createSpy } },
+      ],
     });
     const facade = TestBed.inject(NgxMediaFacade);
     const loadSpy = vi.spyOn(facade, 'loadCurrent');

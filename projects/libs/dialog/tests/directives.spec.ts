@@ -139,5 +139,4 @@ describe('NgxDialogBodyDirective', () => {
     fixture.detectChanges();
     expect(dialogRef.bodyEl()).toBe(fixture.nativeElement.querySelector('.dialog-body'));
   });
-
 });

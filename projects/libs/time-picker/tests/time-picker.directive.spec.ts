@@ -9,7 +9,13 @@ import { NgxInputTimePicker } from '../directives/time-picker.directive';
   standalone: true,
   imports: [FormsModule, NgxInputTimePicker],
   template: `
-    <input ngxInputTimePicker [(ngModel)]="value" [openOnCLick]="false" [min]="min" [max]="max" #dp="ngxInputTimePicker" />
+    <input
+      ngxInputTimePicker
+      [(ngModel)]="value"
+      [openOnCLick]="false"
+      [min]="min"
+      [max]="max"
+      #dp="ngxInputTimePicker" />
   `,
 })
 class HostComponent {
@@ -95,9 +101,13 @@ describe('NgxInputTimePicker directive', () => {
     directive.writeValue('09:00');
     expect(directive.validate({ value: '09:00' } as any)).toBeNull();
     directive.writeValue('08:59');
-    expect(directive.validate({ value: '08:59' } as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });
+    expect(directive.validate({ value: '08:59' } as any)).toEqual({
+      minTime: { min: '09:00', actual: '08:59' },
+    });
     directive.writeValue('17:01');
-    expect(directive.validate({ value: '17:01' } as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });
+    expect(directive.validate({ value: '17:01' } as any)).toEqual({
+      maxTime: { max: '17:00', actual: '17:01' },
+    });
   });
 
   it('revalidates the existing form value when max changes after selection', () => {

@@ -33,12 +33,12 @@ The component is a `ControlValueAccessor`; it can also be connected to a reactiv
 
 ### `<ngx-box-shadow>`
 
-| Input | Type | Default | Description |
-|---|---|---:|---|
-| `maxRange` | `number` | `25` | Maximum range used by the shadow editor controls |
+| Input      | Type     | Default | Description                                      |
+| ---------- | -------- | ------: | ------------------------------------------------ |
+| `maxRange` | `number` |    `25` | Maximum range used by the shadow editor controls |
 
-| Output | Type | Description |
-|---|---|---|
+| Output         | Type     | Description                                 |
+| -------------- | -------- | ------------------------------------------- |
 | `shadowChange` | `string` | Emits the serialized CSS `box-shadow` value |
 
 The form value is a CSS `box-shadow` string. An empty value represents no shadows.

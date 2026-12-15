@@ -10,7 +10,13 @@
   } @else {
     <div class="summary is-empty">
       <div class="numeral" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
           <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />
           <path d="M8 3v4M16 3v4M3.5 10h17" />
         </svg>
@@ -108,7 +114,11 @@
     @default {
       <div class="panel">
         <div class="lists">
-          <div class="list months" role="listbox" [attr.aria-label]="labels().selectMonth" (scroll)="onWheelScroll($event, 'month')">
+          <div
+            class="list months"
+            role="listbox"
+            [attr.aria-label]="labels().selectMonth"
+            (scroll)="onWheelScroll($event, 'month')">
             @for (item of viewMonths; track item.month; let i = $index) {
               <button
                 type="button"
@@ -124,7 +134,11 @@
               </button>
             }
           </div>
-          <div class="list years" role="listbox" [attr.aria-label]="labels().selectYear" (scroll)="onWheelScroll($event, 'year')">
+          <div
+            class="list years"
+            role="listbox"
+            [attr.aria-label]="labels().selectYear"
+            (scroll)="onWheelScroll($event, 'year')">
             @for (item of viewYears; track item.year; let i = $index) {
               <button
                 type="button"
@@ -147,7 +161,9 @@
 
   @if (view() !== 'day') {
     <div class="footer">
-      <button type="button" class="action primary" (click)="changeView('day')">{{ labels().done }}</button>
+      <button type="button" class="action primary" (click)="changeView('day')">
+        {{ labels().done }}
+      </button>
     </div>
   } @else if (config().clearButton || config().todayButton) {
     <div class="footer">

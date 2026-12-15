@@ -113,7 +113,10 @@ export function analyzeLayout(
   // Vertical direction: which way do successive rows travel?
   const dirY: Sign =
     rowCount > 1
-      ? sign((rows[rowCount - 1].top + rows[rowCount - 1].bottom) / 2 - (rows[0].top + rows[0].bottom) / 2)
+      ? sign(
+          (rows[rowCount - 1].top + rows[rowCount - 1].bottom) / 2 -
+            (rows[0].top + rows[0].bottom) / 2,
+        )
       : 1;
 
   // Horizontal direction per row (from the first/last item of that row) + a global vote.
@@ -133,7 +136,9 @@ export function analyzeLayout(
 
   const rowBounds: number[] = [];
   for (let r = 0; r < rowCount - 1; r++) {
-    rowBounds.push(dirY === 1 ? (rows[r].bottom + rows[r + 1].top) / 2 : (rows[r].top + rows[r + 1].bottom) / 2);
+    rowBounds.push(
+      dirY === 1 ? (rows[r].bottom + rows[r + 1].top) / 2 : (rows[r].top + rows[r + 1].bottom) / 2,
+    );
   }
 
   const first = rows[0];
@@ -221,7 +226,12 @@ export function resolveInsertionIndex(
  * between the original slots (so `gap`, margins and inline whitespace are handled by
  * construction, not by assumption). Only meaningful for `x` / `y` axes; `grid` returns zeros.
  */
-export function computeAxisOffsets(model: LayoutModel, boxes: readonly Box[], slot: number, target: number): number[] {
+export function computeAxisOffsets(
+  model: LayoutModel,
+  boxes: readonly Box[],
+  slot: number,
+  target: number,
+): number[] {
   const n = boxes.length;
   const offsets = new Array<number>(n).fill(0);
   if (model.axis === 'grid' || n < 2 || slot < 0) return offsets;
@@ -230,8 +240,12 @@ export function computeAxisOffsets(model: LayoutModel, boxes: readonly Box[], sl
   const dir = horizontal ? model.dirX : model.dirY;
 
   // Mirror into a frame where DOM order is ascending, so one code path serves LTR and RTL.
-  const lo = boxes.map((b) => (horizontal ? (dir === 1 ? b.left : -b.right) : dir === 1 ? b.top : -b.bottom));
-  const hi = boxes.map((b) => (horizontal ? (dir === 1 ? b.right : -b.left) : dir === 1 ? b.bottom : -b.top));
+  const lo = boxes.map((b) =>
+    horizontal ? (dir === 1 ? b.left : -b.right) : dir === 1 ? b.top : -b.bottom,
+  );
+  const hi = boxes.map((b) =>
+    horizontal ? (dir === 1 ? b.right : -b.left) : dir === 1 ? b.bottom : -b.top,
+  );
 
   const order: number[] = [];
   for (let i = 0; i < n; i++) if (i !== slot) order.push(i);

@@ -48,7 +48,9 @@ export function bindMediaElementEvents(
       if (getState().playback !== 'ended') patch({ playback: 'paused' });
     });
     on('ended', () => patch({ playback: 'ended' }));
-    on('seeked', () => patch({ playback: el.paused ? 'paused' : 'playing', currentTime: el.currentTime }));
+    on('seeked', () =>
+      patch({ playback: el.paused ? 'paused' : 'playing', currentTime: el.currentTime }),
+    );
     on('timeupdate', () => patch({ currentTime: el.currentTime }));
     on('durationchange', () => {
       if (Number.isFinite(el.duration)) patch({ duration: el.duration });

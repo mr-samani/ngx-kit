@@ -62,9 +62,13 @@ export abstract class NgxWasmDecoderBase implements NgxMediaDecoder {
     const myGeneration = this.generation;
     const module = await this.ensureModuleLoaded(myGeneration);
 
-    if (signal?.aborted) throw new NgxMediaError('ABORTED', `${this.id}: decode cancelled before start.`);
+    if (signal?.aborted)
+      throw new NgxMediaError('ABORTED', `${this.id}: decode cancelled before start.`);
     if (myGeneration !== this.generation) {
-      throw new NgxMediaError('ABORTED', `${this.id}: decoder was destroyed while its module was loading.`);
+      throw new NgxMediaError(
+        'ABORTED',
+        `${this.id}: decoder was destroyed while its module was loading.`,
+      );
     }
     if (this.createWorker && !this.worker) {
       this.worker = this.createWorker();
@@ -93,7 +97,10 @@ export abstract class NgxWasmDecoderBase implements NgxMediaDecoder {
     // once it resolves, since `destroy()` may have run while we waited.
     return this.modulePromise.then((mod) => {
       if (myGeneration !== this.generation) {
-        throw new NgxMediaError('ABORTED', `${this.id}: destroyed while its WASM module was loading.`);
+        throw new NgxMediaError(
+          'ABORTED',
+          `${this.id}: destroyed while its WASM module was loading.`,
+        );
       }
       return mod;
     });
@@ -202,7 +209,11 @@ export class DecodedBufferEngine implements NgxMediaEngine {
       this.source.stop();
       this.source = null;
     }
-    this._state.update((s) => ({ ...s, currentTime: this.offset, playback: wasPlaying ? s.playback : 'paused' }));
+    this._state.update((s) => ({
+      ...s,
+      currentTime: this.offset,
+      playback: wasPlaying ? s.playback : 'paused',
+    }));
     if (wasPlaying) void this.play();
   }
 
@@ -246,7 +257,10 @@ export class DecodedBufferEngine implements NgxMediaEngine {
 
   private currentPosition(): number {
     if (!this.source) return this.offset;
-    return Math.min(this.offset + (this.ctx.currentTime - this.startedAt) * this.rate, this.buffer.duration);
+    return Math.min(
+      this.offset + (this.ctx.currentTime - this.startedAt) * this.rate,
+      this.buffer.duration,
+    );
   }
 
   /** Drives `currentTime` for the UI while actually playing — never runs during pause/ended/destroyed, so there's no animation loop burning frames when nothing is moving. */

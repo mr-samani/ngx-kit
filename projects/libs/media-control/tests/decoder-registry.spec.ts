@@ -39,7 +39,10 @@ describe('NgxMediaDecoderRegistry', () => {
 
   it('picks the only decoder that can decode the source', async () => {
     const flac = makeDecoder('flac', { canDecode: () => false });
-    const threeGp = makeDecoder('3gp', { formats: ['3gp'], canDecode: (s) => s.type === 'video/3gpp' });
+    const threeGp = makeDecoder('3gp', {
+      formats: ['3gp'],
+      canDecode: (s) => s.type === 'video/3gpp',
+    });
     const registry = createRegistry([flac, threeGp]);
     const found = await registry.findDecoder(source);
     expect(found?.id).toBe('3gp');

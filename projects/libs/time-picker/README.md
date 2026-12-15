@@ -56,12 +56,12 @@ If the typed text isn't a valid time, the control gets a `{ invalidTime: true }`
 
 ### `[ngxInputTimePicker]`
 
-| Input         | Type           | Default     | Description                                     |
-| ------------- | -------------- | ----------- | ----------------------------------------------- |
-| `openOnCLick` | `boolean`      | `true`      | Open the popup when the input itself is clicked |
-| `format`      | `'12' \| '24'` | from config |                                                 |
-| `min`         | `string \| null` | `null` | Inclusive minimum time in `HH:mm` format |
-| `max`         | `string \| null` | `null` | Inclusive maximum time in `HH:mm` format |
+| Input         | Type             | Default     | Description                                     |
+| ------------- | ---------------- | ----------- | ----------------------------------------------- |
+| `openOnCLick` | `boolean`        | `true`      | Open the popup when the input itself is clicked |
+| `format`      | `'12' \| '24'`   | from config |                                                 |
+| `min`         | `string \| null` | `null`      | Inclusive minimum time in `HH:mm` format        |
+| `max`         | `string \| null` | `null`      | Inclusive maximum time in `HH:mm` format        |
 
 | Output   | Type                           | Description                           |
 | -------- | ------------------------------ | ------------------------------------- |
@@ -73,15 +73,15 @@ If the typed text isn't a valid time, the control gets a `{ invalidTime: true }`
 
 ### `<ngx-time-picker>`
 
-| Input                    | Type           | Default     | Description                                                  |
-| ------------------------ | -------------- | ----------- | ------------------------------------------------------------ |
-| `value` (model, two-way) | `string`       | `'12:00'`   | Bind with `[(value)]`                                        |
-| `format`                 | `'12' \| '24'` | from config |                                                              |
-| `minuteStep`             | `number`       | from config |                                                              |
-| `min`                     | `string \| null` | `null`       | Inclusive minimum time (`HH:mm`)                            |
-| `max`                     | `string \| null` | `null`       | Inclusive maximum time (`HH:mm`)                            |
-| `disabled`               | `boolean`      | `false`     |                                                              |
-| `autoSwitchToMinute`     | `boolean`      | from config | Switch to minute-selection mode right after picking the hour |
+| Input                    | Type             | Default     | Description                                                  |
+| ------------------------ | ---------------- | ----------- | ------------------------------------------------------------ |
+| `value` (model, two-way) | `string`         | `'12:00'`   | Bind with `[(value)]`                                        |
+| `format`                 | `'12' \| '24'`   | from config |                                                              |
+| `minuteStep`             | `number`         | from config |                                                              |
+| `min`                    | `string \| null` | `null`      | Inclusive minimum time (`HH:mm`)                             |
+| `max`                    | `string \| null` | `null`      | Inclusive maximum time (`HH:mm`)                             |
+| `disabled`               | `boolean`        | `false`     |                                                              |
+| `autoSwitchToMinute`     | `boolean`        | from config | Switch to minute-selection mode right after picking the hour |
 
 | Output   | Type                           | Description                      |
 | -------- | ------------------------------ | -------------------------------- |

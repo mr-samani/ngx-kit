@@ -110,8 +110,14 @@ function headersEqual(a?: HeadersInit, b?: HeadersInit): boolean {
 
 function normalizeHeaders(h: HeadersInit): [string, string][] {
   const entries: [string, string][] =
-    h instanceof Headers ? Array.from(h.entries()) : Array.isArray(h) ? (h as [string, string][]) : Object.entries(h as Record<string, string>);
-  return entries.map(([k, v]) => [k.toLowerCase(), v] as [string, string]).sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+    h instanceof Headers
+      ? Array.from(h.entries())
+      : Array.isArray(h)
+        ? (h as [string, string][])
+        : Object.entries(h as Record<string, string>);
+  return entries
+    .map(([k, v]) => [k.toLowerCase(), v] as [string, string])
+    .sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
 }
 
 /**

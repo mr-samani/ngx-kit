@@ -5,7 +5,6 @@ export interface NgxImageViewerItem {
   downloadFileName?: string;
 }
 
-
 export interface NgxImageViewerToolbarConfig {
   prevNext?: boolean;
   counter?: boolean;

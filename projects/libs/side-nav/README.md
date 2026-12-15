@@ -39,12 +39,12 @@ You can also import `NgxSideNavModule` if you prefer an NgModule-based import.
 
 ### `<ngx-side-nav>`
 
-| Input / model | Type | Default | Description |
-|---|---|---:|---|
-| `open` | `boolean` (two-way model) | `true` | Whether the drawer is open |
-| `width` | `number` | `270` | Drawer width in pixels |
-| `breakpoint` | `number \| null` | `null` | Responsive breakpoint in pixels |
-| `mode` | `'push' \| 'overlay'` | `'push'` | Whether the drawer pushes content or overlays it |
+| Input / model | Type                      |  Default | Description                                      |
+| ------------- | ------------------------- | -------: | ------------------------------------------------ |
+| `open`        | `boolean` (two-way model) |   `true` | Whether the drawer is open                       |
+| `width`       | `number`                  |    `270` | Drawer width in pixels                           |
+| `breakpoint`  | `number \| null`          |   `null` | Responsive breakpoint in pixels                  |
+| `mode`        | `'push' \| 'overlay'`     | `'push'` | Whether the drawer pushes content or overlays it |
 
 ### Directives
 

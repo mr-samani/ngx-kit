@@ -27,7 +27,10 @@ function fakeEngine(overrides: Partial<NgxMediaEngine> = {}): NgxMediaEngine {
 
 function setup(createImpl: () => NgxMediaEngine) {
   TestBed.configureTestingModule({
-    providers: [NgxMediaFacade, { provide: NgxMediaEngineFactory, useValue: { create: createImpl } }],
+    providers: [
+      NgxMediaFacade,
+      { provide: NgxMediaEngineFactory, useValue: { create: createImpl } },
+    ],
   });
   return TestBed.inject(NgxMediaFacade);
 }

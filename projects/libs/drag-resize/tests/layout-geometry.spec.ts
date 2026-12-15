@@ -7,15 +7,25 @@ import {
   resolveInsertionIndex,
 } from '../sorting/layout-geometry';
 
-const box = (left: number, top: number, w: number, h: number): Box => ({ left, top, right: left + w, bottom: top + h });
-const column = (n: number, h = 40, gap = 0) => Array.from({ length: n }, (_, i) => box(0, i * (h + gap), 100, h));
+const box = (left: number, top: number, w: number, h: number): Box => ({
+  left,
+  top,
+  right: left + w,
+  bottom: top + h,
+});
+const column = (n: number, h = 40, gap = 0) =>
+  Array.from({ length: n }, (_, i) => box(0, i * (h + gap), 100, h));
 const row = (n: number, w = 80, gap = 0, rtl = false) =>
-  Array.from({ length: n }, (_, i) => (rtl ? box(1000 - (i + 1) * w - i * gap, 0, w, 40) : box(i * (w + gap), 0, w, 40)));
+  Array.from({ length: n }, (_, i) =>
+    rtl ? box(1000 - (i + 1) * w - i * gap, 0, w, 40) : box(i * (w + gap), 0, w, 40),
+  );
 const grid = (n: number, cols: number, w = 80, h = 40, gap = 10, rtl = false) =>
   Array.from({ length: n }, (_, i) => {
     const c = i % cols;
     const r = Math.floor(i / cols);
-    return rtl ? box(1000 - (c + 1) * w - c * gap, r * (h + gap), w, h) : box(c * (w + gap), r * (h + gap), w, h);
+    return rtl
+      ? box(1000 - (c + 1) * w - c * gap, r * (h + gap), w, h)
+      : box(c * (w + gap), r * (h + gap), w, h);
   });
 
 describe('analyzeLayout: orientation comes from geometry', () => {
@@ -68,7 +78,9 @@ describe('resolveInsertionIndex', () => {
       for (let cur = 0; cur <= 5; cur++) {
         const r = at(b, slot, 50, y, cur);
         // determine whether y is inside any sibling's band
-        const nearMid = b.some((bx, i) => i !== slot && Math.abs((bx.top + bx.bottom) / 2 - y) <= hysteresis(40) + 1e-9);
+        const nearMid = b.some(
+          (bx, i) => i !== slot && Math.abs((bx.top + bx.bottom) / 2 - y) <= hysteresis(40) + 1e-9,
+        );
         if (!nearMid) results.add(r);
       }
       if (results.size) expect(results.size).toBe(1);
@@ -90,7 +102,11 @@ describe('resolveInsertionIndex', () => {
         differing++;
         // every disagreement must sit inside a hysteresis band
         const y = -20 + i * 5;
-        expect(b.some((bx, k) => k !== slot && Math.abs((bx.top + bx.bottom) / 2 - y) <= hysteresis(40) + 5)).toBe(true);
+        expect(
+          b.some(
+            (bx, k) => k !== slot && Math.abs((bx.top + bx.bottom) / 2 - y) <= hysteresis(40) + 5,
+          ),
+        ).toBe(true);
       }
       if (i) expect(v).toBeGreaterThanOrEqual(down[i - 1]); // monotonic non-decreasing while sweeping down
     });

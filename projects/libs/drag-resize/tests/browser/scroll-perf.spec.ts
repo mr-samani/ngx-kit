@@ -134,7 +134,12 @@ describe('scrolling', () => {
       H.move(500, 300);
       const p = document.querySelector('.ngx-drag-preview') as HTMLElement;
       const r = H.rect(p);
-      const out = { parentIsBody: p.parentElement === document.body, cx: Math.round(r.cx), cy: Math.round(r.cy + 4), fixed: getComputedStyle(p).position };
+      const out = {
+        parentIsBody: p.parentElement === document.body,
+        cx: Math.round(r.cx),
+        cy: Math.round(r.cy + 4),
+        fixed: getComputedStyle(p).position,
+      };
       H.up(500, 300);
       return out;
     });
@@ -182,8 +187,14 @@ describe('performance and DOM stability', () => {
       let styles = 0;
       const gbr = Element.prototype.getBoundingClientRect;
       const gcs = window.getComputedStyle;
-      Element.prototype.getBoundingClientRect = function (this: Element) { rects++; return gbr.call(this); };
-      (window as any).getComputedStyle = function (...a: any[]) { styles++; return (gcs as any).apply(window, a); };
+      Element.prototype.getBoundingClientRect = function (this: Element) {
+        rects++;
+        return gbr.call(this);
+      };
+      (window as any).getComputedStyle = function (...a: any[]) {
+        styles++;
+        return (gcs as any).apply(window, a);
+      };
       const watch = H.watchDom(document);
       let indexChanges = 0;
       let last = '';
@@ -198,17 +209,33 @@ describe('performance and DOM stability', () => {
       (window as any).getComputedStyle = gcs;
       // (the visual() probe above reads rects itself; measure the engine alone in a second pass)
       let rects2 = 0;
-      Element.prototype.getBoundingClientRect = function (this: Element) { rects2++; return gbr.call(this); };
-      (window as any).getComputedStyle = function (...a: any[]) { styles++; return (gcs as any).apply(window, a); };
+      Element.prototype.getBoundingClientRect = function (this: Element) {
+        rects2++;
+        return gbr.call(this);
+      };
+      (window as any).getComputedStyle = function (...a: any[]) {
+        styles++;
+        return (gcs as any).apply(window, a);
+      };
       styles = 0;
       const watch2 = H.watchDom(document);
-      for (let i = 0; i < 300; i++) H.move(c.x, 40 + ((i * 37) % 700) * 0.9 > 800 ? 800 : 40 + ((i * 37) % 700) * 0.9);
+      for (let i = 0; i < 300; i++)
+        H.move(c.x, 40 + ((i * 37) % 700) * 0.9 > 800 ? 800 : 40 + ((i * 37) % 700) * 0.9);
       const mutations2 = watch2.stop();
       Element.prototype.getBoundingClientRect = gbr;
       (window as any).getComputedStyle = gcs;
       H.up(c.x, 300);
-      const same = Array.from(a.children).length === before.length && before.every((n, i) => a.children[i] === n);
-      return { mutations: mutations.length + mutations2.length, rects: rects2, styles, same, leaks: H.leaks(), indexChanges };
+      const same =
+        Array.from(a.children).length === before.length &&
+        before.every((n, i) => a.children[i] === n);
+      return {
+        mutations: mutations.length + mutations2.length,
+        rects: rects2,
+        styles,
+        same,
+        leaks: H.leaks(),
+        indexChanges,
+      };
     });
     expect(res.mutations).toBe(0); // the DOM is completely stable while sorting (transform-only)
     expect(res.rects).toBe(0); // geometry is cached: no layout reads on the hot path
@@ -218,7 +245,11 @@ describe('performance and DOM stability', () => {
   });
 
   it('2D (grid) sorting only ever moves the single placeholder node; no item is recreated', async () => {
-    const cells = Array.from({ length: 12 }, (_, i) => `<div class="it" data-item data-id="${String.fromCharCode(65 + i)}" style="height:40px">${String.fromCharCode(65 + i)}</div>`).join('');
+    const cells = Array.from(
+      { length: 12 },
+      (_, i) =>
+        `<div class="it" data-item data-id="${String.fromCharCode(65 + i)}" style="height:40px">${String.fromCharCode(65 + i)}</div>`,
+    ).join('');
     const html = `<div id="a" data-list style="left:20px;top:20px;width:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cells}</div>`;
     const res = await run(html, async (H) => {
       await H.auto();
@@ -233,7 +264,9 @@ describe('performance and DOM stability', () => {
       H.up(0, 0);
       const log = watch.stop();
       const touched = new Set(log.flatMap((l: any) => [...l.added, ...l.removed]));
-      const ids = [...touched].filter((n: any) => !/ngx-drag-(placeholder|preview)/.test(String(n)) && n !== '#text');
+      const ids = [...touched].filter(
+        (n: any) => !/ngx-drag-(placeholder|preview)/.test(String(n)) && n !== '#text',
+      );
       const same = before.every((n, i) => a.children[i] === n);
       return { ids, same, leaks: H.leaks() };
     });

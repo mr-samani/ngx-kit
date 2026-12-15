@@ -4,7 +4,10 @@ import { run, useBrowser } from './fixture';
 useBrowser();
 
 const CSS = `<style>body{margin:0}.it{box-sizing:border-box;height:40px;width:100px;background:#eef;flex:none}[data-list]{position:absolute;box-sizing:border-box}</style>`;
-const ITEMS = Array.from({ length: 20 }, (_, i) => `<div class="it" data-item data-id="i${i}">${i}</div>`).join('');
+const ITEMS = Array.from(
+  { length: 20 },
+  (_, i) => `<div class="it" data-item data-id="i${i}">${i}</div>`,
+).join('');
 const scroller = (extra = '', dir = '') =>
   `${CSS}<div id="s" ${dir} style="position:absolute;left:50px;top:50px;width:400px;height:60px;overflow-x:auto;overflow-y:hidden;${extra}">` +
   `<div data-list style="position:static;display:flex;width:max-content">${ITEMS}</div></div>`;
@@ -78,14 +81,17 @@ describe('horizontal auto-scroll', () => {
   });
 
   it('kanban: a vertically scrolling column inside a horizontally scrolling board scrolls BOTH axes', async () => {
-    const card = (i: number) => `<div class="it" data-item data-id="c${i}" style="width:auto;height:40px;margin:4px">${i}</div>`;
+    const card = (i: number) =>
+      `<div class="it" data-item data-id="c${i}" style="width:auto;height:40px;margin:4px">${i}</div>`;
     const col = (id: string, n: number) =>
       `<div id="${id}" data-list style="position:static;flex:none;width:300px;height:200px;overflow-y:auto">` +
       Array.from({ length: n }, (_, i) => card(i)).join('') +
       `</div>`;
     const html =
       `${CSS}<div id="board" data-group style="position:absolute;left:20px;top:20px;width:400px;height:240px;overflow-x:auto;overflow-y:hidden;display:flex;gap:10px">` +
-      col('c1', 20) + col('c2', 20) + col('c3', 3) +
+      col('c1', 20) +
+      col('c2', 20) +
+      col('c3', 3) +
       `</div>`;
     const r = await run(html, async (H: any) => {
       await H.auto();

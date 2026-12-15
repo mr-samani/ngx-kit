@@ -45,7 +45,10 @@ export class NgxMediaDecoderRegistry {
     this.decoders = [...(decoders ?? [])].sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
   }
 
-  async findDecoder(source: NgxMediaSource, signal?: AbortSignal): Promise<NgxMediaDecoder | undefined> {
+  async findDecoder(
+    source: NgxMediaSource,
+    signal?: AbortSignal,
+  ): Promise<NgxMediaDecoder | undefined> {
     if (this.decoders.length === 0) return undefined;
 
     // Step 1: cheap, synchronous pre-filter. A decoder with a non-empty

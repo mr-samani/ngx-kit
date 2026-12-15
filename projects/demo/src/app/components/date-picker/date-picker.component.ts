@@ -50,7 +50,7 @@ export class DatePickerComponent {
 
   locale = 'en';
   availableLocals = getLocals();
- 
+
   minDate?: Date;
   maxDate?: Date;
 

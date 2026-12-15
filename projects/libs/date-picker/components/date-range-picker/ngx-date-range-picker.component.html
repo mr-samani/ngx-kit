@@ -109,7 +109,11 @@
     @default {
       <div class="panel">
         <div class="lists">
-          <div class="list months" role="listbox" [attr.aria-label]="labels().selectMonth" (scroll)="onWheelScroll($event, 'month')">
+          <div
+            class="list months"
+            role="listbox"
+            [attr.aria-label]="labels().selectMonth"
+            (scroll)="onWheelScroll($event, 'month')">
             @for (item of viewMonths; track item.month; let i = $index) {
               <button
                 type="button"
@@ -125,7 +129,11 @@
               </button>
             }
           </div>
-          <div class="list years" role="listbox" [attr.aria-label]="labels().selectYear" (scroll)="onWheelScroll($event, 'year')">
+          <div
+            class="list years"
+            role="listbox"
+            [attr.aria-label]="labels().selectYear"
+            (scroll)="onWheelScroll($event, 'year')">
             @for (item of viewYears; track item.year; let i = $index) {
               <button
                 type="button"
@@ -148,7 +156,9 @@
 
   @if (view() !== 'day') {
     <div class="footer">
-      <button type="button" class="action primary" (click)="changeView('day')">{{ labels().done }}</button>
+      <button type="button" class="action primary" (click)="changeView('day')">
+        {{ labels().done }}
+      </button>
     </div>
   } @else if (config().clearButton || config().todayButton) {
     <div class="footer">

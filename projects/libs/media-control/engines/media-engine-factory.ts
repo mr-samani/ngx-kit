@@ -28,7 +28,9 @@ export class NgxMediaEngineFactory {
     preload: 'none' | 'metadata' | 'auto' = 'metadata',
   ): NgxMediaEngine {
     if (!isBrowser()) {
-      throw NgxMediaError.unsupported('Media engines can only be created in a browser context (SSR guard).');
+      throw NgxMediaError.unsupported(
+        'Media engines can only be created in a browser context (SSR guard).',
+      );
     }
     return new NativeMediaEngine(kind, runOutsideAngular, undefined, preload);
   }

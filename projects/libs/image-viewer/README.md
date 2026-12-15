@@ -66,7 +66,6 @@ export class ImageViewDialog {
     this.dialogRef.close();
   }
 }
-
 ```
 
 `NgxImageViewer` doesn't depend on any dialog (it only has a `closed` output) — if you want to put it inside your own dialog (e.g. `ngx-kit/dialog`), use the component directly; the service is just a convenience shortcut.

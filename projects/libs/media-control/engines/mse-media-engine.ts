@@ -53,7 +53,14 @@ export class MseMediaEngine implements NgxMediaEngine {
     this.kind = kind;
     this.el = existingElement ?? (document.createElement(kind) as HTMLMediaElement);
     this.el.setAttribute('playsinline', 'true');
-    this.cleanupFns.push(bindMediaElementEvents(this.el, (p) => this.patch(p), () => this._state(), (fn) => fn()));
+    this.cleanupFns.push(
+      bindMediaElementEvents(
+        this.el,
+        (p) => this.patch(p),
+        () => this._state(),
+        (fn) => fn(),
+      ),
+    );
   }
 
   get mediaElement(): HTMLMediaElement {
@@ -94,7 +101,11 @@ export class MseMediaEngine implements NgxMediaEngine {
         reject(new NgxMediaError('ABORTED', 'MSE load aborted.'));
         return;
       }
-      activeSignal.addEventListener('abort', () => reject(new NgxMediaError('ABORTED', 'MSE load aborted.')), { once: true });
+      activeSignal.addEventListener(
+        'abort',
+        () => reject(new NgxMediaError('ABORTED', 'MSE load aborted.')),
+        { once: true },
+      );
     });
 
     try {
@@ -113,13 +124,16 @@ export class MseMediaEngine implements NgxMediaEngine {
                     : source.type
                   : 'video/mp4';
                 if (!MediaSource.isTypeSupported(mime)) {
-                  throw NgxMediaError.unsupported(`MSE: unsupported mime/codec combination "${mime}".`);
+                  throw NgxMediaError.unsupported(
+                    `MSE: unsupported mime/codec combination "${mime}".`,
+                  );
                 }
                 this.sourceBuffer = mediaSource.addSourceBuffer(mime);
                 this.streamInto(this.sourceBuffer, source, activeSignal)
                   .then(() => metadataOrError.resolveIfPending())
                   .catch((err) => {
-                    if (!this.destroyed && this.mediaSource === mediaSource) this.patch({ playback: 'error' });
+                    if (!this.destroyed && this.mediaSource === mediaSource)
+                      this.patch({ playback: 'error' });
                     metadataOrError.rejectIfPending(err);
                   });
                 resolve();
@@ -145,10 +159,17 @@ export class MseMediaEngine implements NgxMediaEngine {
     }
   }
 
-  private async streamInto(buffer: SourceBuffer, source: NgxMediaSource, signal?: AbortSignal): Promise<void> {
+  private async streamInto(
+    buffer: SourceBuffer,
+    source: NgxMediaSource,
+    signal?: AbortSignal,
+  ): Promise<void> {
     const response = await this.requestHandler.request(source, signal);
     if (!response.ok) {
-      throw new NgxMediaError('NETWORK', `MSE: server responded ${response.status} for the media source.`);
+      throw new NgxMediaError(
+        'NETWORK',
+        `MSE: server responded ${response.status} for the media source.`,
+      );
     }
     if (!response.body) {
       throw new NgxMediaError('NETWORK', 'Response has no readable body for MSE streaming.');
@@ -183,7 +204,13 @@ export class MseMediaEngine implements NgxMediaEngine {
         try {
           buffer.appendBuffer(chunk as BufferSource);
         } catch (err) {
-          reject(new NgxMediaError('DECODER', 'MSE: appendBuffer() rejected a chunk — the response body is not a sequence of valid media segments for this mime/codecs.', err));
+          reject(
+            new NgxMediaError(
+              'DECODER',
+              'MSE: appendBuffer() rejected a chunk — the response body is not a sequence of valid media segments for this mime/codecs.',
+              err,
+            ),
+          );
           return;
         }
         const onDone = () => {
@@ -256,7 +283,11 @@ export class MseMediaEngine implements NgxMediaEngine {
   }
 }
 
-function deferred<T>(): { promise: Promise<T>; resolveIfPending: (v: T) => void; rejectIfPending: (e: unknown) => void } {
+function deferred<T>(): {
+  promise: Promise<T>;
+  resolveIfPending: (v: T) => void;
+  rejectIfPending: (e: unknown) => void;
+} {
   let settled = false;
   let resolveFn!: (v: T) => void;
   let rejectFn!: (e: unknown) => void;

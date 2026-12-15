@@ -12,8 +12,6 @@ export const DEFAULT_DATE_ADAPTERS: DateAdapterRegistration[] = [
   { locale: 'zh', useClass: ChineseAdapter },
 ];
 
-
-
 export interface DateAdapterRegistration {
   locale: string;
 

@@ -48,7 +48,7 @@ export class DirectionService {
     // no DOM to observe on the server (MutationObserver does not exist there)
     if (!isPlatformBrowser(inject(PLATFORM_ID)) || typeof MutationObserver === 'undefined') return;
     const observer = new MutationObserver(() => {
-      const next = resolveDirection(this.doc );
+      const next = resolveDirection(this.doc);
       if (next !== this._direction()) {
         this._direction.set(next);
       }

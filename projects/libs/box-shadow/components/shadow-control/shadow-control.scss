@@ -158,7 +158,7 @@ button {
   margin-top: -4px;
   border-radius: 50%;
   background: #4b8bff;
-  border: 2px solid  light-dark(#dedee2,#1b1a1d);
+  border: 2px solid light-dark(#dedee2, #1b1a1d);
   box-shadow: 0 0 0 1px #4b8bff;
 }
 .kit-range::-moz-range-thumb {
@@ -166,7 +166,7 @@ button {
   height: 10px;
   border-radius: 50%;
   background: #4b8bff;
-  border: 2px solid  light-dark(#dedee2,#1b1a1d);
+  border: 2px solid light-dark(#dedee2, #1b1a1d);
 }
 .kit-range:focus-visible {
   outline: 2px solid #4b8bff;

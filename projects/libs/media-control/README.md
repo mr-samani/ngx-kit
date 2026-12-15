@@ -20,7 +20,9 @@ import { NgxMediaControl } from 'ngx-kit/media-control';
 
 @Component({
   imports: [NgxMediaControl],
-  template: `<ngx-media-control type="audio" [fileList]="files" [download]="true" />`,
+  template: `
+    <ngx-media-control type="audio" [fileList]="files" [download]="true" />
+  `,
 })
 export class PlayerComponent {
   files = ['assets/a.mp3', 'assets/b.mp3'];
@@ -30,7 +32,9 @@ export class PlayerComponent {
 ## 3. Basic video usage
 
 ```html
-<ngx-media-control type="video" [sources]="[{ src: 'assets/clip.mp4', poster: 'assets/poster.jpg' }]" />
+<ngx-media-control
+  type="video"
+  [sources]="[{ src: 'assets/clip.mp4', poster: 'assets/poster.jpg' }]" />
 ```
 
 ## 4. Audio + video configuration
@@ -54,20 +58,20 @@ sources: NgxMediaSource[] = [
 
 ## 6. Controls (inputs)
 
-| Input | Type | Default | Notes |
-|---|---|---|---|
-| `type` | `'audio' \| 'video' \| 'both'` | `'audio'` | new |
-| `poster` | `string` | — | new, video only |
-| `showList` | `boolean` | `true` | unchanged |
-| `download` | `boolean` | `false` | unchanged |
-| `showFileName` | `boolean` | `true` | unchanged |
-| `showSpeed` | `boolean` | `true` | unchanged |
-| `showVolume` | `boolean` | `true` | unchanged |
-| `linear` | `boolean` | `false` | unchanged |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | unchanged |
-| `fetchHeaders` | `HeadersInit` | — | see note below — NOT sent on plain native playback |
-| `fileList` | `string[]` | — | unchanged, still works |
-| `sources` | `NgxMediaSource[]` | — | new, preferred |
+| Input          | Type                             | Default      | Notes                                              |
+| -------------- | -------------------------------- | ------------ | -------------------------------------------------- |
+| `type`         | `'audio' \| 'video' \| 'both'`   | `'audio'`    | new                                                |
+| `poster`       | `string`                         | —            | new, video only                                    |
+| `showList`     | `boolean`                        | `true`       | unchanged                                          |
+| `download`     | `boolean`                        | `false`      | unchanged                                          |
+| `showFileName` | `boolean`                        | `true`       | unchanged                                          |
+| `showSpeed`    | `boolean`                        | `true`       | unchanged                                          |
+| `showVolume`   | `boolean`                        | `true`       | unchanged                                          |
+| `linear`       | `boolean`                        | `false`      | unchanged                                          |
+| `preload`      | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | unchanged                                          |
+| `fetchHeaders` | `HeadersInit`                    | —            | see note below — NOT sent on plain native playback |
+| `fileList`     | `string[]`                       | —            | unchanged, still works                             |
+| `sources`      | `NgxMediaSource[]`               | —            | new, preferred                                     |
 
 Outputs: `trackChange` (fires with the active `NgxMediaSource`), `error` (fires with a human-readable message; inspect `NgxMediaError.category` if you're subscribing programmatically via the facade in your own wrapper).
 
@@ -174,8 +178,6 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-
-
 `NgxWasmDecoderBase` (in `decoders/wasm-decoder.base.ts`) is the harness: it
 lazily `import()`s your codec module (and optionally runs it in a `Worker`)
 on first real use, so nothing WASM-related ever enters the default bundle.
@@ -281,8 +283,15 @@ Shown automatically when `document.pictureInPictureEnabled` /
 
 ```ts
 export type NgxMediaErrorCategory =
-  | 'NETWORK' | 'UNSUPPORTED_FORMAT' | 'DECODER' | 'ABORTED'
-  | 'AUTOPLAY_BLOCKED' | 'MEDIA' | 'PERMISSION' | 'BROWSER_UNSUPPORTED' | 'UNKNOWN';
+  | 'NETWORK'
+  | 'UNSUPPORTED_FORMAT'
+  | 'DECODER'
+  | 'ABORTED'
+  | 'AUTOPLAY_BLOCKED'
+  | 'MEDIA'
+  | 'PERMISSION'
+  | 'BROWSER_UNSUPPORTED'
+  | 'UNKNOWN';
 ```
 
 `NgxMediaError` carries a `category` and human-readable `message`; the
@@ -307,8 +316,8 @@ the exact custom-decoder registration snippet from §12.
 
 ## Seeking support on your server
 
-
 ### IIS `web.config`
+
 ```xml
 <system.webServer>
   <httpProtocol>
@@ -320,6 +329,7 @@ the exact custom-decoder registration snippet from §12.
 ```
 
 ### Apache `.htaccess`
+
 ```
 <IfModule mod_headers.c>
     Header set Accept-Ranges bytes
@@ -327,6 +337,7 @@ the exact custom-decoder registration snippet from §12.
 ```
 
 ### Nginx `nginx.conf`
+
 ```
 http {
   server {
@@ -346,4 +357,3 @@ it's now a thin wrapper around `<ngx-media-control type="audio">` with the
 exact same inputs/defaults. When you're ready, switch the selector to
 `ngx-media-control` and add `type="audio"` to opt into the richer `sources`
 input, `trackChange`/`error` outputs, and future decoder support.
-

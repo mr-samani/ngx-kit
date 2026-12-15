@@ -121,8 +121,12 @@ export class NgxMediaControl {
   );
   protected readonly hasLoadError = computed(() => this.state().playback === 'error');
   protected readonly errorMessage = computed(() => this.playerError()?.message ?? '');
-  protected readonly canFullscreen = computed(() => this.effectiveKind() === 'video' && hasFullscreen());
-  protected readonly canPip = computed(() => this.effectiveKind() === 'video' && hasPictureInPicture());
+  protected readonly canFullscreen = computed(
+    () => this.effectiveKind() === 'video' && hasFullscreen(),
+  );
+  protected readonly canPip = computed(
+    () => this.effectiveKind() === 'video' && hasPictureInPicture(),
+  );
 
   /**
    * Derived from `sources()` OR `fileList()` (whichever the consumer used),

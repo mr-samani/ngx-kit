@@ -31,13 +31,16 @@ describe('basic sorting inside one list (vertical)', () => {
           const others = ids.filter((_, i) => i !== from);
           others.splice(to, 0, '[PH]');
           const seen = H.visual(a);
-          if (JSON.stringify(seen) !== JSON.stringify(others)) failures.push(`live ${from}->${to}: ${seen}`);
+          if (JSON.stringify(seen) !== JSON.stringify(others))
+            failures.push(`live ${from}->${to}: ${seen}`);
           H.up(c.x, y);
           const d = H.drops[H.drops.length - 1];
-          if (!d || d.prev !== from || d.cur !== to || d.from !== 'a' || d.to !== 'a') failures.push(`event ${from}->${to}: ${JSON.stringify(d)}`);
+          if (!d || d.prev !== from || d.cur !== to || d.from !== 'a' || d.to !== 'a')
+            failures.push(`event ${from}->${to}: ${JSON.stringify(d)}`);
           const leaked = H.leaks();
           if (leaked.length) failures.push(`leak ${from}->${to}: ${leaked}`);
-          if (JSON.stringify(H.visual(a)) !== JSON.stringify(ids)) failures.push(`visual after ${from}->${to}`);
+          if (JSON.stringify(H.visual(a)) !== JSON.stringify(ids))
+            failures.push(`visual after ${from}->${to}`);
         }
       }
       return { failures, drops: H.drops.length };
@@ -69,7 +72,8 @@ describe('reversibility (placeholder state is a pure function of the pointer)', 
       for (const y of walk) {
         H.move(c.x, y);
         const seen = H.visual(a);
-        if (JSON.stringify(seen) !== JSON.stringify(expected(y))) bad.push(`y=${y}: ${seen} expected ${expected(y)}`);
+        if (JSON.stringify(seen) !== JSON.stringify(expected(y)))
+          bad.push(`y=${y}: ${seen} expected ${expected(y)}`);
       }
       H.up(c.x, 20);
       return { bad, leaks: H.leaks() };
@@ -109,14 +113,22 @@ describe('reversibility (placeholder state is a pure function of the pointer)', 
   });
 
   it('is exact for variable sizes and gaps: displaced layout equals the real reordered layout', async () => {
-    const html = (order: string) => `<div id="a" data-list style="left:20px;top:20px;width:200px;display:flex;flex-direction:column;gap:10px">${order
+    const html = (
+      order: string,
+    ) => `<div id="a" data-list style="left:20px;top:20px;width:200px;display:flex;flex-direction:column;gap:10px">${order
       .split('')
-      .map((c, i) => `<div class="it" data-item data-id="${c}" style="height:${{ A: 30, B: 70, C: 50, D: 40 }[c as 'A']}px">${c}</div>`)
+      .map(
+        (c, i) =>
+          `<div class="it" data-item data-id="${c}" style="height:${{ A: 30, B: 70, C: 50, D: 40 }[c as 'A']}px">${c}</div>`,
+      )
       .join('')}</div>
       <div id="ref" style="position:absolute;left:400px;top:20px;width:200px;display:flex;flex-direction:column;gap:10px">${'ACDB'
-      .split('')
-      .map((c) => `<div class="it" data-id="${c}" style="height:${{ A: 30, B: 70, C: 50, D: 40 }[c as 'A']}px"></div>`)
-      .join('')}</div>`;
+        .split('')
+        .map(
+          (c) =>
+            `<div class="it" data-id="${c}" style="height:${{ A: 30, B: 70, C: 50, D: 40 }[c as 'A']}px"></div>`,
+        )
+        .join('')}</div>`;
     const res = await run(html('ABCD'), async (H) => {
       await H.auto();
       const a = document.getElementById('a')!;
@@ -132,7 +144,9 @@ describe('reversibility (placeholder state is a pure function of the pointer)', 
       const ph = a.querySelector('.ngx-drag-placeholder')!;
       const phTop = Math.round(H.rect(ph).t);
       const ref: Record<string, number> = {};
-      document.querySelectorAll<HTMLElement>('#ref [data-id]').forEach((n) => (ref[n.dataset['id']!] = Math.round(H.rect(n).t - 0)));
+      document
+        .querySelectorAll<HTMLElement>('#ref [data-id]')
+        .forEach((n) => (ref[n.dataset['id']!] = Math.round(H.rect(n).t - 0)));
       H.up(c.x, 235);
       return { live, phTop, ref };
     });
@@ -159,7 +173,10 @@ describe('leaving and re-entering the same list', () => {
         log.outside.push(H.visual(a).join(''));
         const p = H.previewRect();
         // the drag starts 4px after mouse-down (drag threshold), so the grab offset is (0,-4)
-        log.preview.push(Math.round(Math.abs(p.cx - (650 + cycle))) + Math.round(Math.abs(p.cy + 4 - (300 + cycle * 10))));
+        log.preview.push(
+          Math.round(Math.abs(p.cx - (650 + cycle))) +
+            Math.round(Math.abs(p.cy + 4 - (300 + cycle * 10))),
+        );
         // re-enter at three different places
         const targets = [140, 25, 172];
         H.move(c.x, targets[cycle % 3]);
@@ -190,7 +207,12 @@ describe('leaving and re-entering the same list', () => {
       H.down(B, c.x, c.y);
       H.move(c.x, c.y + 4);
       const seen: any[] = [];
-      for (const [x, y] of [[850, 650], [-60, -40], [5000, 5000], [c.x, c.y]] as const) {
+      for (const [x, y] of [
+        [850, 650],
+        [-60, -40],
+        [5000, 5000],
+        [c.x, c.y],
+      ] as const) {
         H.move(x, y);
         const p = H.previewRect();
         seen.push([Math.round(p.cx - x), Math.round(p.cy - y)]); // (0,-4): grab offset from the 4px drag threshold
@@ -198,7 +220,12 @@ describe('leaving and re-entering the same list', () => {
       H.up(-60, -40);
       return { seen, leaks: H.leaks(), drops: H.drops.length };
     });
-    expect(res.seen).toEqual([[0, -4], [0, -4], [0, -4], [0, -4]]);
+    expect(res.seen).toEqual([
+      [0, -4],
+      [0, -4],
+      [0, -4],
+      [0, -4],
+    ]);
     expect(res.leaks).toEqual([]);
     expect(res.drops).toBe(0);
   });
@@ -217,7 +244,10 @@ describe('dropping outside any list / cancelling', () => {
     H.move(600, 400);
     H.move(140, 172);
     H.move(600, 420);
-    const mid = { previews: document.querySelectorAll('.ngx-drag-preview').length, placeholders: document.querySelectorAll('.ngx-drag-placeholder').length };
+    const mid = {
+      previews: document.querySelectorAll('.ngx-drag-preview').length,
+      placeholders: document.querySelectorAll('.ngx-drag-placeholder').length,
+    };
     if (how === 'up') H.up(600, 420);
     else if (how === 'esc') H.esc();
     else if (how === 'pointercancel') H.cancelPtr(600, 420);
@@ -233,7 +263,9 @@ describe('dropping outside any list / cancelling', () => {
       again: (() => {
         H.down(B, c.x, c.y);
         H.move(c.x, c.y + 4);
-        const ok = document.querySelectorAll('.ngx-drag-preview').length === 1 && H.visual(a).join('') === 'A[PH]CD';
+        const ok =
+          document.querySelectorAll('.ngx-drag-preview').length === 1 &&
+          H.visual(a).join('') === 'A[PH]CD';
         H.up(c.x, c.y + 4);
         return ok && H.drops.length === 1;
       })(),
@@ -269,7 +301,11 @@ describe('cross-list dragging', () => {
       H.down(q(a, 'A2'), c.x, c.y);
       H.move(c.x, c.y + 4);
       H.move(420, 40 + 12); // just past B1's mid-line
-      out.live1 = { a: H.visual(a).join(''), b: H.visual(b).join(''), phInB: b.querySelectorAll('.ngx-drag-placeholder').length };
+      out.live1 = {
+        a: H.visual(a).join(''),
+        b: H.visual(b).join(''),
+        phInB: b.querySelectorAll('.ngx-drag-placeholder').length,
+      };
       H.move(420, 172); // below B3
       out.live2 = H.visual(b).join('');
       H.move(420, 30); // top of B
@@ -350,10 +386,11 @@ describe('cross-list dragging', () => {
   });
 
   it('survives rapid in/out/switching between lists with at most one placeholder per list', async () => {
-    const html = `${TWO}<div id="c" data-list data-group style="left:620px;top:20px;width:200px">${items('xyz').replace(/data-id="(.)"/g, 'data-id="C$1"')}</div>`.replace(
-      '</div>\n  </div>',
-      '</div>\n  </div>',
-    );
+    const html =
+      `${TWO}<div id="c" data-list data-group style="left:620px;top:20px;width:200px">${items('xyz').replace(/data-id="(.)"/g, 'data-id="C$1"')}</div>`.replace(
+        '</div>\n  </div>',
+        '</div>\n  </div>',
+      );
     const res = await run(html, async (H) => {
       await H.auto();
       const lists = ['a', 'b', 'c'].map((i) => document.getElementById(i)!);
@@ -362,16 +399,22 @@ describe('cross-list dragging', () => {
       H.down(src, c0.x, c0.y);
       H.move(c0.x, c0.y + 4);
       let seed = 7;
-      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const bad: string[] = [];
       for (let i = 0; i < 400; i++) {
-        const x = rnd() * 880, y = rnd() * 260;
+        const x = rnd() * 880,
+          y = rnd() * 260;
         H.move(x, y);
-        const over = lists.filter((l) => { const r = l.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+        const over = lists.filter((l) => {
+          const r = l.getBoundingClientRect();
+          return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        });
         const phs = document.querySelectorAll('.ngx-drag-placeholder').length;
         const foreign = over.length && over[0] !== lists[0] ? 1 : 0;
-        if (phs !== 1 + foreign) bad.push(`i=${i} (${x | 0},${y | 0}) placeholders=${phs} expected ${1 + foreign}`);
-        if (document.querySelectorAll('.ngx-drag-preview').length !== 1) bad.push(`i=${i} preview count`);
+        if (phs !== 1 + foreign)
+          bad.push(`i=${i} (${x | 0},${y | 0}) placeholders=${phs} expected ${1 + foreign}`);
+        if (document.querySelectorAll('.ngx-drag-preview').length !== 1)
+          bad.push(`i=${i} preview count`);
       }
       H.move(-100, -100);
       H.up(-100, -100);
@@ -411,7 +454,10 @@ describe('edge cases', () => {
       H.down(a.children[0], c.x, c.y);
       H.move(c.x, c.y + 4);
       const seen = new Set<string>();
-      for (const y of [25, 60, 70, 30]) { H.move(c.x, y); seen.add(H.visual(a).join('')); }
+      for (const y of [25, 60, 70, 30]) {
+        H.move(c.x, y);
+        seen.add(H.visual(a).join(''));
+      }
       H.move(600, 400);
       H.move(c.x, 50);
       H.up(c.x, 50);
@@ -453,7 +499,10 @@ describe('edge cases', () => {
       H.down(B, c.x, c.y);
       H.move(c.x, c.y + 4);
       const seen = new Set<string>();
-      for (const y of [30, 172, 130]) { H.move(c.x, y); seen.add(H.visual(a).join('')); }
+      for (const y of [30, 172, 130]) {
+        H.move(c.x, y);
+        seen.add(H.visual(a).join(''));
+      }
       H.up(c.x, 130);
       return { seen: [...seen], drop: H.drops[0], leaks: H.leaks() };
     });

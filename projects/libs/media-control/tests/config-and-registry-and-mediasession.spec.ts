@@ -12,7 +12,9 @@ describe('provideNgxMedia — config merges over defaults instead of replacing t
     TestBed.configureTestingModule({ providers: [provideNgxMedia({ preload: 'auto' })] });
     const config = TestBed.inject(NGX_MEDIA_CONFIG);
     expect(config.preload).toBe('auto');
-    expect(config.maxConcurrentDecoderProbes).toBe(NGX_MEDIA_CONFIG_DEFAULTS.maxConcurrentDecoderProbes);
+    expect(config.maxConcurrentDecoderProbes).toBe(
+      NGX_MEDIA_CONFIG_DEFAULTS.maxConcurrentDecoderProbes,
+    );
   });
 
   it('no config at all -> pure defaults', () => {
@@ -23,7 +25,11 @@ describe('provideNgxMedia — config merges over defaults instead of replacing t
 });
 
 describe('NgxMediaDecoderRegistry — cheap pre-filter + bounded concurrency', () => {
-  function makeDecoder(id: string, formats: string[], canDecodeImpl: () => boolean | Promise<boolean>): NgxMediaDecoder {
+  function makeDecoder(
+    id: string,
+    formats: string[],
+    canDecodeImpl: () => boolean | Promise<boolean>,
+  ): NgxMediaDecoder {
     return {
       id,
       formats,
@@ -35,7 +41,9 @@ describe('NgxMediaDecoderRegistry — cheap pre-filter + bounded concurrency', (
 
   it('never calls canDecode() on a decoder whose formats list excludes the source extension', async () => {
     const threeGp = makeDecoder('3gp', ['3gp'], () => true);
-    TestBed.configureTestingModule({ providers: [{ provide: NGX_MEDIA_DECODER, useValue: threeGp, multi: true }] });
+    TestBed.configureTestingModule({
+      providers: [{ provide: NGX_MEDIA_DECODER, useValue: threeGp, multi: true }],
+    });
     const registry = TestBed.inject(NgxMediaDecoderRegistry);
 
     await registry.findDecoder({ src: 'song.mp3' });
@@ -44,7 +52,9 @@ describe('NgxMediaDecoderRegistry — cheap pre-filter + bounded concurrency', (
 
   it('a decoder with no formats list is never excluded by the pre-filter', async () => {
     const generic = makeDecoder('generic', [], () => true);
-    TestBed.configureTestingModule({ providers: [{ provide: NGX_MEDIA_DECODER, useValue: generic, multi: true }] });
+    TestBed.configureTestingModule({
+      providers: [{ provide: NGX_MEDIA_DECODER, useValue: generic, multi: true }],
+    });
     const registry = TestBed.inject(NgxMediaDecoderRegistry);
 
     const found = await registry.findDecoder({ src: 'song.mp3' });
@@ -73,8 +83,14 @@ describe('NgxMediaDecoderRegistry — cheap pre-filter + bounded concurrency', (
   });
 
   it('probing can be cancelled via signal', async () => {
-    const slow = makeDecoder('slow', [], () => new Promise((resolve) => setTimeout(() => resolve(true), 50)));
-    TestBed.configureTestingModule({ providers: [{ provide: NGX_MEDIA_DECODER, useValue: slow, multi: true }] });
+    const slow = makeDecoder(
+      'slow',
+      [],
+      () => new Promise((resolve) => setTimeout(() => resolve(true), 50)),
+    );
+    TestBed.configureTestingModule({
+      providers: [{ provide: NGX_MEDIA_DECODER, useValue: slow, multi: true }],
+    });
     const registry = TestBed.inject(NgxMediaDecoderRegistry);
     const controller = new AbortController();
     controller.abort();

@@ -1,11 +1,4 @@
-import {
-  Directive,
-  effect,
-  HostListener,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { Directive, effect, HostListener, inject, input, signal } from '@angular/core';
 import { NGX_SIDE_NAV } from '../components/side-nav/side-nav';
 
 @Directive({

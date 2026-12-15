@@ -40,7 +40,10 @@ export function invertLinear(matrix: ILinearTransform): ILinearTransform | null 
 }
 
 /** Applies a linear transform to a vector. A `null` matrix (see `invertLinear`) yields `{0,0}`. */
-export function applyLinear(matrix: ILinearTransform | null, delta: ICoordinatePoint): ICoordinatePoint {
+export function applyLinear(
+  matrix: ILinearTransform | null,
+  delta: ICoordinatePoint,
+): ICoordinatePoint {
   if (!matrix) return { x: 0, y: 0 };
   return {
     x: matrix.a * delta.x + matrix.c * delta.y,

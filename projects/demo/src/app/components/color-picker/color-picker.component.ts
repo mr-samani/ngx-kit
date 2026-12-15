@@ -27,7 +27,6 @@ export class ColorPickerComponent {
   simpleMode = false;
   inspector: ColorInspector = ColorInspector.Picker;
   useAlphaChannel = true;
- 
 
   public get ColorInspector(): typeof ColorInspector {
     return ColorInspector;

@@ -53,4 +53,3 @@ describe('NgxMediaControl — seek slider preview does not jitter against live p
     expect(component.isSeeking()).toBe(false);
   });
 });
-

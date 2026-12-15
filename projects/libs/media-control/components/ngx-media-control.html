@@ -1,4 +1,8 @@
-<div class="media-player" [class.linear]="linear()" [class.video-mode]="effectiveKind() === 'video'" #container>
+<div
+  class="media-player"
+  [class.linear]="linear()"
+  [class.video-mode]="effectiveKind() === 'video'"
+  #container>
   @if (showFileName()) {
     <span class="file-info">{{ fileName() }}</span>
   }
@@ -125,7 +129,10 @@
       }
       @if (canPip()) {
         <button (click)="togglePictureInPicture()" title="picture in picture">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1"></rect><rect x="12" y="11" width="7" height="5" rx="1"></rect></svg>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="14" rx="1"></rect>
+            <rect x="12" y="11" width="7" height="5" rx="1"></rect>
+          </svg>
         </button>
       }
 

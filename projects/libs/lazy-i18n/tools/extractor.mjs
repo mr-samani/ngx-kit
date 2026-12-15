@@ -7,15 +7,23 @@ const LITERAL = /^(['"`])((?:(?!\1)[^\\\n])*)\1$/;
 
 /** Returns the text of the first argument of a call whose "(" is at `open`, or null. */
 function firstArg(text, open) {
-  let depth = 0, quote = null, i = open + 1;
+  let depth = 0,
+    quote = null,
+    i = open + 1;
   const start = i;
   for (; i < text.length; i++) {
     const c = text[i];
-    if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue; }
+    if (quote) {
+      if (c === '\\') i++;
+      else if (c === quote) quote = null;
+      continue;
+    }
     if (c === '"' || c === "'" || c === '`') quote = c;
     else if (c === '(' || c === '[' || c === '{') depth++;
-    else if (c === ')' || c === ']' || c === '}') { if (depth === 0) return text.slice(start, i); depth--; }
-    else if (c === ',' && depth === 0) return text.slice(start, i);
+    else if (c === ')' || c === ']' || c === '}') {
+      if (depth === 0) return text.slice(start, i);
+      depth--;
+    } else if (c === ',' && depth === 0) return text.slice(start, i);
   }
   return null;
 }
@@ -24,9 +32,13 @@ function firstArg(text, open) {
 function literals(arg) {
   const a = arg.trim();
   let m = LITERAL.exec(a);
-  if (m) return m[1] === '`' && m[2].includes('${') ? { keys: [], dynamic: true } : { keys: [m[2]], dynamic: false };
+  if (m)
+    return m[1] === '`' && m[2].includes('${')
+      ? { keys: [], dynamic: true }
+      : { keys: [m[2]], dynamic: false };
   m = /\?\s*(['"`])((?:(?!\1)[^\\\n])+)\1\s*:\s*(['"`])((?:(?!\3)[^\\\n])+)\3\s*$/.exec(a);
-  if (m && !m[2].includes('${') && !m[4].includes('${')) return { keys: [m[2], m[4]], dynamic: false };
+  if (m && !m[2].includes('${') && !m[4].includes('${'))
+    return { keys: [m[2], m[4]], dynamic: false };
   return { keys: [], dynamic: true };
 }
 
@@ -45,10 +57,17 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function scanText(text) {
   const keys = new Set();
   let dynamic = 0;
-  const add = (k, prefix = '') => { if (k) keys.add(join(prefix, k)); };
+  const add = (k, prefix = '') => {
+    if (k) keys.add(join(prefix, k));
+  };
 
   for (const m of text.matchAll(/(['"`])((?:(?!\1)[^\\\n$])+)\1\s*\|\s*tr\b/g)) add(m[2]);
-  for (const m of text.matchAll(/\?\s*(['"`])((?:(?!\1)[^\\\n$])+)\1\s*:\s*(['"`])((?:(?!\3)[^\\\n$])+)\3\s*\)?\s*\|\s*tr\b/g)) { add(m[2]); add(m[4]); }
+  for (const m of text.matchAll(
+    /\?\s*(['"`])((?:(?!\1)[^\\\n$])+)\1\s*:\s*(['"`])((?:(?!\3)[^\\\n$])+)\3\s*\)?\s*\|\s*tr\b/g,
+  )) {
+    add(m[2]);
+    add(m[4]);
+  }
 
   // structural directive + t() calls
   const dirs = [];
@@ -78,11 +97,17 @@ export function scanText(text) {
     const tag = text.slice(tagStart < 0 ? 0 : tagStart, tagEnd < 0 ? text.length : tagEnd);
     const prefix = /\btrPrefix\s*=\s*"([^"]*)"/.exec(tag)?.[1] ?? '';
     if (m[1] !== undefined) add(m[1].trim(), prefix);
-    else { const r = literals(m[2]); if (r.dynamic) dynamic++; r.keys.forEach((k) => add(k, prefix)); }
+    else {
+      const r = literals(m[2]);
+      if (r.dynamic) dynamic++;
+      r.keys.forEach((k) => add(k, prefix));
+    }
   }
 
   // service / helper calls
-  for (const m of text.matchAll(/(?:\.(?:t|select|has|getObject|instant)|\b(?:translateSignal|marker))\s*\(/g)) {
+  for (const m of text.matchAll(
+    /(?:\.(?:t|select|has|getObject|instant)|\b(?:translateSignal|marker))\s*\(/g,
+  )) {
     const arg = firstArg(text, m.index + m[0].length - 1);
     if (arg === null || !arg.trim()) continue;
     const r = literals(arg);
@@ -92,7 +117,11 @@ export function scanText(text) {
 
   // comment markers
   for (const m of text.matchAll(/tr-keys(?:\(([^)]*)\))?\s*:\s*([^\n]*?)(?:-->|\*\/|\n|$)/g)) {
-    for (const k of m[2].split(',').map((s) => s.trim()).filter(Boolean)) add(k, (m[1] ?? '').trim());
+    for (const k of m[2]
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean))
+      add(k, (m[1] ?? '').trim());
   }
   return { keys: [...keys], dynamic };
 }
@@ -110,15 +139,20 @@ export function unflattenObj(flat) {
   const root = {};
   for (const key of Object.keys(flat)) {
     const parts = key.split('.');
-    let cur = root, ok = true;
+    let cur = root,
+      ok = true;
     for (let i = 0; i < parts.length - 1; i++) {
       const next = cur[parts[i]];
       if (next === undefined) cur = cur[parts[i]] = {};
       else if (typeof next === 'object') cur = next;
-      else { ok = false; break; } // 'a' is a leaf and 'a.b' wants to nest -> keep dotted
+      else {
+        ok = false;
+        break;
+      } // 'a' is a leaf and 'a.b' wants to nest -> keep dotted
     }
     const last = parts[parts.length - 1];
-    if (!ok) root[key] = flat[key];                 // parent is a leaf -> keep dotted
+    if (!ok)
+      root[key] = flat[key]; // parent is a leaf -> keep dotted
     else if (typeof cur[last] !== 'object') cur[last] = flat[key]; // else: a branch already owns this name, leaf skipped
   }
   return root;
@@ -127,7 +161,10 @@ export function unflattenObj(flat) {
 function walk(dir, exts, ignore, out = []) {
   if (!fs.existsSync(dir)) return out;
   const st = fs.statSync(dir);
-  if (st.isFile()) { if (exts.has(path.extname(dir).slice(1))) out.push(dir); return out; }
+  if (st.isFile()) {
+    if (exts.has(path.extname(dir).slice(1))) out.push(dir);
+    return out;
+  }
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.has(e.name)) continue;
     const p = path.join(dir, e.name);
@@ -141,10 +178,14 @@ function walk(dir, exts, ignore, out = []) {
 /** Longest matching scope directory wins; no match -> global (null). */
 export function scopeOf(file, scopes) {
   const f = path.resolve(file).split(path.sep).join('/');
-  let best = null, bestLen = -1;
+  let best = null,
+    bestLen = -1;
   for (const [name, dir] of Object.entries(scopes ?? {})) {
     const d = path.resolve(dir).split(path.sep).join('/').replace(/\/$/, '') + '/';
-    if (f.startsWith(d) && d.length > bestLen) { best = name; bestLen = d.length; }
+    if (f.startsWith(d) && d.length > bestLen) {
+      best = name;
+      bestLen = d.length;
+    }
   }
   return best;
 }
@@ -155,7 +196,18 @@ export function scopeOf(file, scopes) {
  *            remove?: boolean, check?: boolean, cwd?: string }
  */
 export function run(options) {
-  const o = { extensions: ['html', 'ts'], ignore: [], placeholder: '', sort: true, unflat: false, remove: false, check: false, scopes: {}, cwd: process.cwd(), ...options };
+  const o = {
+    extensions: ['html', 'ts'],
+    ignore: [],
+    placeholder: '',
+    sort: true,
+    unflat: false,
+    remove: false,
+    check: false,
+    scopes: {},
+    cwd: process.cwd(),
+    ...options,
+  };
   const r = (p) => path.resolve(o.cwd, p);
   const scopes = Object.fromEntries(Object.entries(o.scopes).map(([k, v]) => [k, r(v)]));
   const exts = new Set(o.extensions);
@@ -181,12 +233,25 @@ export function run(options) {
     for (const lang of o.langs) {
       const file = path.join(r(o.output), scope ?? '', `${lang}.json`);
       let existing = {};
-      if (fs.existsSync(file)) existing = flattenObj(JSON.parse(fs.readFileSync(file, 'utf8') || '{}'));
+      if (fs.existsSync(file))
+        existing = flattenObj(JSON.parse(fs.readFileSync(file, 'utf8') || '{}'));
       const next = {};
-      const added = [], unused = [];
-      for (const k of found) { if (k in existing) next[k] = existing[k]; else { next[k] = o.placeholder; added.push(k); } }
-      for (const k of Object.keys(existing)) if (!found.has(k)) { unused.push(k); if (!o.remove) next[k] = existing[k]; }
-      rep.added[lang] = added; rep.unused[lang] = unused;
+      const added = [],
+        unused = [];
+      for (const k of found) {
+        if (k in existing) next[k] = existing[k];
+        else {
+          next[k] = o.placeholder;
+          added.push(k);
+        }
+      }
+      for (const k of Object.keys(existing))
+        if (!found.has(k)) {
+          unused.push(k);
+          if (!o.remove) next[k] = existing[k];
+        }
+      rep.added[lang] = added;
+      rep.unused[lang] = unused;
       rep.empty[lang] = Object.values(next).filter((v) => v === '').length;
       if (added.length) report.ok = false; // unused keys never fail the check
       if (o.check) continue;
@@ -195,7 +260,11 @@ export function run(options) {
       const out = o.unflat ? unflattenObj(flat) : flat;
       const json = JSON.stringify(out, null, 2) + '\n';
       if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== json) {
-        if (found.size || fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, json); report.written.push(file); }
+        if (found.size || fs.existsSync(file)) {
+          fs.mkdirSync(path.dirname(file), { recursive: true });
+          fs.writeFileSync(file, json);
+          report.written.push(file);
+        }
       }
     }
   }

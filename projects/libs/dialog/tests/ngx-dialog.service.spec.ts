@@ -163,8 +163,6 @@ describe('NgxDialogService', () => {
     expect(document.querySelector('.greeting')).toBeFalsy();
   });
 
-
-
   it('close() is idempotent', () => {
     const ref = service.open(GreetingContentComponent, { data: { name: 'Sara' } });
     expect(() => {

@@ -349,8 +349,6 @@ describe('OverlayService', () => {
     void ref;
   });
 
- 
-
   // ---------------------------
   // BACKDROP CLICK
   // ---------------------------

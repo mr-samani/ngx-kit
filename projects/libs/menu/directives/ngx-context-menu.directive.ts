@@ -17,13 +17,11 @@ export class NgxContextMenu implements OnDestroy {
   // پس listener هیچ‌وقت واقعاً حذف نمی‌شد (نشتی حافظه‌ی کامل directive + المنت).
   private readonly boundOnClick = (ev: PointerEvent) => this.onClick(ev);
 
-
   protected readonly overlay = inject(OverlayService);
   protected readonly appRef = inject(ApplicationRef);
   protected readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-  
-  constructor(
-  ) {
+
+  constructor() {
     this.el.nativeElement.addEventListener('contextmenu', this.boundOnClick);
   }
 

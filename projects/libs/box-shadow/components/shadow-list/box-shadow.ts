@@ -108,8 +108,8 @@ export class NgxShadowBox implements OnInit, AfterViewInit {
     this.overlay.open({
       component: NgxShadowControl,
       anchor: el,
-      alignment:'end',
-      placement:'bottom',
+      alignment: 'end',
+      placement: 'bottom',
       configure: (instance, ref) => {
         ref.componentRef?.setInput('maxRange', this.maxRange());
         ref.componentRef?.setInput('selectedShadow', item);

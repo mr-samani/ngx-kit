@@ -185,8 +185,6 @@ export class NgxInputColorComponent implements ControlValueAccessor, Validator {
     this.emitChange();
   }
 
- 
-
   /** @ignore */
   async emitChange() {
     this.outputColor.set(await this.color().getOutputResult(this.outputType()));

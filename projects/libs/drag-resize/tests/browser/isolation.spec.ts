@@ -18,8 +18,18 @@ describe('free drag stays free', () => {
       const c = H.center(f);
       H.down(f, c.x, c.y);
       H.move(c.x - 5, c.y);
-      const seen: any = { placeholders: 0, previews: 0, bodyKids: document.body.children.length, listMutated: false };
-      for (const [x, y] of [[100, 60], [100, 130], [110, 170], [600, 500]] as const) {
+      const seen: any = {
+        placeholders: 0,
+        previews: 0,
+        bodyKids: document.body.children.length,
+        listMutated: false,
+      };
+      for (const [x, y] of [
+        [100, 60],
+        [100, 130],
+        [110, 170],
+        [600, 500],
+      ] as const) {
         H.move(x, y);
         seen.placeholders += document.querySelectorAll('.ngx-drag-placeholder').length;
         seen.previews += document.querySelectorAll('.ngx-drag-preview').length;
@@ -27,7 +37,14 @@ describe('free drag stays free', () => {
       }
       const t = f.style.transform;
       H.up(600, 500);
-      return { ...seen, movedWithTransform: /translate3d/.test(t), display: f.style.display, visibility: f.style.visibility, drops: H.drops.length, bodyKidsAfter: document.body.children.length };
+      return {
+        ...seen,
+        movedWithTransform: /translate3d/.test(t),
+        display: f.style.display,
+        visibility: f.style.visibility,
+        drops: H.drops.length,
+        bodyKidsAfter: document.body.children.length,
+      };
     });
     expect(res.placeholders).toBe(0);
     expect(res.previews).toBe(0);
@@ -136,7 +153,14 @@ describe('keyboard, destruction and preview fidelity', () => {
       H.key(B, 'ArrowDown');
       const live2 = H.visual(a).join('');
       H.key(B, 'Escape'); // keyboard mode handles Escape on the host element
-      return { live, committed, live2, after: H.visual(a).join(''), drops: H.drops.length, leaks: H.leaks() };
+      return {
+        live,
+        committed,
+        live2,
+        after: H.visual(a).join(''),
+        drops: H.drops.length,
+        leaks: H.leaks(),
+      };
     });
     expect(res.live).toBe('AC[PH]D');
     expect(res.committed.drop).toMatchObject({ prev: 1, cur: 2 });
@@ -160,7 +184,12 @@ describe('keyboard, destruction and preview fidelity', () => {
       const leaks = H.leaks();
       H.move(c.x, 60); // stray events after destruction must be harmless
       H.up(c.x, 60);
-      return { leaks, previews: document.querySelectorAll('.ngx-drag-preview').length, drops: H.drops.length, visual: H.visual(a).join('') };
+      return {
+        leaks,
+        previews: document.querySelectorAll('.ngx-drag-preview').length,
+        drops: H.drops.length,
+        visual: H.visual(a).join(''),
+      };
     });
     expect(res.leaks).toEqual([]);
     expect(res.previews).toBe(0);
@@ -198,7 +227,15 @@ describe('keyboard, destruction and preview fidelity', () => {
       undefined,
       { css },
     );
-    expect(res).toMatchObject({ bg: 'rgb(10, 20, 30)', color: 'rgb(200, 0, 0)', direction: 'rtl', pe: 'none', hasId: false, text: 'B', w: 200 });
+    expect(res).toMatchObject({
+      bg: 'rgb(10, 20, 30)',
+      color: 'rgb(200, 0, 0)',
+      direction: 'rtl',
+      pe: 'none',
+      hasId: false,
+      text: 'B',
+      w: 200,
+    });
     expect(res.font).toContain('19px');
     expect(res.font).toContain('monospace');
   });
@@ -217,7 +254,13 @@ describe('keyboard, destruction and preview fidelity', () => {
         H.move(c.x, 130);
         const during = a.querySelector('[data-id=C]')!.getAttribute('style');
         H.up(c.x, 130);
-        return { during, after: ['A', 'B', 'C', 'D'].map((i) => a.querySelector(`[data-id=${i}]`)!.getAttribute('style')), leaks: H.leaks() };
+        return {
+          during,
+          after: ['A', 'B', 'C', 'D'].map((i) =>
+            a.querySelector(`[data-id=${i}]`)!.getAttribute('style'),
+          ),
+          leaks: H.leaks(),
+        };
       },
       undefined,
       { css },
@@ -274,7 +317,15 @@ describe('nested lists inside a displaced sibling (tree UI)', () => {
 
       H.move(c.x, H.rect(A).t + 5);
       H.up(c.x, H.rect(A).t + 5);
-      return { bTransform, atLive, rootStillDisplaced, backInRoot, nestedAfterLeaving, drop: H.drops[0], leaks: H.leaks() };
+      return {
+        bTransform,
+        atLive,
+        rootStillDisplaced,
+        backInRoot,
+        nestedAfterLeaving,
+        drop: H.drops[0],
+        leaks: H.leaks(),
+      };
     });
     expect(res.bTransform).toContain('translate3d');
     expect(res.atLive).toBe(1);
@@ -322,7 +373,8 @@ describe('nested lists inside a displaced sibling (tree UI)', () => {
       const liveBox = H.rect(nested);
       H.move(liveBox.cx, liveBox.cy); // dive into nested
       H.move(900, 900); // now leave EVERYTHING
-      const rootDisplacedAfterFullExit = (root.querySelector('[data-id=A]') as HTMLElement).style.transform;
+      const rootDisplacedAfterFullExit = (root.querySelector('[data-id=A]') as HTMLElement).style
+        .transform;
       const visual = H.visual(root).join('');
       H.up(900, 900);
       return { rootDisplacedAfterFullExit, visual, drops: H.drops.length, leaks: H.leaks() };
@@ -373,15 +425,18 @@ describe('three levels of nesting (root -> mid -> leaf)', () => {
       H.move(midLive.cx, midLive.t + 5); // dive into mid (near its top, over M1)
       out.midPh = mid.querySelectorAll(':scope > .ngx-drag-placeholder').length;
       // the ORIGIN (root) stays frozen — its displacement of B is left exactly as it is
-      out.rootStillDisplaced1 = (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
+      out.rootStillDisplaced1 =
+        (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
 
       const leafLive = H.rect(leaf);
       H.move(leafLive.cx, leafLive.b - 3); // dive further into leaf (nested inside mid's own item)
       out.leafPh = leaf.querySelectorAll('.ngx-drag-placeholder').length;
       // mid (a FOREIGN, non-origin list) is not the special case: it fully releases like any
       // other list the pointer has left, same as it always did before this fix
-      out.midReleasedAfterDivingDeeper = mid.querySelectorAll(':scope > .ngx-drag-placeholder').length === 0;
-      out.rootStillDisplaced2 = (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
+      out.midReleasedAfterDivingDeeper =
+        mid.querySelectorAll(':scope > .ngx-drag-placeholder').length === 0;
+      out.rootStillDisplaced2 =
+        (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
 
       // come back up: leaf -> mid (leaf releases, mid gets a fresh entry, root still frozen)
       // mid's own placeholder insertion may have shifted its content for real: aim for mid's
@@ -390,13 +445,16 @@ describe('three levels of nesting (root -> mid -> leaf)', () => {
       H.move(midNow.cx, midNow.t + 5);
       out.leafPhAfterUp = leaf.querySelectorAll('.ngx-drag-placeholder').length;
       out.midPhAfterUp = mid.querySelectorAll(':scope > .ngx-drag-placeholder').length;
-      out.rootStillDisplaced3 = (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
+      out.rootStillDisplaced3 =
+        (root.querySelector('[data-id=B]') as HTMLElement).style.transform === bT1;
 
       // leave everything
       H.move(900, 900);
       out.midPhAfterFullExit = mid.querySelectorAll(':scope > .ngx-drag-placeholder').length;
       out.rootVisualAfterFullExit = H.visual(root).join('');
-      out.rootDisplacedAfterFullExit = (root.querySelector('[data-id=A]') as HTMLElement).style.transform;
+      out.rootDisplacedAfterFullExit = (
+        root.querySelector('[data-id=A]') as HTMLElement
+      ).style.transform;
 
       H.up(900, 900);
       out.leaks = H.leaks();
@@ -434,7 +492,8 @@ describe('three levels of nesting (root -> mid -> leaf)', () => {
       H.move(leafLive.cx, leafLive.b - 3); // one single jump straight to the deepest list
       const leafPh = leaf.querySelectorAll('.ngx-drag-placeholder').length;
       const midPh = mid.querySelectorAll(':scope > .ngx-drag-placeholder').length;
-      const rootDisplaced = (root.querySelector('[data-id=B]') as HTMLElement).style.transform !== '';
+      const rootDisplaced =
+        (root.querySelector('[data-id=B]') as HTMLElement).style.transform !== '';
       H.up(leafLive.cx, leafLive.b - 3);
       return { leafPh, midPh, rootDisplaced, drop: H.drops[0], leaks: H.leaks() };
     });
@@ -481,10 +540,17 @@ describe('works without any shared Angular injector between levels (ngTemplateOu
       const other = H.registerList(document.getElementById('other'), { grouped: true });
       [root, children, other].forEach((d) =>
         d.drop.subscribe((e: any) =>
-          H.drops.push({ prev: e.previousIndex, cur: e.currentIndex, from: e.previousContainer.el.id, to: e.container.el.id }),
+          H.drops.push({
+            prev: e.previousIndex,
+            cur: e.currentIndex,
+            from: e.previousContainer.el.id,
+            to: e.container.el.id,
+          }),
         ),
       );
-      ['A', 'B', 'X', 'Y', 'Z'].forEach((id) => H.registerItem(document.querySelector(`[data-id=${id}]`)));
+      ['A', 'B', 'X', 'Y', 'Z'].forEach((id) =>
+        H.registerItem(document.querySelector(`[data-id=${id}]`)),
+      );
 
       const structural = {
         childrenParentIsRoot: children._ref.parentList === root._ref,
@@ -584,33 +650,46 @@ describe('scaled ancestors', () => {
 
 describe('iframe document isolation', () => {
   it('uses the iframe ownerDocument for drag lifecycle and does not leave a preview in the parent document', async () => {
-    const result = await run(`<iframe id="frame" style="width:420px;height:260px;border:0"></iframe>`, async (H) => {
-      await H.auto();
-      const frame = document.getElementById('frame') as HTMLIFrameElement;
-      const doc = frame.contentDocument!;
-      doc.open();
-      doc.write(`<style>body{margin:0}.item{position:absolute;left:30px;top:30px;width:80px;height:40px;background:#fcc}</style><div id="inside" class="item">inside</div>`);
-      doc.close();
-      const el = doc.getElementById('inside') as HTMLElement;
-      H.registerItem(el);
-      const before = el.getBoundingClientRect();
-      const x = before.left + before.width / 2;
-      const y = before.top + before.height / 2;
-      const event = (type: string, clientX: number, clientY: number) =>
-        new PointerEvent(type, { bubbles: true, cancelable: true, clientX, clientY, pointerId: 91, button: 0, pointerType: 'mouse' });
-      el.dispatchEvent(event('pointerdown', x, y));
-      el.dispatchEvent(event('pointermove', x + 5, y));
-      el.dispatchEvent(event('pointermove', x + 55, y + 20));
-      const during = el.getBoundingClientRect();
-      el.dispatchEvent(event('pointerup', x + 55, y + 20));
-      return {
-        dx: during.left - before.left,
-        dy: during.top - before.top,
-        parentPreviews: document.querySelectorAll('.ngx-drag-preview').length,
-        iframePreviews: doc.querySelectorAll('.ngx-drag-preview').length,
-        dragging: el.classList.contains('ngx-draggable--dragging'),
-      };
-    });
+    const result = await run(
+      `<iframe id="frame" style="width:420px;height:260px;border:0"></iframe>`,
+      async (H) => {
+        await H.auto();
+        const frame = document.getElementById('frame') as HTMLIFrameElement;
+        const doc = frame.contentDocument!;
+        doc.open();
+        doc.write(
+          `<style>body{margin:0}.item{position:absolute;left:30px;top:30px;width:80px;height:40px;background:#fcc}</style><div id="inside" class="item">inside</div>`,
+        );
+        doc.close();
+        const el = doc.getElementById('inside') as HTMLElement;
+        H.registerItem(el);
+        const before = el.getBoundingClientRect();
+        const x = before.left + before.width / 2;
+        const y = before.top + before.height / 2;
+        const event = (type: string, clientX: number, clientY: number) =>
+          new PointerEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            clientX,
+            clientY,
+            pointerId: 91,
+            button: 0,
+            pointerType: 'mouse',
+          });
+        el.dispatchEvent(event('pointerdown', x, y));
+        el.dispatchEvent(event('pointermove', x + 5, y));
+        el.dispatchEvent(event('pointermove', x + 55, y + 20));
+        const during = el.getBoundingClientRect();
+        el.dispatchEvent(event('pointerup', x + 55, y + 20));
+        return {
+          dx: during.left - before.left,
+          dy: during.top - before.top,
+          parentPreviews: document.querySelectorAll('.ngx-drag-preview').length,
+          iframePreviews: doc.querySelectorAll('.ngx-drag-preview').length,
+          dragging: el.classList.contains('ngx-draggable--dragging'),
+        };
+      },
+    );
 
     expect(result.dx).toBeCloseTo(50, 0);
     expect(result.dy).toBeCloseTo(20, 0);

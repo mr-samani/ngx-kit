@@ -40,6 +40,8 @@ export function provideNgxMediaDecoder(
 }
 
 /** Registers a custom network layer (auth headers, signed URLs, a non-fetch HTTP client, ...). */
-export function provideNgxMediaRequestHandler(handler: NgxMediaRequestHandler): EnvironmentProviders {
+export function provideNgxMediaRequestHandler(
+  handler: NgxMediaRequestHandler,
+): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: NGX_MEDIA_REQUEST_HANDLER, useValue: handler }]);
 }
