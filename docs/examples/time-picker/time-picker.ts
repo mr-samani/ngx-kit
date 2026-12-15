@@ -45,8 +45,8 @@ export class TimePickerComponent {
     { label: 'HTML', path: 'examples/time-picker/time-picker.html', language: 'html' },
   ];
 
-  readonly minTime = '09:00';
-  readonly maxTime = '17:00';
+  minTime = '09:00';
+  maxTime = '17:00';
 
   readonly form = new FormGroup({
     time: new FormControl<string | null>('09:30', Validators.required),
