@@ -13,7 +13,7 @@ import { NgxInputTimePicker } from '../directives/time-picker.directive';
   `,
 })
 class HostComponent {
-  value: string | null = null;
+  value: string | null = null;\n  min: string | null = null;\n  max: string | null = null;
 }
 
 describe('NgxInputTimePicker directive', () => {
@@ -86,7 +86,7 @@ describe('NgxInputTimePicker directive', () => {
     });
   });
 
-  it('clicking the input should not open the picker when openOnCLick is false', () => {
+  it('validates min/max bounds inclusively and reports range violations', () => {\n    fixture.componentInstance.min = '09:00';\n    fixture.componentInstance.max = '17:00';\n    fixture.detectChanges();\n    directive.writeValue('09:00');\n    expect(directive.validate({} as any)).toBeNull();\n    directive.writeValue('08:59');\n    expect(directive.validate({} as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });\n    directive.writeValue('17:01');\n    expect(directive.validate({} as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });\n  });\n\n  it('reports malformed bounds and min greater than max', () => {\n    fixture.componentInstance.min = '25:00';\n    fixture.detectChanges();\n    expect(directive.validate({} as any)).toEqual({ invalidMin: true });\n    fixture.componentInstance.min = '18:00';\n    fixture.componentInstance.max = '08:00';\n    fixture.detectChanges();\n    expect(directive.validate({} as any)).toEqual({ minMaxRange: true });\n  });\n\n  it('clicking the input should not open the picker when openOnCLick is false', () => {
     const toggleSpy = vi.spyOn(directive, 'toggle');
     (inputEl.nativeElement as HTMLInputElement).dispatchEvent(new MouseEvent('click'));
     expect(toggleSpy).not.toHaveBeenCalled();
