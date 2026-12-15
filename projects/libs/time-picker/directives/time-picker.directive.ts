@@ -1,6 +1,7 @@
 import {
   Directive,
-  effect,
+  OnChanges,
+  SimpleChanges,
   ElementRef,
   EventEmitter,
   forwardRef,
@@ -13,6 +14,7 @@ import {
   Renderer2,
   signal,
   ViewContainerRef,
+  effect,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -59,12 +61,6 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   readonly min = input<string | null>(null);
   readonly max = input<string | null>(null);
 
-  private readonly rangeValidatorEffect = effect(() => {
-    this.min();
-    this.max();
-    this._validatorOnChange();
-  });
-
   private pickerRef?: OverlayRef<NgxInputTimePickerComponent>;
 
   protected _onChange = (value: string | null | undefined) => {};
@@ -76,7 +72,13 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   private readonly overlayService = inject(OverlayService);
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly renderer = inject(Renderer2);
-  constructor(private el: ElementRef<HTMLInputElement>) {}
+  constructor(private el: ElementRef<HTMLInputElement>) {
+    effect(() => {
+      const min = this.min();
+      const max = this.max();
+      this._validatorOnChange();
+    });
+  }
 
   ngOnDestroy(): void {
     this.destroy();
@@ -141,8 +143,9 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
       placement: 'bottom',
       margin: 2,
       configure: (instance, ref) => {
-        instance.min.set(this.min());
-        instance.max.set(this.max());
+        ref.componentRef?.setInput('format', this.format());
+        instance.min.set(this.min()?.trim() || null);
+        instance.max.set(this.max()?.trim() || null);
         instance.writeValue(this.value());
 
         instance.change.subscribe((c: string | null) => {
@@ -171,8 +174,13 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   }
 
   validate(control: AbstractControl): ValidationErrors | null {
-    const raw = this.value();
-    if (!raw) return null; // empty is handled by Validators.required, not us
+    // Angular Forms is the source of truth for the value being validated.
+    // Do not rely on the directive's internal signal here: it can temporarily
+    // differ from the FormControl value during external updates.
+    const raw = control.value as string | null | undefined;
+    if (raw == null || raw === '') return null; // required is handled separately
+
+    if (typeof raw !== 'string') return { invalidTime: true };
 
     const normalized = normalizeTime(raw);
     if (normalized === null) return { invalidTime: true };
@@ -185,8 +193,8 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     };
 
     const actual = toMinutes(normalized)!;
-    const min = this.min();
-    const max = this.max();
+    const min = this.min()?.trim() || null;
+    const max = this.max()?.trim() || null;
     const minValue = min === null ? null : toMinutes(min);
     const maxValue = max === null ? null : toMinutes(max);
 

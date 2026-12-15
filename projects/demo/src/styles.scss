@@ -423,6 +423,9 @@ select:disabled {
   color: var(--text-3);
 
   font-size: 9px;
+  &[role='alert'] {
+    color: var(--danger);
+  }
 }
 
 /* ---------------------------------------------------------

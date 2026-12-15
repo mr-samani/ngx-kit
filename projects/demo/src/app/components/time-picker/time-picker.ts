@@ -11,11 +11,13 @@ import {
   ExampleShowcaseComponent,
   ExampleSourceFile,
 } from '../../shared/showcase/example-showcase.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-time-picker',
   templateUrl: './time-picker.html',
   imports: [
+    CommonModule,
     FormsModule,
     ReactiveFormsModule,
     ExampleShowcaseComponent,

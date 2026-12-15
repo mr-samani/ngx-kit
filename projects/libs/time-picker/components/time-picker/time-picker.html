@@ -76,7 +76,12 @@
       @if (mode() === 'hour') {
         @for (hour of hourNumbers(); track hour) {
           @if (format() === '24' && (hour >= 13 || hour == 0)) {
-            <g class="clock-number clock-number--inner" (click)="selectHour(hour)">
+            <g
+              class="clock-number clock-number--inner"
+              [class.selected]="displayHour() == hour"
+              [class.disabled]="isHourDisabled(hour)"
+              [attr.aria-disabled]="isHourDisabled(hour)"
+              (click)="selectHour(hour)">
               <circle
                 [attr.cx]="hourPosition(hour - 12, true).x"
                 [attr.cy]="hourPosition(hour - 12, true).y"
@@ -92,6 +97,8 @@
             <g
               class="clock-number"
               [class.selected]="displayHour() == hour"
+              [class.disabled]="isHourDisabled(hour)"
+              [attr.aria-disabled]="isHourDisabled(hour)"
               (click)="selectHour(hour)">
               <circle [attr.cx]="hourPosition(hour).x" [attr.cy]="hourPosition(hour).y" r="18" />
 
@@ -109,6 +116,8 @@
           <g
             class="clock-number"
             [class.selected]="displayMinute() == minute"
+            [class.disabled]="isMinuteDisabled(minute)"
+            [attr.aria-disabled]="isMinuteDisabled(minute)"
             (click)="selectMinute(minute)">
             <circle
               [attr.cx]="minutePosition(minute).x"
