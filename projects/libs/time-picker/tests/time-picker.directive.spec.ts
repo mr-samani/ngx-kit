@@ -39,22 +39,22 @@ describe('NgxInputTimePicker directive', () => {
   describe('validate() — the fix for the always-null bug', () => {
     it('should return null for an empty value (Validators.required handles that separately)', () => {
       directive.writeValue('');
-      expect(directive.validate({} as any)).toBeNull();
+      expect(directive.validate({ value: '' } as any)).toBeNull();
     });
 
     it('should return null for a well-formed time', () => {
       directive.writeValue('09:30');
-      expect(directive.validate({} as any)).toBeNull();
+      expect(directive.validate({ value: '09:30' } as any)).toBeNull();
     });
 
     it('should return { invalidTime: true } for a malformed time string', () => {
       directive.writeValue('99:99');
-      expect(directive.validate({} as any)).toEqual({ invalidTime: true });
+      expect(directive.validate({ value: '99:99' } as any)).toEqual({ invalidTime: true });
     });
 
     it('should return { invalid: true } for garbage input typed by the user', () => {
       directive.writeValue('not-a-time');
-      expect(directive.validate({} as any)).toEqual({ invalidTime: true });
+      expect(directive.validate({ value: 'not-a-time' } as any)).toEqual({ invalidTime: true });
     });
   });
 
@@ -93,21 +93,39 @@ describe('NgxInputTimePicker directive', () => {
     fixture.componentInstance.max = '17:00';
     fixture.detectChanges();
     directive.writeValue('09:00');
-    expect(directive.validate({} as any)).toBeNull();
+    expect(directive.validate({ value: '09:00' } as any)).toBeNull();
     directive.writeValue('08:59');
-    expect(directive.validate({} as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });
+    expect(directive.validate({ value: '08:59' } as any)).toEqual({ min: { min: '09:00', actual: '08:59' } });
     directive.writeValue('17:01');
-    expect(directive.validate({} as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });
+    expect(directive.validate({ value: '17:01' } as any)).toEqual({ max: { max: '17:00', actual: '17:01' } });
+  });
+
+  it('revalidates the existing form value when max changes after selection', () => {
+    fixture.componentInstance.value = '14:30';
+    fixture.componentInstance.min = '09:00';
+    fixture.componentInstance.max = '17:00';
+    fixture.detectChanges();
+
+    const ngModel = inputEl.injector.get(NgModel);
+    expect(ngModel.control.valid).toBe(true);
+
+    fixture.componentInstance.max = '10:00';
+    fixture.detectChanges();
+
+    expect(ngModel.control.invalid).toBe(true);
+    expect(ngModel.control.errors).toEqual({
+      max: { max: '10:00', actual: '14:30' },
+    });
   });
 
   it('reports malformed bounds and min greater than max', () => {
     fixture.componentInstance.min = '25:00';
     fixture.detectChanges();
-    expect(directive.validate({} as any)).toEqual({ invalidMin: true });
+    expect(directive.validate({ value: '12:00' } as any)).toEqual({ invalidMin: true });
     fixture.componentInstance.min = '18:00';
     fixture.componentInstance.max = '08:00';
     fixture.detectChanges();
-    expect(directive.validate({} as any)).toEqual({ minMaxRange: true });
+    expect(directive.validate({ value: '12:00' } as any)).toEqual({ minMaxRange: true });
   });
 
   it('clicking the input should not open the picker when openOnCLick is false', () => {
