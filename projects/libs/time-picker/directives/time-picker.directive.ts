@@ -141,8 +141,9 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
       placement: 'bottom',
       margin: 2,
       configure: (instance, ref) => {
-        instance.min.set(this.min());
-        instance.max.set(this.max());
+        ref.componentRef?.setInput('format', this.format());
+        instance.min.set(this.min()?.trim() || null);
+        instance.max.set(this.max()?.trim() || null);
         instance.writeValue(this.value());
 
         instance.change.subscribe((c: string | null) => {
