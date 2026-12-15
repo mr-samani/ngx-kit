@@ -34,7 +34,7 @@ export const appConfig: ApplicationConfig = {
 <button (click)="dp.toggle()">Open</button>
 ```
 
-`[ngxInputTimePicker]` is a full `ControlValueAccessor` + `Validator`, so it works with `ngModel`/`formControl`/`formControlName`. The value is always a string in `HH:MM` (24h) form, e.g. `'14:35'`.
+`[ngxInputTimePicker]` is a full `ControlValueAccessor` + `Validator`, so it works with `ngModel`/`formControl`/`formControlName`. The value is always a string in `HH:MM` (24h) form, e.g. `'14:35'`. Both inline and input-attached pickers accept inclusive `min`/`max` bounds (for example, `min="09:00" max="17:30"`). Values outside the range are rejected by the picker and reported through Angular Forms as `minTime` or `maxTime`; malformed bounds and `min > max` are also validation errors.
 
 If the typed text isn't a valid time, the control gets a `{ invalid: true }` error (in addition to whatever built-in validators like `Validators.required` you add yourself):
 
@@ -60,6 +60,8 @@ If the typed text isn't a valid time, the control gets a `{ invalid: true }` err
 | ------------- | -------------- | ----------- | ----------------------------------------------- |
 | `openOnCLick` | `boolean`      | `true`      | Open the popup when the input itself is clicked |
 | `format`      | `'12' \| '24'` | from config |                                                 |
+| `min`         | `string \| null` | `null` | Inclusive minimum time in `HH:mm` format |
+| `max`         | `string \| null` | `null` | Inclusive maximum time in `HH:mm` format |
 
 | Output   | Type                           | Description                           |
 | -------- | ------------------------------ | ------------------------------------- |
@@ -76,6 +78,8 @@ If the typed text isn't a valid time, the control gets a `{ invalid: true }` err
 | `value` (model, two-way) | `string`       | `'12:00'`   | Bind with `[(value)]`                                        |
 | `format`                 | `'12' \| '24'` | from config |                                                              |
 | `minuteStep`             | `number`       | from config |                                                              |
+| `min`                     | `string \| null` | `null`       | Inclusive minimum time (`HH:mm`)                            |
+| `max`                     | `string \| null` | `null`       | Inclusive maximum time (`HH:mm`)                            |
 | `disabled`               | `boolean`      | `false`     |                                                              |
 | `autoSwitchToMinute`     | `boolean`      | from config | Switch to minute-selection mode right after picking the hour |
 
