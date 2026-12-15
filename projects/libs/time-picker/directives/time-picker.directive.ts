@@ -82,7 +82,6 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     this.destroy();
   }
 
-  private openedOnFocus = false;
   private pointerTriggeredFocus = false;
 
   @HostListener('pointerdown')
@@ -90,30 +89,29 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     this.pointerTriggeredFocus = true;
   }
 
+  @HostListener('pointerup')
+  onPointerUp() {
+    this.pointerTriggeredFocus = false;
+  }
+
   @HostListener('focus')
   onFocus() {
-    if (this.pointerTriggeredFocus) {
-      this.pointerTriggeredFocus = false;
-      return;
-    }
+    // Pointer interaction is handled by click; focus opens the picker for
+    // keyboard navigation (Tab) without causing a second toggle on click.
+    if (this.pointerTriggeredFocus) return;
 
     if (this.openOnCLick() && !this.isDisabled && !this.pickerRef) {
-      this.openedOnFocus = true;
       this.toggle();
     }
   }
 
   @HostListener('click', ['$event'])
   onClick(ev: Event) {
+    this.pointerTriggeredFocus = false;
+
     if (this.openOnCLick() && !this.isDisabled) {
       ev.stopPropagation();
       ev.preventDefault();
-
-      if (this.openedOnFocus) {
-        this.openedOnFocus = false;
-        return;
-      }
-
       this.toggle();
     }
   }
