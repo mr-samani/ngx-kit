@@ -1,6 +1,7 @@
 import {
   Component,
   computed,
+  effect,
   ElementRef,
   EventEmitter,
   forwardRef,
@@ -231,6 +232,11 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
   protected _onChange = (value: string) => {};
   protected _onTouched = () => {};
   protected _validatorOnChange = () => {};
+  private readonly rangeValidatorEffect = effect(() => {
+    this.min();
+    this.max();
+    this._validatorOnChange();
+  });
   constructor() {}
 
   ngOnInit(): void {}
