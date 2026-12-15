@@ -36,10 +36,11 @@ describe('NgxInputTimePickerComponent', () => {
       expect(component.value()).toBe('12:00');
     });
 
-    it('should silently ignore an invalid value (keep the previous one)', () => {
+    it('should retain an invalid external value so the form validator can report it', () => {
       component.writeValue('18:30');
       component.writeValue('99:99');
-      expect(component.value()).toBe('18:30');
+      expect(component.value()).toBe('99:99');
+      expect(component.validate({} as any)).toEqual({ invalidTime: true });
     });
   });
 
