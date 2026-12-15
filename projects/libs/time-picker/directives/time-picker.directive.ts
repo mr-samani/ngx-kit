@@ -195,8 +195,8 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
     if (minValue !== null && maxValue !== null && minValue > maxValue) {
       return { minMaxRange: true };
     }
-    if (minValue !== null && actual < minValue) return { minTime: { min, actual: normalized } };
-    if (maxValue !== null && actual > maxValue) return { maxTime: { max, actual: normalized } };
+    if (minValue !== null && actual < minValue) return { min: { min, actual: normalized } };
+    if (maxValue !== null && actual > maxValue) return { max: { max, actual: normalized } };
     return null;
   }
 

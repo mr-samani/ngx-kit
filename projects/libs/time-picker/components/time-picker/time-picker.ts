@@ -273,10 +273,10 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
       return { minMaxRange: true };
     }
     if (minMinutes !== null && valueMinutes < minMinutes) {
-      return { minTime: { min, actual: normalized } };
+      return { min: { min, actual: normalized } };
     }
     if (maxMinutes !== null && valueMinutes > maxMinutes) {
-      return { maxTime: { max, actual: normalized } };
+      return { max: { max, actual: normalized } };
     }
     return null;
   }

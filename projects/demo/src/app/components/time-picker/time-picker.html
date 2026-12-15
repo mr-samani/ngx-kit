@@ -26,12 +26,13 @@
             ngxInputTimePicker
             [max]="maxTime"
             [(ngModel)]="minTime"
-            [openOnCLick]="false"
-            #minPicker="ngxInputTimePicker" />
-          <span class="demo-field-hint">The minimum cannot exceed {{ maxTime }}.</span>
-          <button type="button" class="demo-button" (click)="minPicker.toggle()">
-            Choose minimum
-          </button>
+            #minPicker="ngxInputTimePicker"
+            #minT="ngModel" />
+          @if (minT.hasError('max')) {
+            <span class="demo-field-hint" role="alert">
+              The minimum cannot exceed {{ maxTime }}.
+            </span>
+          }
         </div>
 
         <div class="demo-field">
@@ -45,18 +46,23 @@
             ngxInputTimePicker
             [min]="minTime"
             [(ngModel)]="maxTime"
-            [openOnCLick]="false"
-            #maxPicker="ngxInputTimePicker" />
-          <span class="demo-field-hint">The maximum cannot be earlier than {{ minTime }}.</span>
-          <button type="button" class="demo-button" (click)="maxPicker.toggle()">
-            Choose maximum
-          </button>
+            #maxPicker="ngxInputTimePicker"
+            #maxT="ngModel" />
+          @if (maxT.hasError('max')) {
+            <span class="demo-field-hint" role="alert">
+              The maximum cannot be earlier than {{ minTime }}.
+            </span>
+          }
         </div>
       </div>
 
+      <hr />
       <div class="demo-field">
         <div class="demo-field-hint">
-          Allowed interval: <strong>{{ minTime }}</strong> – <strong>{{ maxTime }}</strong>
+          Allowed interval:
+          <strong>{{ minTime }}</strong>
+          –
+          <strong>{{ maxTime }}</strong>
           <span>(inclusive)</span>
         </div>
         <form [formGroup]="form">
@@ -75,13 +81,18 @@
               type="button"
               class="ngx-group-text pointer"
               aria-label="Open time picker"
-              (click)="rangePicker.toggle()">◷</button>
+              (click)="rangePicker.toggle()">
+              ◷
+            </button>
             <button
               type="button"
               class="ngx-group-text pointer"
               aria-label="Clear time"
-              (click)="form.controls.time.reset()">×</button>
+              (click)="form.controls.time.reset()">
+              ×
+            </button>
           </div>
+          <pre>{{ form.errors | json }}</pre>
         </form>
 
         @if (form.controls.time.touched && form.controls.time.hasError('required')) {
