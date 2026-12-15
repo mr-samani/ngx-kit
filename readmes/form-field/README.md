@@ -35,26 +35,26 @@ The wrapper does not create or own an Angular form control. Bind the input to `n
 
 ### `<ngx-form-field>`
 
-| Input | Type | Default | Description |
-|---|---|---:|---|
-| `label` | `string` | required | Field label |
-| `float` | `boolean` | `false` | Keep the label floated |
-| `invalid` | `boolean` | `false` | Show the invalid state and error content |
-| `required` | `boolean` | `false` | Mark the field as required |
-| `disabled` | `boolean` | `false` | Apply the disabled state |
-| `readonly` | `boolean` | `false` | Apply the read-only state |
-| `value` | model | — | Optional value model exposed by the wrapper |
-| `errorMessages` | `string[]` | — | Error messages supplied by the application |
-| `rows` | `number` | — | Row count for supported multiline content |
+| Input           | Type       |  Default | Description                                 |
+| --------------- | ---------- | -------: | ------------------------------------------- |
+| `label`         | `string`   | required | Field label                                 |
+| `float`         | `boolean`  |  `false` | Keep the label floated                      |
+| `invalid`       | `boolean`  |  `false` | Show the invalid state and error content    |
+| `required`      | `boolean`  |  `false` | Mark the field as required                  |
+| `disabled`      | `boolean`  |  `false` | Apply the disabled state                    |
+| `readonly`      | `boolean`  |  `false` | Apply the read-only state                   |
+| `value`         | model      |        — | Optional value model exposed by the wrapper |
+| `errorMessages` | `string[]` |        — | Error messages supplied by the application  |
+| `rows`          | `number`   |        — | Row count for supported multiline content   |
 
 ### Projected directives
 
-| Directive | Selector | Purpose |
-|---|---|---|
-| `NgxInput` | `ngxInput` or `ngx-input` | Marks the form control |
-| `NgxHint` | `ngxHint` or `ngx-hint` | Hint content |
-| `NgxError` | `ngxError` or `ngx-error` | Error content |
-| `NgxPrefix` | `ngxPrefix` or `ngx-prefix` | Prefix content |
-| `NgxSuffix` | `ngxSuffix` or `ngx-suffix` | Suffix content |
+| Directive   | Selector                    | Purpose                |
+| ----------- | --------------------------- | ---------------------- |
+| `NgxInput`  | `ngxInput` or `ngx-input`   | Marks the form control |
+| `NgxHint`   | `ngxHint` or `ngx-hint`     | Hint content           |
+| `NgxError`  | `ngxError` or `ngx-error`   | Error content          |
+| `NgxPrefix` | `ngxPrefix` or `ngx-prefix` | Prefix content         |
+| `NgxSuffix` | `ngxSuffix` or `ngx-suffix` | Suffix content         |
 
 Import the standalone components/directives you use into the consuming component.

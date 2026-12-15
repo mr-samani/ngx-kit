@@ -27,7 +27,6 @@ export class GradientPickerComponent {
 
   gradient = 'linear-gradient(90deg, #f8b34b 0%, #ef5da8 48%, #635bff 100%)';
   showSamples = true;
- 
 
   clear(): void {
     this.gradient = '';

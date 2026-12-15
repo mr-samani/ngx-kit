@@ -64,8 +64,7 @@ export class UsersComponent {
           showCloseButton: true,
         },
       })
-      .afterClosed
-      .subscribe((result) => {
+      .afterClosed.subscribe((result) => {
         console.log('Dialog result:', result);
       });
   }
@@ -80,11 +79,7 @@ Use `DIALOG_DATA` to access the data passed to `open()`, and `DIALOG_REF` to con
 
 ```ts
 import { Component, inject } from '@angular/core';
-import {
-  DIALOG_DATA,
-  DIALOG_REF,
-  NgxDialogRef,
-} from 'ngx-kit/dialog';
+import { DIALOG_DATA, DIALOG_REF, NgxDialogRef } from 'ngx-kit/dialog';
 
 interface EditUserData {
   userId: number;
@@ -102,8 +97,7 @@ interface EditUserResult {
   `,
 })
 export class EditUserComponent {
-  private readonly dialogRef =
-    inject<NgxDialogRef<EditUserResult>>(DIALOG_REF);
+  private readonly dialogRef = inject<NgxDialogRef<EditUserResult>>(DIALOG_REF);
 
   readonly data = inject<EditUserData>(DIALOG_DATA);
 
@@ -122,9 +116,7 @@ Dialog content can define its own header, body, and footer using the provided st
 ### Structural directives
 
 ```html
-<div *ngxDialogHeader>
-  Edit user
-</div>
+<div *ngxDialogHeader>Edit user</div>
 
 <div *ngxDialogBody>
   <!-- Main content -->
@@ -142,9 +134,7 @@ Import the directives into the standalone component that uses them.
 Alternatively, use the dedicated layout components:
 
 ```html
-<ngx-dialog-header>
-  Edit user
-</ngx-dialog-header>
+<ngx-dialog-header>Edit user</ngx-dialog-header>
 
 <ngx-dialog-body>
   <!-- Main content -->
@@ -184,37 +174,37 @@ Do not enable an automatic section if the content component already provides tha
 
 Opens a dialog and returns an `NgxDialogRef<R>`.
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `data` | `DataType` | `{}` | Data injected into the content component through `DIALOG_DATA`. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | — | Preset dialog size. |
-| `width` | `string` | — | Explicit width; takes precedence over the preset size. |
-| `minWidth` | `string` | — | Minimum dialog width. |
-| `maxWidth` | `string` | — | Maximum dialog width. |
-| `height` | `string` | — | Explicit dialog height. |
-| `minHeight` | `string` | — | Minimum dialog height. |
-| `maxHeight` | `string` | — | Maximum dialog height. |
-| `panelClass` | `string \| string[]` | `'ngx-kit'` | Additional CSS class or classes for the dialog panel. |
-| `backdropClass` | `string \| string[]` | `'ngx-dialog-backdrop'` | Additional CSS class or classes for the backdrop. |
-| `header.enable` | `boolean` | `false` | Enables the automatic header. |
-| `header.title` | `string` | — | Title displayed in the automatic header. |
-| `header.showCloseButton` | `boolean` | — | Shows a close button in the automatic header. |
-| `footer.enable` | `boolean` | `false` | Enables the automatic footer. |
-| `footer.closeText` | `string` | — | Text for the automatic footer's close button. |
-| `footer.align` | — | — | Alignment of the automatic footer content. |
-| `closeOnOutsideClick` | `boolean` | `false` | Closes the dialog when the backdrop is clicked. |
-| `closeOnEscape` | `boolean` | `true` | Closes the dialog when Escape is pressed. |
-| `disableClose` | `boolean` | `false` | Disables automatic closing through Escape and outside clicks. |
-| `beforeClose` | `() => boolean` | — | Synchronous guard for Escape and outside-click closing. Return `false` to prevent closing. |
-| `autoFocus` | `boolean` | `true` | Enables automatic focus when the dialog opens. |
-| `restoreFocus` | `boolean` | `true` | Restores focus to the previously focused element when the dialog closes. |
-| `usePopover` | `boolean` | `true` | Enables Popover API integration when supported. |
-| `role` | `'dialog' \| 'alertdialog'` | `'dialog'` | Accessibility role for the dialog. |
-| `ariaLabel` | `string` | — | Accessible label for the dialog. |
-| `ariaLabelledby` | `string` | — | ID of the element that labels the dialog. |
-| `ariaDescribedby` | `string` | — | ID of the element that describes the dialog. |
-| `animation` | `'zoom' \| 'fade' \| 'slide-up' \| 'none'` | `'zoom'` | Dialog opening and closing animation. |
-| `injector` | `Injector` | — | Optional parent injector for the dialog content component. |
+| Option                   | Type                                       | Default                 | Description                                                                                |
+| ------------------------ | ------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------ |
+| `data`                   | `DataType`                                 | `{}`                    | Data injected into the content component through `DIALOG_DATA`.                            |
+| `size`                   | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`   | —                       | Preset dialog size.                                                                        |
+| `width`                  | `string`                                   | —                       | Explicit width; takes precedence over the preset size.                                     |
+| `minWidth`               | `string`                                   | —                       | Minimum dialog width.                                                                      |
+| `maxWidth`               | `string`                                   | —                       | Maximum dialog width.                                                                      |
+| `height`                 | `string`                                   | —                       | Explicit dialog height.                                                                    |
+| `minHeight`              | `string`                                   | —                       | Minimum dialog height.                                                                     |
+| `maxHeight`              | `string`                                   | —                       | Maximum dialog height.                                                                     |
+| `panelClass`             | `string \| string[]`                       | `'ngx-kit'`             | Additional CSS class or classes for the dialog panel.                                      |
+| `backdropClass`          | `string \| string[]`                       | `'ngx-dialog-backdrop'` | Additional CSS class or classes for the backdrop.                                          |
+| `header.enable`          | `boolean`                                  | `false`                 | Enables the automatic header.                                                              |
+| `header.title`           | `string`                                   | —                       | Title displayed in the automatic header.                                                   |
+| `header.showCloseButton` | `boolean`                                  | —                       | Shows a close button in the automatic header.                                              |
+| `footer.enable`          | `boolean`                                  | `false`                 | Enables the automatic footer.                                                              |
+| `footer.closeText`       | `string`                                   | —                       | Text for the automatic footer's close button.                                              |
+| `footer.align`           | —                                          | —                       | Alignment of the automatic footer content.                                                 |
+| `closeOnOutsideClick`    | `boolean`                                  | `false`                 | Closes the dialog when the backdrop is clicked.                                            |
+| `closeOnEscape`          | `boolean`                                  | `true`                  | Closes the dialog when Escape is pressed.                                                  |
+| `disableClose`           | `boolean`                                  | `false`                 | Disables automatic closing through Escape and outside clicks.                              |
+| `beforeClose`            | `() => boolean`                            | —                       | Synchronous guard for Escape and outside-click closing. Return `false` to prevent closing. |
+| `autoFocus`              | `boolean`                                  | `true`                  | Enables automatic focus when the dialog opens.                                             |
+| `restoreFocus`           | `boolean`                                  | `true`                  | Restores focus to the previously focused element when the dialog closes.                   |
+| `usePopover`             | `boolean`                                  | `true`                  | Enables Popover API integration when supported.                                            |
+| `role`                   | `'dialog' \| 'alertdialog'`                | `'dialog'`              | Accessibility role for the dialog.                                                         |
+| `ariaLabel`              | `string`                                   | —                       | Accessible label for the dialog.                                                           |
+| `ariaLabelledby`         | `string`                                   | —                       | ID of the element that labels the dialog.                                                  |
+| `ariaDescribedby`        | `string`                                   | —                       | ID of the element that describes the dialog.                                               |
+| `animation`              | `'zoom' \| 'fade' \| 'slide-up' \| 'none'` | `'zoom'`                | Dialog opening and closing animation.                                                      |
+| `injector`               | `Injector`                                 | —                       | Optional parent injector for the dialog content component.                                 |
 
 **Closing behavior:** `disableClose: true` disables both Escape and outside-click closing. `beforeClose` applies to those automatic close triggers, not to explicit calls to `dialogRef.close()`.
 
@@ -222,24 +212,24 @@ Opens a dialog and returns an `NgxDialogRef<R>`.
 
 The reference returned by `open()` provides programmatic control over the dialog.
 
-| Member | Description |
-|---|---|
-| `close(result?)` | Closes the dialog and optionally supplies a result. Repeated calls are safely ignored. |
-| `afterClosed` | An `Observable<R \| undefined>` that emits once after the dialog has been removed from the DOM. |
-| `closing` | Read-only signal indicating whether the dialog is closing. |
-| `closed` | Read-only signal indicating whether the dialog has closed. |
-| `beforeClose` | The close guard, which can also be updated after the dialog opens. |
+| Member           | Description                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `close(result?)` | Closes the dialog and optionally supplies a result. Repeated calls are safely ignored.          |
+| `afterClosed`    | An `Observable<R \| undefined>` that emits once after the dialog has been removed from the DOM. |
+| `closing`        | Read-only signal indicating whether the dialog is closing.                                      |
+| `closed`         | Read-only signal indicating whether the dialog has closed.                                      |
+| `beforeClose`    | The close guard, which can also be updated after the dialog opens.                              |
 
 ### Additional service methods
 
-| Member | Description |
-|---|---|
-| `open(component, config?)` | Opens a component inside a dialog. |
-| `confirm(options)` | Opens a confirmation dialog and returns an `Observable<boolean>`. |
-| `alert(options)` | Opens an alert dialog and returns an `Observable<void>`. |
-| `closeAll()` | Closes all currently open dialogs. |
-| `openDialogs` | Read-only signal containing the currently open dialogs. |
-| `openCount` | Read-only signal containing the number of currently open dialogs. |
+| Member                     | Description                                                       |
+| -------------------------- | ----------------------------------------------------------------- |
+| `open(component, config?)` | Opens a component inside a dialog.                                |
+| `confirm(options)`         | Opens a confirmation dialog and returns an `Observable<boolean>`. |
+| `alert(options)`           | Opens an alert dialog and returns an `Observable<void>`.          |
+| `closeAll()`               | Closes all currently open dialogs.                                |
+| `openDialogs`              | Read-only signal containing the currently open dialogs.           |
+| `openCount`                | Read-only signal containing the number of currently open dialogs. |
 
 ## Theming, Dark Mode, and RTL
 

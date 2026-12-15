@@ -46,7 +46,7 @@ export const appConfig: ApplicationConfig = {
 | `theme`             | `'light' \| 'dark' \| 'auto'`                                              | `'auto'`       |                                                                                               |
 | `displayFormat`     | `string`                                                                   | `'yyyy/MM/dd'` | Text display format for the date                                                              |
 | `min` / `max`       | `Date`                                                                     |                | Allowed range                                                                                 |
-| `config`            | `NgxDateConfig`                                                      |                | Show/hide and text for the "today"/"clear" buttons, custom icon templates                     |
+| `config`            | `NgxDateConfig`                                                            |                | Show/hide and text for the "today"/"clear" buttons, custom icon templates                     |
 | `change` _(output)_ | `EventEmitter<Date>`                                                       |                | The selected date (always a standard JavaScript `Date`, regardless of the displayed calendar) |
 
 ### `getLocals()`
@@ -75,13 +75,20 @@ Light/dark follow the page (`color-scheme`) by default; force one with `theme="l
 Every colour is a CSS custom property, e.g.:
 
 ```css
-ngx-date-picker, ngx-date-range-picker, ngx-calendar {
-  --ngx-dp-accent: #6d28d9;      /* selected day, today ring, focus */
+ngx-date-picker,
+ngx-date-range-picker,
+ngx-calendar {
+  --ngx-dp-accent: #6d28d9; /* selected day, today ring, focus */
   --ngx-dp-accent-ink: #fff;
   --ngx-dp-accent-soft: #ede9fe; /* range band */
-  --ngx-dp-surface: #fff;  --ngx-dp-ink: #161b27;  --ngx-dp-muted: #5f6a7d;
-  --ngx-dp-line: #e3e7ee;  --ngx-dp-hover: #edf0f5;
-  --ngx-dp-radius: 16px;   --ngx-dp-cell-size: 40px;  --ngx-dp-font-size: 14px;
+  --ngx-dp-surface: #fff;
+  --ngx-dp-ink: #161b27;
+  --ngx-dp-muted: #5f6a7d;
+  --ngx-dp-line: #e3e7ee;
+  --ngx-dp-hover: #edf0f5;
+  --ngx-dp-radius: 16px;
+  --ngx-dp-cell-size: 40px;
+  --ngx-dp-font-size: 14px;
 }
 ```
 

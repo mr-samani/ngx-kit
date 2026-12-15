@@ -75,8 +75,6 @@ The emitted event follows the familiar `previousIndex/currentIndex` model, makin
 
 Resize is pointer based, supports all eight directions, minimum/maximum constraints and optional pixel snapping.
 
-
-
 What the engine handles for a same-origin iframe canvas:
 
 - pointer capture keeps `pointermove/up` flowing while the pointer is over the iframe; the pointer is converted between the two viewports (iframe offset, border and `transform: scale()` on the `<iframe>` element);
@@ -87,7 +85,7 @@ What the engine handles for a same-origin iframe canvas:
 
 Editing inside blocks:
 
-- `[noDragSelector]` (default `[data-no-drag]`) and `[ignoreInteractive]` keep text caret / buttons / inputs / `<summary>` usable (only controls *inside* the draggable count - the draggable host, e.g. `<details ngxDraggable>`, never does). Pointer capture is taken only once a drag really starts, so a plain click on a `<summary>`, checkbox or button still works with `[ignoreInteractive]="false"`;
+- `[noDragSelector]` (default `[data-no-drag]`) and `[ignoreInteractive]` keep text caret / buttons / inputs / `<summary>` usable (only controls _inside_ the draggable count - the draggable host, e.g. `<details ngxDraggable>`, never does). Pointer capture is taken only once a drag really starts, so a plain click on a `<summary>`, checkbox or button still works with `[ignoreInteractive]="false"`;
 - arrow keys only move a draggable/resizable when the element itself has focus (not when typed in an input or `contenteditable` inside it);
 - the `click` the browser fires right after a real drag is swallowed (no accidental select / link follow).
 

@@ -28,7 +28,7 @@ export class CalendarComponent {
 
   locale = 'en';
   availableLocals = getLocals();
- 
+
   readonly today = new Date();
   readonly selectedEvent = signal('Select an event to see its details.');
   readonly calendarStatus = signal('Drag or resize an event to try calendar interactions.');

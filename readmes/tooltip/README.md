@@ -18,9 +18,10 @@ import { NgxTooltip } from 'ngx-kit/tooltip';
   imports: [NgxTooltip],
   template: `
     <button [ngxTooltip]="'Save your changes'">Save</button>
-    <button [ngxTooltip]="'More details'"
-            ngxTooltipPlacement="right"
-            ngxTooltipTrigger="hover-focus">
+    <button
+      [ngxTooltip]="'More details'"
+      ngxTooltipPlacement="right"
+      ngxTooltipTrigger="hover-focus">
       Details
     </button>
   `,
@@ -44,18 +45,18 @@ export const appConfig: ApplicationConfig = {
 
 ### `NgxTooltip` (`[ngxTooltip]`)
 
-| Input | Type | Default | Description |
-|---|---|---:|---|
-| `ngxTooltip` | `string` | required | Tooltip text |
-| `ngxTooltipUseOverlay` | `boolean` | `true` | Use the browser popover behavior when available |
-| `ngxTooltipPlacement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Preferred placement |
-| `ngxTooltipOffset` | `number` | `8` | Distance from the host element in pixels |
-| `ngxTooltipDelay` | `number` | `80` | Delay before showing, in milliseconds |
-| `ngxTooltipHideDelay` | `number` | `40` | Delay before hiding, in milliseconds |
-| `ngxTooltipAllowHtml` | `boolean` | `false` | Interpret the tooltip content as HTML; content is sanitized before insertion |
-| `ngxTooltipTrigger` | `'hover' \| 'focus' \| 'hover-focus'` | `'hover'` | Events that show the tooltip |
-| `ngxTooltipFlip` | `boolean` | `true` | Flip when the preferred side has insufficient room |
-| `ngxTooltipShift` | `boolean` | `true` | Keep the tooltip within the viewport |
+| Input                  | Type                                     |    Default | Description                                                                  |
+| ---------------------- | ---------------------------------------- | ---------: | ---------------------------------------------------------------------------- |
+| `ngxTooltip`           | `string`                                 |   required | Tooltip text                                                                 |
+| `ngxTooltipUseOverlay` | `boolean`                                |     `true` | Use the browser popover behavior when available                              |
+| `ngxTooltipPlacement`  | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Preferred placement                                                          |
+| `ngxTooltipOffset`     | `number`                                 |        `8` | Distance from the host element in pixels                                     |
+| `ngxTooltipDelay`      | `number`                                 |       `80` | Delay before showing, in milliseconds                                        |
+| `ngxTooltipHideDelay`  | `number`                                 |       `40` | Delay before hiding, in milliseconds                                         |
+| `ngxTooltipAllowHtml`  | `boolean`                                |    `false` | Interpret the tooltip content as HTML; content is sanitized before insertion |
+| `ngxTooltipTrigger`    | `'hover' \| 'focus' \| 'hover-focus'`    |  `'hover'` | Events that show the tooltip                                                 |
+| `ngxTooltipFlip`       | `boolean`                                |     `true` | Flip when the preferred side has insufficient room                           |
+| `ngxTooltipShift`      | `boolean`                                |     `true` | Keep the tooltip within the viewport                                         |
 
 `provideTooltip` accepts `NgxTooltipConfig`, whose defaults are `placement: 'bottom'`, `offset: 8`, `delay: 80`, `hideDelay: 40`, `useHtml: false`, and `usePopOver: true`.
 

@@ -65,9 +65,6 @@ const browser = inject(BrowserService);
 browser.prefersDarkMode; // boolean — read once at service construction time
 ```
 
-
-
-
 > If your component is `OnPush` and uses `startDragSession` (instead of `@HostListener`), make sure to call `ChangeDetectorRef.markForCheck()` inside `onMove`/`onEnd` yourself — unlike `@HostListener`, which automatically marks the view dirty, a manual `addEventListener` does not.
 
 ### `getOffsetPosition(event, element)`

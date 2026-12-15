@@ -17,7 +17,9 @@ import { NgxAngleSelectorComponent } from 'ngx-kit/angle-selector';
 @Component({
   standalone: true,
   imports: [FormsModule, NgxAngleSelectorComponent],
-  template: `<ngx-input-angle [(ngModel)]="angle" (change)="onAngleChange($event)" />`,
+  template: `
+    <ngx-input-angle [(ngModel)]="angle" (change)="onAngleChange($event)" />
+  `,
 })
 export class ExampleComponent {
   angle = 45;
@@ -40,8 +42,7 @@ import { NgxInputAngle } from 'ngx-kit/angle-selector';
   standalone: true,
   imports: [FormsModule, NgxInputAngle],
   template: `
-    <input type="number" ngxInputAngle [(ngModel)]="angle"
-           (change)="onAngleChange($event)" />
+    <input type="number" ngxInputAngle [(ngModel)]="angle" (change)="onAngleChange($event)" />
   `,
 })
 export class ExampleComponent {
@@ -55,23 +56,23 @@ The directive opens the picker when the input is clicked. It also implements `Co
 
 ### `NgxAngleSelectorComponent` (`<ngx-input-angle>`)
 
-| Input | Type | Default | Description |
-|---|---|---:|---|
-| `size` | `number` | `90` | Picker size in pixels |
+| Input  | Type     | Default | Description           |
+| ------ | -------- | ------: | --------------------- |
+| `size` | `number` |    `90` | Picker size in pixels |
 
-| Output | Type | Description |
-|---|---|---|
+| Output   | Type     | Description                         |
+| -------- | -------- | ----------------------------------- |
 | `change` | `number` | Emits the selected angle in degrees |
 
 ### `NgxInputAngle` (`ngxInputAngle`)
 
-| Input | Type | Default | Description |
-|---|---|---:|---|
-| `size` | `number` | `90` | Size of the popup picker |
-| `openOnCLick` | `boolean` | `true` | Open the picker when the input is clicked |
+| Input         | Type      | Default | Description                               |
+| ------------- | --------- | ------: | ----------------------------------------- |
+| `size`        | `number`  |    `90` | Size of the popup picker                  |
+| `openOnCLick` | `boolean` |  `true` | Open the picker when the input is clicked |
 
-| Output | Type | Description |
-|---|---|---|
+| Output   | Type     | Description              |
+| -------- | -------- | ------------------------ |
 | `change` | `number` | Emits the selected angle |
 
 The directive validates values outside the 0–360 range. The input's value is managed by Angular Forms; `ngxInputAngle` is an attribute directive, not a value input.

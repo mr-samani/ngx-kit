@@ -10,5 +10,4 @@ import { Header } from '@demo/layouts/header/header';
   templateUrl: './components.html',
   styleUrl: './components.scss',
 })
-export class Components {
-}
+export class Components {}
