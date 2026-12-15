@@ -253,8 +253,9 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     this.value.set(normalized ?? value);
   }
   validate(control: AbstractControl): ValidationErrors | null {
-    const raw = this.value();
-    if (!raw) return null;
+    const raw = control.value as string | null | undefined;
+    if (raw == null || raw === '') return null;
+    if (typeof raw !== 'string') return { invalidTime: true };
 
     const normalized = normalizeTime(raw);
     if (normalized === null) return { invalidTime: true };
@@ -273,10 +274,10 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
       return { minMaxRange: true };
     }
     if (minMinutes !== null && valueMinutes < minMinutes) {
-      return { min: { min, actual: normalized } };
+      return { minTime: { min, actual: normalized } };
     }
     if (maxMinutes !== null && valueMinutes > maxMinutes) {
-      return { max: { max, actual: normalized } };
+      return { maxTime: { max, actual: normalized } };
     }
     return null;
   }
@@ -605,7 +606,7 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     this.setTime(newHour, minute);
   }
   ok() {
-    if (this.validate({} as AbstractControl)) return;
+    if (this.validate({ value: this.value() } as AbstractControl)) return;
     this.change.emit(this.value());
     this._onChange(this.value());
   }
