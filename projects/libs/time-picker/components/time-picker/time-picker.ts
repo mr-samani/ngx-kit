@@ -288,6 +288,34 @@ export class NgxInputTimePickerComponent implements ControlValueAccessor, Valida
     return hour * 60 + minute;
   }
 
+  /** True when at least one minute in this hour is selectable. */
+  isHourDisabled(hour: number): boolean {
+    let normalizedHour = hour;
+    if (this.format() === '12') {
+      const currentHour = this.parsedTime().hour;
+      const isPm = currentHour >= 12;
+      normalizedHour = hour === 12 ? (isPm ? 12 : 0) : isPm ? hour + 12 : hour;
+    }
+
+    const hourStart = normalizedHour * 60;
+    const hourEnd = hourStart + 59;
+    const min = this.min();
+    const max = this.max();
+    const minValue = min === null ? null : this.toMinutes(min);
+    const maxValue = max === null ? null : this.toMinutes(max);
+
+    if ((min !== null && minValue === null) || (max !== null && maxValue === null)) return false;
+    if (minValue !== null && maxValue !== null && minValue > maxValue) return true;
+
+    return (maxValue !== null && hourStart > maxValue) ||
+      (minValue !== null && hourEnd < minValue);
+  }
+
+  isMinuteDisabled(minute: number): boolean {
+    const { hour } = this.parsedTime();
+    return !this.isWithinRange(hour, minute);
+  }
+
   private isWithinRange(hour: number, minute: number): boolean {
     const value = hour * 60 + minute;
     const min = this.min();
