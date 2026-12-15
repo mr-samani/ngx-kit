@@ -1,5 +1,6 @@
 import {
   Directive,
+  effect,
   ElementRef,
   EventEmitter,
   forwardRef,
@@ -55,6 +56,14 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   protected readonly value = signal<string>('');
 
   readonly format = input<'12' | '24'>(this.config.format);
+  readonly min = input<string | null>(null);
+  readonly max = input<string | null>(null);
+
+  private readonly rangeValidatorEffect = effect(() => {
+    this.min();
+    this.max();
+    this._validatorOnChange();
+  });
 
   private pickerRef?: OverlayRef<NgxInputTimePickerComponent>;
 
@@ -132,6 +141,8 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
       placement: 'bottom',
       margin: 2,
       configure: (instance, ref) => {
+        instance.setInput('min', this.min());
+        instance.setInput('max', this.max());
         instance.writeValue(this.value());
 
         instance.change.subscribe((c: string | null) => {
@@ -162,7 +173,31 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   validate(control: AbstractControl): ValidationErrors | null {
     const raw = this.value();
     if (!raw) return null; // empty is handled by Validators.required, not us
-    return normalizeTime(raw) === null ? { invalid: true } : null;
+
+    const normalized = normalizeTime(raw);
+    if (normalized === null) return { invalidTime: true };
+
+    const toMinutes = (value: string): number | null => {
+      const time = normalizeTime(value);
+      if (time === null) return null;
+      const [hour, minute] = time.split(':').map(Number);
+      return hour * 60 + minute;
+    };
+
+    const actual = toMinutes(normalized)!;
+    const min = this.min();
+    const max = this.max();
+    const minValue = min === null ? null : toMinutes(min);
+    const maxValue = max === null ? null : toMinutes(max);
+
+    if (min !== null && minValue === null) return { invalidMin: true };
+    if (max !== null && maxValue === null) return { invalidMax: true };
+    if (minValue !== null && maxValue !== null && minValue > maxValue) {
+      return { minMaxRange: true };
+    }
+    if (minValue !== null && actual < minValue) return { minTime: { min, actual: normalized } };
+    if (maxValue !== null && actual > maxValue) return { maxTime: { max, actual: normalized } };
+    return null;
   }
 
   protected _formatValue() {
