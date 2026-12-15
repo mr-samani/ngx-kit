@@ -95,9 +95,9 @@ describe('NgxInputTimePicker directive', () => {
     directive.writeValue('09:00');
     expect(directive.validate({ value: '09:00' } as any)).toBeNull();
     directive.writeValue('08:59');
-    expect(directive.validate({ value: '08:59' } as any)).toEqual({ min: { min: '09:00', actual: '08:59' } });
+    expect(directive.validate({ value: '08:59' } as any)).toEqual({ minTime: { min: '09:00', actual: '08:59' } });
     directive.writeValue('17:01');
-    expect(directive.validate({ value: '17:01' } as any)).toEqual({ max: { max: '17:00', actual: '17:01' } });
+    expect(directive.validate({ value: '17:01' } as any)).toEqual({ maxTime: { max: '17:00', actual: '17:01' } });
   });
 
   it('revalidates the existing form value when max changes after selection', () => {
@@ -114,7 +114,7 @@ describe('NgxInputTimePicker directive', () => {
 
     expect(ngModel.control.invalid).toBe(true);
     expect(ngModel.control.errors).toEqual({
-      max: { max: '10:00', actual: '14:30' },
+      maxTime: { max: '10:00', actual: '14:30' },
     });
   });
 
