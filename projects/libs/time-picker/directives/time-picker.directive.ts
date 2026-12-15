@@ -1,6 +1,7 @@
 import {
   Directive,
-  effect,
+  OnChanges,
+  SimpleChanges,
   ElementRef,
   EventEmitter,
   forwardRef,
@@ -47,7 +48,7 @@ import { normalizeTime } from '../utils/normalize';
     },
   ],
 })
-export class NgxInputTimePicker implements ControlValueAccessor, Validator {
+export class NgxInputTimePicker implements ControlValueAccessor, Validator, OnChanges {
   protected readonly config = inject(NGX_TIME_PICKER_CONFIG);
 
   openOnCLick = input<boolean>(true);
@@ -58,12 +59,6 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   readonly format = input<'12' | '24'>(this.config.format);
   readonly min = input<string | null>(null);
   readonly max = input<string | null>(null);
-
-  private readonly rangeValidatorEffect = effect(() => {
-    this.min();
-    this.max();
-    this._validatorOnChange();
-  });
 
   private pickerRef?: OverlayRef<NgxInputTimePickerComponent>;
 
@@ -77,6 +72,12 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly renderer = inject(Renderer2);
   constructor(private el: ElementRef<HTMLInputElement>) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['min'] || changes['max']) {
+      this._validatorOnChange();
+    }
+  }
 
   ngOnDestroy(): void {
     this.destroy();
