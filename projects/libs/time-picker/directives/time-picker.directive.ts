@@ -14,6 +14,7 @@ import {
   Renderer2,
   signal,
   ViewContainerRef,
+  effect,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -48,7 +49,7 @@ import { normalizeTime } from '../utils/normalize';
     },
   ],
 })
-export class NgxInputTimePicker implements ControlValueAccessor, Validator, OnChanges {
+export class NgxInputTimePicker implements ControlValueAccessor, Validator {
   protected readonly config = inject(NGX_TIME_PICKER_CONFIG);
 
   openOnCLick = input<boolean>(true);
@@ -71,12 +72,13 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator, OnCh
   private readonly overlayService = inject(OverlayService);
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly renderer = inject(Renderer2);
-  constructor(private el: ElementRef<HTMLInputElement>) {}
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['min'] || changes['max']) {
+  constructor(private el: ElementRef<HTMLInputElement>) {
+    effect(() => {
+      const min = this.min();
+      const max = this.max();
+      console.log(min, max);
       this._validatorOnChange();
-    }
+    });
   }
 
   ngOnDestroy(): void {
@@ -177,6 +179,7 @@ export class NgxInputTimePicker implements ControlValueAccessor, Validator, OnCh
     // Do not rely on the directive's internal signal here: it can temporarily
     // differ from the FormControl value during external updates.
     const raw = control.value as string | null | undefined;
+    console.log('validate', raw);
     if (raw == null || raw === '') return null; // required is handled separately
 
     if (typeof raw !== 'string') return { invalidTime: true };
