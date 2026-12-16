@@ -14,6 +14,9 @@ import { MenuContext, NGX_MENU_CONTEXT } from '../../tokens/menu-context.token';
   `,
   exportAs: 'NgxMenu',
   styles: `
+    :host {
+      display: contents;
+    }
     .ngx-menu-panel {
       --ngx-menu-bg: light-dark(#ffffff, #252425);
       --ngx-menu-fg: light-dark(#000000, #ffffff);

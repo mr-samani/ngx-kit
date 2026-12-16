@@ -1,6 +1,6 @@
 {
   "name": "ngx-kit",
-  "version": "9.5.5",
+  "version": "9.5.6",
   "scripts": {
     "ng": "ng",
     "start": "npm run build:styles && ng serve --open --port=2924",
