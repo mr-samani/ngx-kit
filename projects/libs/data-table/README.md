@@ -26,112 +26,88 @@ Both providers have defaults, but registering them explicitly is recommended whe
 
 ## Localization (i18n)
 
-All built-in table, filter and pagination labels can be localized through the `localization` option. The default language is English. You only need to override the labels you want to change; unspecified labels keep their English defaults.
+The built-in table, filter, and pagination labels are **English by default**. You do not need to provide localization configuration unless you want to change one or more labels.
 
-Configure table and pagination labels independently:
+Table and filter labels are configured through `provideTable({ localization })`. Pagination labels are configured separately through `providePagination({ localization })`.
 
-```ts
-// app.config.ts
-import { ApplicationConfig } from '@angular/core';
-import { provideTable, providePagination } from 'ngx-kit/data-table';
+### Changing labels
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideTable({
-      localization: {
-        noData: 'داده‌ای برای نمایش وجود ندارد',
-        loading: 'در حال بارگذاری...',
-        operation: 'عملیات',
-        filter: 'فیلتر',
-        clearFilter: 'پاک کردن',
-        applyFilter: 'اعمال فیلتر',
-        search: 'جستجو...',
-        selectAll: 'انتخاب همه',
-        from: 'از',
-        to: 'تا',
-        trueText: 'بله',
-        falseText: 'خیر',
-        opEqual: 'برابر با',
-        opNotEqual: 'مخالف با',
-        opContains: 'شامل',
-        opStartsWith: 'شروع می‌شود با',
-        opEndsWith: 'پایان می‌یابد با',
-        opGreaterThan: 'بزرگ‌تر از',
-        opGreaterThanOrEqual: 'بزرگ‌تر یا مساوی',
-        opLessThan: 'کوچک‌تر از',
-        opLessThanOrEqual: 'کوچک‌تر یا مساوی',
-        opBetween: 'بین',
-        opIsNull: 'تهی است',
-        opIsNotNull: 'تهی نیست',
-        opIsEmpty: 'خالی است',
-        opIsNotEmpty: 'خالی نیست',
-      },
-    }),
-    providePagination({
-      localization: {
-        first: 'اولین',
-        last: 'آخرین',
-        next: 'بعدی',
-        previous: 'قبلی',
-        showing: 'نمایش',
-        to: 'تا',
-        of: 'از',
-        results: 'مورد',
-        pageSize: 'تعداد در صفحه',
-      },
-    }),
-  ],
-};
-```
+Override only the labels that should differ from the defaults. Any omitted key keeps its default English text.
 
-Localization options are typed, so misspelled or unknown keys are caught by TypeScript. Partial overrides are supported. For example:
+For example, to customize the empty state:
 
 ```ts
 provideTable({
-  localization: { noData: 'رکوردی یافت نشد' },
+  localization: {
+    noData: 'Nothing to show',
+  },
 });
 ```
 
-### Localization keys
+To customize a pagination label:
 
-**Table and filter — `provideTable({ localization })`**
+```ts
+providePagination({
+  localization: {
+    next: 'More',
+  },
+});
+```
 
-| Key | Default English text | Used for |
+Both localization objects are partial and fully typed. TypeScript reports unknown or misspelled keys.
+
+### Table and filter localization keys
+
+Pass these keys to `provideTable({ localization })`:
+
+| Key | Default text | Description |
 | --- | --- | --- |
-| `noData` | There is no data to display! | Empty table state |
+| `noData` | There is no data to display! | Empty table message |
 | `loading` | Loading... | Loading indicator |
-| `operation` | Operation | Operations column and cell label |
-| `filter` | Filter | Filter button and operator label |
-| `clearFilter` | Clear | Clear-filter action |
-| `applyFilter` | Apply | Apply-filter action |
-| `search` | Search... | Text, number and enum search placeholders |
-| `selectAll` | Select All | Enum filter select-all option |
-| `from` / `to` | From / to | Range labels |
-| `trueText` / `falseText` | Yes / No | Boolean filter options |
-| `opEqual` / `opNotEqual` | Equals / Does not equal | Equality operators |
+| `operation` | Operation | Operations column label |
+| `filter` | Filter | Filter button and filter label |
+| `clearFilter` | Clear | Clear the active filter |
+| `applyFilter` | Apply | Apply the selected filter |
+| `search` | Search... | Search input placeholder |
+| `selectAll` | Select All | Select all enum filter options |
+| `from` | From | Start of a range |
+| `to` | To | End of a range |
+| `trueText` | Yes | Boolean true option |
+| `falseText` | No | Boolean false option |
+| `opEqual` | Equals | Equal operator |
+| `opNotEqual` | Does not equal | Not-equal operator |
 | `opContains` | Contains | Contains operator |
-| `opStartsWith` / `opEndsWith` | Starts with / Ends with | Text operators |
-| `opGreaterThan` / `opGreaterThanOrEqual` | Greater than / Greater than or equal | Numeric/date operators |
-| `opLessThan` / `opLessThanOrEqual` | Less than / Less than or equal | Numeric/date operators |
+| `opStartsWith` | Starts with | Starts-with operator |
+| `opEndsWith` | Ends with | Ends-with operator |
+| `opGreaterThan` | Greater than | Greater-than operator |
+| `opGreaterThanOrEqual` | Greater than or equal | Greater-than-or-equal operator |
+| `opLessThan` | Less than | Less-than operator |
+| `opLessThanOrEqual` | Less than or equal | Less-than-or-equal operator |
 | `opBetween` | Between | Range operator |
-| `opIsNull` / `opIsNotNull` | Is null / Is not null | Null operators |
-| `opIsEmpty` / `opIsNotEmpty` | Is empty / Is not empty | Empty-string operators |
+| `opIsNull` | Is null | Null-value operator |
+| `opIsNotNull` | Is not null | Not-null operator |
+| `opIsEmpty` | Is empty | Empty-string operator |
+| `opIsNotEmpty` | Is not empty | Non-empty-string operator |
 
-**Pagination — `providePagination({ localization })`**
+### Pagination localization keys
 
-| Key | Default English text |
-| --- | --- |
-| `first` | First |
-| `last` | Last |
-| `next` | Next |
-| `previous` | Previous |
-| `showing` | Showing |
-| `to` | to |
-| `of` | of |
-| `results` | results |
-| `pageSize` | Page Size |
+Pass these keys to `providePagination({ localization })`:
 
-Localization changes labels only. It does not automatically set the document's `lang` or `dir` attributes, or translate your column titles, row values, custom renderers, API data, or date/number formats.
+| Key | Default text | Description |
+| --- | --- | --- |
+| `first` | First | Navigate to the first page |
+| `last` | Last | Navigate to the last page |
+| `next` | Next | Navigate to the next page |
+| `previous` | Previous | Navigate to the previous page |
+| `showing` | Showing | Results summary prefix |
+| `to` | to | Results summary range separator |
+| `of` | of | Results summary total separator |
+| `results` | results | Results summary suffix |
+| `pageSize` | Page Size | Page-size selector label |
+
+Localization changes built-in UI labels only. It does not automatically translate column titles, row data, custom renderers, API responses, or date/number/currency values. Use your application's translation system, Angular locale utilities, or field formatters for those values.
+
+Localization is provided through the injector where the corresponding provider is registered. If different table instances need different languages, configure separate environment injectors.
 
 ## Global configuration
 
