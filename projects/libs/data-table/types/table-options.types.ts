@@ -1,5 +1,5 @@
 import { RendererRegistry, TableCellFormatter } from './table-field.types';
-import { TableLocalization } from '../localization/table.localization';
+import type { TableLocalization } from '../localization/table.localization';
 
 export interface ColumnSizingConfig {
   /** حداقل عرض (px) که برای همه‌ی ستون‌های resizable اعمال می‌شود مگر این‌که ستون خودش override کند. */
