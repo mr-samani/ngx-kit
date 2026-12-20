@@ -39,10 +39,10 @@ export class ColumnResize {
     event.stopPropagation();
     this.dragging = true;
     this.startX = event.clientX;
-    // اندازه‌ی واقعیِ رندرشده‌ی ستون رو می‌گیریم، نه فقط input ورودی — چون
-    // ستون‌هایی که width صریح ندارن (flex:1 1 0، فضای باقی‌مونده رو پر
-    // می‌کنن) هیچ عرض عددیِ از‌پیش‌شناخته‌شده‌ای ندارن؛ تنها منبع درستِ
-    // «عرض فعلی» برای شروع محاسبه‌ی درگ، خودِ DOM هست.
+    // Read the column's actual rendered width rather than relying only on the
+    // input value. Columns without an explicit width (flex: 1 1 0) fill the
+    // remaining space and have no known numeric width in advance, so the DOM
+    // is the reliable source for the starting width of the drag operation.
     const measured = this.elementRef.nativeElement.parentElement?.getBoundingClientRect().width;
     this.baseWidth = measured && measured > 0 ? measured : this.startWidth();
     (event.target as HTMLElement).setPointerCapture(event.pointerId);
