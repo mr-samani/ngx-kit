@@ -149,7 +149,7 @@ export class NgxColumnFilter {
         this.elementRef.nativeElement.querySelector('.filter-popover');
       if (!popover) return;
 
-      // پیدا کردن کانتینر اسکرول جدول
+      // Find the table's scroll container.
       const containerEl =
         this.tableEl()?.nativeElement ??
         this.elementRef.nativeElement.closest('.ngx-table-scroll') ??
@@ -160,7 +160,7 @@ export class NgxColumnFilter {
         return;
       }
 
-      // ۱. ریست کردن ترنسفورم قبلی تا موقعیت واقعی بدون تغییر سنجیده شود
+      // 1. Reset the previous transform to measure the popover's natural position.
       popover.style.transform = 'none';
 
       const rect = popover.getBoundingClientRect();
@@ -169,30 +169,30 @@ export class NgxColumnFilter {
 
       let x = 0;
       const threshold = 10;
-      // اگر از لبه سمت راست کانتینر بیرون زده باشد (حالت ستون‌های آخر):
+      // If the popover overflows the container's right edge (for example, near the last columns):
       if (rect.right > container.right - margin) {
-        // شیفت به سمت چپ (مقدار منفی)
+        // Shift it to the left (negative offset).
         x = container.right - margin - rect.right - threshold;
       }
-      // اگر از لبه سمت چپ بیرون زده باشد:
+      // If the popover overflows the container's left edge:
       else if (rect.left < container.left + margin) {
-        // شیفت به سمت راست (مقدار مثبت)
+        // Shift it to the right (positive offset).
         x = container.left + margin - rect.left + threshold;
       }
 
-      // اطمینان از اینکه شیفت به چپ، باعث خروج از سمت چپ کانتینر نشود
+      // Ensure that shifting left does not cause the popover to overflow the container's left edge.
       if (rect.left + x < container.left + margin) {
         x = container.left + margin - rect.left;
       }
 
-      // ۲. اعمال جابجایی
+      // 2. Apply the horizontal offset.
       if (x !== 0) {
         popover.style.transform = `translateX(${Math.round(x)}px)`;
       } else {
         popover.style.transform = 'none';
       }
 
-      // ۳. نمایش پاپ‌آپ پس از تنظیم موقعیت بدون پرش تصویر (Flicker)
+      // 3. Reveal the popover after positioning to avoid flicker.
       popover.style.visibility = 'visible';
     }, 0);
   }
