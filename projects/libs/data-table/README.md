@@ -282,7 +282,29 @@ A renderer receives `value`, `row` and `field` inputs. Additional inputs can be 
 
 ## Custom cell templates
 
-Use the exported `TableCell` directive to render a cell with an Angular template when a component renderer is not needed. See the directive API for the supported template context and selector.
+Use the exported `TableCell` directive to render a cell with an Angular template when a component renderer is not needed. Import the directive in the consuming component:
+
+```ts
+@Component({
+  standalone: true,
+  imports: [NgxTable, TableCell],
+  // ...
+})
+export class TenantListComponent {}
+```
+
+Then associate a projected template with the field's `column` key:
+
+```html
+<ngx-table [fields]="fields" [data]="tenants" [totalRecords]="total">
+  <ng-template ngxTableCell="name" let-row let-value="value">
+    <strong>{{ value }}</strong>
+    <small>{{ row.email }}</small>
+  </ng-template>
+</ngx-table>
+```
+
+The template context exposes `$implicit`/ `row`, `value`, `rowIndex` and `field`. For a strongly typed template declared directly on a field, use its `cellTemplate` property with an Angular `TemplateRef`.
 
 ## Inputs
 
@@ -318,7 +340,18 @@ Use the exported `TableCell` directive to render a cell with an Angular template
 - Client-side mode applies filtering, sorting and pagination to the provided `data` array.
 - Lazy mode expects the consumer to perform these operations and return the requested page.
 - Multi-column sorting is activated with Ctrl, Shift or Command-click when enabled.
-- A field formatter can format displayed values without changing the original row data.
+- A field formatter can format displayed values without changing the original row data. A formatter can be an inline function or a key registered in the global formatter map:
+
+```ts
+provideTable({
+  formatters: {
+    activeStatus: (value: boolean) => value ? 'Active' : 'Inactive',
+  },
+});
+
+// In a field definition:
+{ column: 'isActive', title: 'Status', formatter: 'activeStatus' }
+```
 - Localization is global to the injector where `provideTable` and `providePagination` are registered. Use separate environment injectors if different table instances need different languages.
 - Use Angular's locale/formatting utilities or custom formatters for localized dates, numbers and currency; the built-in localization only covers UI labels.
 
