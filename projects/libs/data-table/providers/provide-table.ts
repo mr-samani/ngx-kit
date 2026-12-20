@@ -9,7 +9,8 @@ function mergeTableConfig(
   override?: NgxTableOptions,
 ): ResolvedTableOptions {
   if (!override) return base;
-  const { localization: _localization, ...tableOptions } = override;
+  const tableOptions = { ...override };
+  delete tableOptions.localization;
   return {
     ...base,
     ...tableOptions,
