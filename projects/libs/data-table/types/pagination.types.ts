@@ -1,4 +1,4 @@
-import { PaginationLocalization } from '../localization/pagination.localization';
+import type { PaginationLocalization } from '../localization/pagination.localization';
 
 export interface NgxPaginationOptions {
   pageSizeOptions: number[];
