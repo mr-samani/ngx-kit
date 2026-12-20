@@ -68,11 +68,10 @@ export interface TableFieldBase<T extends object, K extends keyof T = keyof T> {
   column: Extract<keyof T, string>;
   title: string;
   /**
-   * عرضِ این ستون. عدد یعنی پیکسل (`160` = `160px`)؛ رشته یعنی هر مقدار
-   * معتبرِ CSS length برای flex-basis (`'20%'`, `'12rem'`, ...). اگه اصلاً
-   * ندید، این ستون flex می‌شه (`flex: 1 1 0`) و فضای باقی‌مونده‌ی جدول رو پر
-   * می‌کنه — دقیقاً برخلافِ ستون‌هایی که width دارن (که `flex: 0 0 <width>`
-   * می‌گیرن و ثابت می‌مونن).
+   * Column width. A number represents pixels (`160` = `160px`); a string can
+   * be any valid CSS length for flex-basis (`'20%'`, `'12rem'`, ...). If omitted,
+   * the column uses flex (`flex: 1 1 0`) and fills the remaining table space.
+   * Columns with an explicit width instead use `flex: 0 0 <width>` and remain fixed.
    */
   width?: number | string;
   minWidth?: number;
