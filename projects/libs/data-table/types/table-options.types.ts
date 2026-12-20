@@ -1,4 +1,5 @@
 import { RendererRegistry, TableCellFormatter } from './table-field.types';
+import { TableLocalization } from '../localization/table.localization';
 
 export interface ColumnSizingConfig {
   /** حداقل عرض (px) که برای همه‌ی ستون‌های resizable اعمال می‌شود مگر این‌که ستون خودش override کند. */
@@ -18,13 +19,15 @@ export interface NgxTableOptions {
   hoverable?: boolean;
   stickyHeader?: boolean;
   column?: ColumnSizingConfig;
+  /** متن‌های قابل ترجمه‌ی جدول؛ فقط کلیدهای ارسال‌شده جایگزین می‌شوند. */
+  localization?: Partial<TableLocalization>;
   /** رجیستری رندررهای سراسری. با defineRenderers({...}) بسازید. */
   renderers?: RendererRegistry;
   formatters?: Readonly<Record<string, TableCellFormatter<any>>>;
 }
 
 export type ResolvedTableOptions = Required<
-  Omit<NgxTableOptions, 'labels' | 'renderers' | 'formatters'>
+  Omit<NgxTableOptions, 'localization' | 'renderers' | 'formatters'>
 > & {
   renderers: RendererRegistry;
   formatters: Readonly<Record<string, TableCellFormatter<any>>>;
