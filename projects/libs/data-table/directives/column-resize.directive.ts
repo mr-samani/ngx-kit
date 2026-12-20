@@ -1,13 +1,13 @@
 import { Directive, ElementRef, HostListener, inject, input, output } from '@angular/core';
 
 /**
- * دستگیره‌ی درگ برای ریسایز ستون. روی لبه‌ی «انتهای منطقی» (inline-end) قرار
- * می‌گیرد، یعنی خودش زیر [dir="rtl"] جابه‌جا می‌شود؛ فقط جهت محاسبه‌ی دلتا هم
- * برعکس می‌شود تا حس درگ همیشه طبیعی باشد.
+ * Drag handle for column resizing. It is positioned at the logical inline-end
+ * edge, so it automatically follows [dir="rtl"]. The delta calculation is
+ * reversed in RTL to keep dragging intuitive.
  *
- * مقدار نهایی توسط جدول در یک Map از عرض‌ها ذخیره می‌شود (نه در استایل مستقیم
- * ستون)، به همراه علامت‌گذاری «دستی ریسایز شده» — یعنی بعد از این، هیچ
- * re-render یا تغییر داده‌ای این عرض را از بین نمی‌برد.
+ * The table stores the resulting width in a width map rather than applying it
+ * directly to the column style. The column is also marked as manually resized,
+ * so subsequent renders or data changes do not reset its width.
  */
 @Directive({
   selector: '[ngxColumnResize]',
