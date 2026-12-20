@@ -3,6 +3,6 @@ import type { PaginationLocalization } from '../localization/pagination.localiza
 export interface NgxPaginationOptions {
   pageSizeOptions: number[];
   defaultPageSize: number;
-  /** متن‌های قابل ترجمه‌ی صفحه‌بندی؛ فقط کلیدهای ارسال‌شده جایگزین می‌شوند. */
+  /** Pagination labels; only the provided keys override the defaults. */
   localization?: Partial<PaginationLocalization>;
 }
