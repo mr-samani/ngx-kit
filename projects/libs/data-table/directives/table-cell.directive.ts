@@ -2,8 +2,7 @@ import { Directive, inject, input, TemplateRef } from '@angular/core';
 import { CellTemplateContext } from '../types/table-field.types';
 
 /**
- * برای projection قالب سفارشی یک ستون بدون این‌که مجبور باشید cellTemplate را
- * از طریق ViewChild به آبجکت ستون وصل کنید:
+ * Projects a custom column template without assigning cellTemplate through ViewChild:
  *
  *   <ngx-table [fields]="fields" [data]="rows()">
  *     <ng-template ngxTableCell="userName" let-row let-value="value">
@@ -11,15 +10,14 @@ import { CellTemplateContext } from '../types/table-field.types';
  *     </ng-template>
  *   </ngx-table>
  *
- * مهم: چون این دایرکتیو در تمپلیت *کامپوننت مصرف‌کننده* (نه ngx-table) استفاده
- * می‌شود، باید آن را در آرایه‌ی imports همان کامپوننت (standalone) وارد کنید:
+ * Because this directive is used in the consumer component's template (not inside
+ * ngx-table), import it in that standalone component:
  *   imports: [NgxTable, TableCell]
  *
- * محدودیت شناخته‌شده: context این تمپلیت (row/value) از نوع T دقیق نیست
- * (چون TemplateRef اینجا به‌صورت پویا از ContentChildren جمع‌آوری می‌شود و
- * اطلاعات جنریک T در آن نقطه از بین می‌رود). برای type-safety کامل روی
- * row/value، از field.cellTemplate به همراه @ViewChild استفاده کنید (به README
- * بخش «Cell Template کاملاً Type-Safe» مراجعه کنید).
+ * Known limitation: the template context (row/value) is not strongly typed as T
+ * because ContentChildren collects the TemplateRef dynamically and generic type
+ * information is lost. For fully typed row/value context, use field.cellTemplate
+ * with @ViewChild (see the README's custom cell templates section).
  */
 @Directive({
   selector: 'ng-template[ngxTableCell]',

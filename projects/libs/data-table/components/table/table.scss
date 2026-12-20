@@ -64,7 +64,7 @@
   position: relative;
   box-sizing: border-box;
   // overflow: hidden;
-  min-inline-size: 0; /* بدون این، ستون‌های flex:1 1 0 (بدون width صریح) هیچ‌وقت واقعاً کوچیک‌تر از عرض طبیعیِ محتواشون نمی‌شن، پس ellipsis/overflow:hidden بی‌اثر می‌مونه و ممکنه از جدول بیرون بزنن*/
+  min-inline-size: 0; /* Without this, flex: 1 1 0 columns (with no explicit width) cannot shrink below their content's natural width. As a result, ellipsis/overflow: hidden has no effect and the column may overflow the table. */
   border-bottom: 1px solid var(--ngx-table-border);
   border-inline-end: 1px solid var(--ngx-table-border);
 
@@ -161,7 +161,7 @@
 }
 
 .cell-title {
-  display: none; /* فقط در حالت کارت موبایل نمایش داده می‌شود*/
+  display: none; /* Visible only in the mobile card layout. */
   font-weight: 600;
   color: var(--ngx-table-header-fg);
 }
@@ -207,7 +207,7 @@
   color: var(--ngx-table-accent);
 }
 
-/* --------------------------------------------------------------- کارت موبایل*/
+/* --------------------------------------------------------------- Mobile card layout */
 @media (max-width: 768px) {
   .ngx-table {
     width: 100%;

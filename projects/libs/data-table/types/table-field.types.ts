@@ -2,10 +2,9 @@ import { InputSignal, TemplateRef, Type } from '@angular/core';
 import type { ColumnFilterConfig } from './filter.type';
 
 // ----------------------------------------------------------------------------
-// قرارداد پایه‌ای که هر کامپوننت رندرر باید پیاده‌سازی کند.
-// value/row/field همیشه توسط جدول پر می‌شوند؛ هر ورودی دیگری که renderer
-// اضافه کند (مثل nameField در AvatarCellRenderer) به‌صورت خودکار استخراج و
-// در rendererInputs همان ستون در دسترس/چک می‌شود.
+// Base contract implemented by every cell renderer.
+// The table always provides value/row/field. Any additional renderer inputs
+// are inferred automatically and type-checked through the column's rendererInputs.
 // ----------------------------------------------------------------------------
 export interface CellRendererComponent<TValue = unknown, TRow extends object = object> {
   value: InputSignal<TValue>;
@@ -16,23 +15,21 @@ export interface CellRendererComponent<TValue = unknown, TRow extends object = o
 export type RendererRegistry = Readonly<Record<string, Type<CellRendererComponent<any, any>>>>;
 
 /**
- * Identity helper: یک رجیستری رندرر را با inference کامل تعریف می‌کند.
- * همین آبجکت باید هم در provideTable({ renderers }) و هم در defineFields(renderers, ...)
- * استفاده شود تا کلیدها (و ورودی‌های اضافه‌ی هر رندرر) در کل پروژه type-check شوند.
+ * Identity helper that preserves full type inference for a renderer registry.
+ * Reuse the same object in provideTable({ renderers }) and defineFields(renderers, ...)
+ * to type-check renderer keys and additional renderer inputs across the project.
  */
 export function defineRenderers<R extends RendererRegistry>(registry: R): R {
   return registry;
 }
 
 // ----------------------------------------------------------------------------
-// استخراج ورودی‌های اضافه‌ی هر رندرر مستقیماً از روی خودِ کلاس کامپوننت، بدون
-// این‌که کاربر مجبور باشد آن‌ها را جای دیگری دوباره تایپ کند.
-// نکته: فقط اعضای «public» و «قابل فراخوانی بدون آرگومان» (شکل InputSignal/Signal)
-// در نظر گرفته می‌شوند؛ اعضای protected/private به‌طور خودکار (توسط خودِ
-// TypeScript) از keyof حذف می‌شوند. توصیه: هر computed/derived داخلی در
-// کامپوننت‌های رندرر را protected تعریف کنید تا اشتباهاً به‌عنوان ورودی قابل
-// تنظیم دیده نشود. متدهای عمومی بدون آرگومان (نادر) هم می‌توانند اشتباهاً در
-// این استخراج ظاهر شوند؛ چنین متدهایی را protected/private کنید.
+// Infer additional renderer inputs directly from the component class. Consumers
+// do not need to declare these input types a second time. Only public, zero-argument
+// callable members (InputSignal/Signal-shaped members) are considered. TypeScript
+// excludes protected/private members from keyof. Keep internal computed/derived
+// members protected so they are not exposed as configurable inputs. Public methods
+// without arguments may also be inferred; keep such methods protected/private.
 // ----------------------------------------------------------------------------
 type InstanceOf<C> = C extends Type<infer I> ? I : never;
 type UnwrapSignal<S> = S extends () => infer V ? V : never;
@@ -48,7 +45,7 @@ export type RendererExtraInputs<C extends Type<any>> = {
 };
 
 // ----------------------------------------------------------------------------
-// تعریف ستون‌ها
+// Column definitions
 // ----------------------------------------------------------------------------
 export type ColumnAlign = 'start' | 'center' | 'end';
 
@@ -66,16 +63,15 @@ export interface CellTemplateContext<T extends object> {
   field: TableFieldBase<T>;
 }
 
-/** شکل پایه‌ای مشترک بین همه‌ی ستون‌ها، صرف‌نظر از این‌که renderer دارند یا نه. */
+/** Shared base shape for all columns, with or without a renderer. */
 export interface TableFieldBase<T extends object, K extends keyof T = keyof T> {
   column: Extract<keyof T, string>;
   title: string;
   /**
-   * عرضِ این ستون. عدد یعنی پیکسل (`160` = `160px`)؛ رشته یعنی هر مقدار
-   * معتبرِ CSS length برای flex-basis (`'20%'`, `'12rem'`, ...). اگه اصلاً
-   * ندید، این ستون flex می‌شه (`flex: 1 1 0`) و فضای باقی‌مونده‌ی جدول رو پر
-   * می‌کنه — دقیقاً برخلافِ ستون‌هایی که width دارن (که `flex: 0 0 <width>`
-   * می‌گیرن و ثابت می‌مونن).
+   * Column width. A number represents pixels (`160` = `160px`); a string can
+   * be any valid CSS length for flex-basis (`'20%'`, `'12rem'`, ...). If omitted,
+   * the column uses flex (`flex: 1 1 0`) and fills the remaining table space.
+   * Columns with an explicit width instead use `flex: 0 0 <width>` and remain fixed.
    */
   width?: number | string;
   minWidth?: number;
@@ -90,15 +86,14 @@ export interface TableFieldBase<T extends object, K extends keyof T = keyof T> {
   filterConfig?: ColumnFilterConfig<T[K]>;
 }
 
-/** ستون بدون renderer (متن ساده / formatter / cellTemplate دستی). */
+/** Column without a renderer (plain text, formatter, or manually assigned cellTemplate). */
 export interface PlainTableField<T extends object> extends TableFieldBase<T> {
   renderer?: undefined;
   rendererInputs?: undefined;
   cellTemplate?: TemplateRef<CellTemplateContext<T>>;
 }
 
-/** ستونی که یک renderer از رجیستری R انتخاب کرده؛ rendererInputs دقیقاً همان
- *  ورودی‌های اضافه‌ی همان renderer است — نه یک Record<string, unknown> آزاد. */
+/** Column using a renderer from registry R; rendererInputs are exactly that renderer's extra inputs. */
 export type RenderedTableField<T extends object, R extends RendererRegistry> = {
   [K in keyof R]: TableFieldBase<T> & {
     renderer: K;
@@ -111,17 +106,17 @@ export type TableField<T extends object, R extends RendererRegistry = {}> =
   PlainTableField<T> | RenderedTableField<T, R>;
 
 /**
- * Identity helper برای تعریف ستون‌های یک جدول با inference و type-check کامل
- * نسبت به هم مدل داده (T) و هم رجیستری رندررها (R).
+ * Identity helper for defining columns with full type inference and type-checking
+ * against both the row model (T) and renderer registry (R).
  *
  * @example
  * const renderers = defineRenderers({ avatar: AvatarCellRenderer, boolean: BooleanCellRenderer });
  *
  * const fields = defineFields<Tenant, typeof renderers>(renderers, [
- *   { column: 'avatarUrl', title: 'کاربر', renderer: 'avatar', rendererInputs: { showName: true } }, // ✅
- *   { column: 'avatarUrl', title: 'کاربر', renderer: 'avatar', rendererInputs: { showName: 'x' } },  // ❌ باید boolean باشد
- *   { column: 'isActive',  title: 'فعال', renderer: 'bool' },                                        // ❌ کلید رجیستری نیست
- *   { column: 'ageXYZ',    title: '...' },                                                            // ❌ فیلد Tenant نیست
+ *   { column: 'avatarUrl', title: 'User', renderer: 'avatar', rendererInputs: { showName: true } }, // valid
+ *   { column: 'avatarUrl', title: 'User', renderer: 'avatar', rendererInputs: { showName: 'x' } }, // invalid: must be boolean
+ *   { column: 'isActive', title: 'Active', renderer: 'bool' }, // invalid: unknown registry key
+ *   { column: 'ageXYZ', title: 'Age' }, // invalid: not a Tenant property
  * ]);
  */
 export function defineFields<T extends object, R extends RendererRegistry = {}>(

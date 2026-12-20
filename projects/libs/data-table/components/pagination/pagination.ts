@@ -52,12 +52,12 @@ export class NgxPagination {
   );
 
   constructor() {
-    // هر تغییری در page/pageSize را برای مصرف‌کننده امیت کن.
+    // Emit every page or page-size change to the consumer.
     effect(() => {
       this.paginate.emit({ page: this.page(), pageSize: this.pageSize() });
     });
 
-    // اگر بعد از کوچک‌شدن total، صفحه‌ی جاری خارج از بازه افتاد، اصلاحش کن.
+    // Keep the current page within range when the total page count decreases.
     effect(() => {
       const max = this.totalPages();
       if (this.page() > max) this.page.set(max);
