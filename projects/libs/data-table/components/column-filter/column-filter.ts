@@ -165,7 +165,7 @@ export class NgxColumnFilter {
 
       const rect = popover.getBoundingClientRect();
       const container = containerEl.getBoundingClientRect();
-      const margin = 6; // فاصله ایمن از لبه جدول
+      const margin = 6; // Safe distance from the container edge.
 
       let x = 0;
       const threshold = 10;
