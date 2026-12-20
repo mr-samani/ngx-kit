@@ -138,7 +138,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     });
   }
 
-  // ------------------------------------------------------------- داده‌ها (فیلتر ➔ سورت ➔ صفحه‌بندی)
+  // ------------------------------------------------------------- Data (filter -> sort -> paginate)
   protected readonly filteredData = computed<readonly T[]>(() => {
     const raw = this.data();
     if (this.lazy()) return raw;
@@ -185,7 +185,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     return (this.pageIndex() - 1) * this.pageSizeS() + rowIndex + 1;
   }
 
-  // -------------------------------------------------------------- سورت
+  // -------------------------------------------------------------- Sorting
   protected sortDirectionFor(column: string): SortDirection | null {
     return this.sorts().find((s) => s.field === column)?.direction ?? null;
   }
@@ -223,7 +223,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     this.emitLazyIfNeeded();
   }
 
-  // ------------------------------------------------------------ فیلتر
+  // ------------------------------------------------------------ Filtering
   protected isFilterable(field: TableField<T, any>): boolean {
     return field.filterable === true || !!field.filterConfig?.enabled;
   }
@@ -267,7 +267,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     this.emitLazyIfNeeded();
   }
 
-  // ------------------------------------------------------------ صفحه‌بندی
+  // ------------------------------------------------------------ Pagination
   protected onPaginate(event: PageEvent): void {
     this.pageIndex.set(event.page);
     this.pageSizeS.set(event.pageSize);
@@ -294,7 +294,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     });
   }
 
-  // -------------------------------------------------------------- ریسایز
+  // -------------------------------------------------------------- Resizing
   protected columnWidth(column: string): number {
     return this.widths()[column] ?? this.config.column.defaultWidth;
   }
@@ -328,7 +328,7 @@ export class NgxTable<T extends object> implements OnInit, AfterContentInit {
     this.columnResize.emit({ field: column, width });
   }
 
-  // --------------------------------------------------------------- سلول‌ها
+  // --------------------------------------------------------------- Cells
   protected getTemplate(column: string): TemplateRef<CellTemplateContext<T>> | null {
     const fromDirective = this.templateMap.get(column);
     if (fromDirective) return fromDirective;
