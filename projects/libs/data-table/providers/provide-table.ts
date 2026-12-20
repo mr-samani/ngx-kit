@@ -9,9 +9,10 @@ function mergeTableConfig(
   override?: NgxTableOptions,
 ): ResolvedTableOptions {
   if (!override) return base;
+  const { localization: _localization, ...tableOptions } = override;
   return {
     ...base,
-    ...override,
+    ...tableOptions,
     column: { ...base.column, ...override.column },
     renderers: { ...base.renderers, ...override.renderers },
     formatters: { ...base.formatters, ...override.formatters },
