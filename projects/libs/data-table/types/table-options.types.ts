@@ -2,26 +2,26 @@ import { RendererRegistry, TableCellFormatter } from './table-field.types';
 import type { TableLocalization } from '../localization/table.localization';
 
 export interface ColumnSizingConfig {
-  /** حداقل عرض (px) که برای همه‌ی ستون‌های resizable اعمال می‌شود مگر این‌که ستون خودش override کند. */
+  /** Minimum width (px) applied to resizable columns unless overridden by the column. */
   minWidth: number;
-  /** حداکثر عرض (px). */
+  /** Maximum column width (px). */
   maxWidth: number;
-  /** عرض پیش‌فرض وقتی ستون width مشخص نکرده و کاربر هم دستی ریسایز نکرده. */
+  /** Default width when a column has no explicit width and has not been manually resized. */
   defaultWidth: number;
 }
 
 export interface NgxTableOptions {
   showRecordNumber?: boolean;
-  /** فعال‌سازی سورت چندستونه با Ctrl/Shift+Click. */
+  /** Enable multi-column sorting with Ctrl/Shift+Click. */
   multiSort?: boolean;
   resizable?: boolean;
   stripedRows?: boolean;
   hoverable?: boolean;
   stickyHeader?: boolean;
   column?: ColumnSizingConfig;
-  /** متن‌های قابل ترجمه‌ی جدول؛ فقط کلیدهای ارسال‌شده جایگزین می‌شوند. */
+  /** Table labels; only the provided keys override the defaults. */
   localization?: Partial<TableLocalization>;
-  /** رجیستری رندررهای سراسری. با defineRenderers({...}) بسازید. */
+  /** Global renderer registry. Create it with defineRenderers({...}). */
   renderers?: RendererRegistry;
   formatters?: Readonly<Record<string, TableCellFormatter<any>>>;
 }
