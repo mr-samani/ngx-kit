@@ -9,9 +9,10 @@ function mergePaginationConfig(
   override?: Partial<NgxPaginationOptions>,
 ): NgxPaginationOptions {
   if (!override) return base;
+  const { localization: _localization, ...paginationOptions } = override;
   return {
     ...base,
-    ...override,
+    ...paginationOptions,
   };
 }
 
